@@ -15,7 +15,7 @@ Rules (unchanged):
 | A1 Scan and design facts | done | Run = 258 vol × 1.6 s = 412.8 s (6.9 min); "about 6.6 minutes" is first pulse to last trial, so correct it. 60 trials per run; 720 per participant (660 for sub-20, sub-24 in fMRI); 20,040 fMRI trials |
 | A2 Fig. 3 voxel selection | done | The gain-field fit's voxels with pRF centre within 2° of an item location; no other criterion. pRF centres from the earlier (non-zero-sum) joint DoG fit; on the main model's voxels the early HP − opposite is the same (−0.094 vs −0.092% signal) |
 | A3 Gain-field voxel selection | done, one correction | No "R² > 0.05" step is applied. 1 to 500 voxels per fit (median 131); "16 to 395" is the range of per-area medians |
-| A4 Measured vs predicted, precision-weighted | **not done today** | Needs a leave-one-run-out deconvolution of measured and predicted responses on the same voxels; running locally, will follow. Until then keep the unweighted numbers marked pending |
+| A4 Measured vs predicted, precision-weighted | done, **one conclusion changes** | Weighted, measured and predicted do not differ for any contrast; the unweighted next − opposite mismatch (−17.1 vs −1.5%, p = .023) does not hold (difference −3.3 [−13.5, +5.8]) |
 | A5 Field value at the neighbour | done | 1.8% of peak (95% range 0.35 to 5.9%), early and all areas |
 | A6 Joint dD | done, confirmed | +1.3 [−1.6, +4.0]; early +4.7 [+0.8, +8.7]; held-out prediction worse in 28 of 28, Wilcoxon p = 7.5 × 10⁻⁹ |
 | A7 Fits on a bound (Table S4) | done, one correction | 58 of 241 fits have the item weight or a gain on a bound (not 22 to 27); no conclusion changes; dorsal dS P = .965 to .970 without them |
@@ -26,6 +26,8 @@ Rules (unchanged):
 | B2 S12, S13 decoding | done | Zero-sum simulation existed; eccentricity figure with model band; per-area figure data only |
 | B3 Table S3, n = 30 | **needs cluster, running** | sub-01, sub-02 had no zero-sum fits; SLURM 8902950 (fits) and 8902951 (SEs), expected about 19:00; table follows tonight |
 | B4 Fig. 6c, d hierarchical | done, **one conclusion changes** | Only V3 credible (−1.40 [−2.81, −0.06], P = .984); all areas P = .90, early P = .968 |
+| Follow-up 1: voxels per item location | done, one correction | Fig. 3 uses the earlier joint DoG fit's voxels (A2). Median per item location: V1 26, V2 25, V3 14, V3AB 8, hV4 6, LO 4, TO 4, IPS 3, VO 3. The "7 to 12" in the text and the old S6 legend was each participant's sparsest location (V1 9, V2 13, V3 7); S6 legend corrected |
+| Follow-up 2: Fig. 7 from one model | **running on the cluster** | Panels a, b and their numbers from the model with the neutral-at-previous-target term: SLURM 8911166. S14 stays on the model without the term (no trial-wise fits with it for the looser selections) |
 | C Consistency check | done | All listed numbers confirmed. Target repeat −17.1% is the model without the neutral-at-previous-target term; Fig. 7c shows the model with it (−21.7%): cite one model consistently |
 
 
@@ -120,7 +122,34 @@ There is no further criterion: no additional R², p_signal or SD threshold, and 
 
 ## A4. Measured vs predicted, precision-weighted
 
-**Status: not done today.** The leave-one-run-out deconvolution of the measured and the predicted item-location responses (early areas, the main model's voxels) is running locally. Until it is in, mark the measured vs predicted sentences (−9.2 vs −7.2%, p = .94; −17.1 vs −1.5%, p = .023) as pending.
+**Status: done.**
+
+**What was done.**
+- **Voxels:** early visual cortex (V1 to V3 pooled by voxels), the main model's voxels.
+- **Responses:** the measured response, and the response predicted by the main zero-sum model, each deconvolved in the same way, all runs and leaving out one run at a time.
+- **Units:** relative, as in Fig. 3e.
+- **Per participant:** measured, predicted and measured − predicted, each with its leave-one-run-out jackknife SE, using the same runs left out for both. Calibration (half the odd − even difference over the SE): 0.55 to 0.86 for measured, 0.67 expected.
+- **Statistics:** each one through the same Student-t model as Fig. 3 (own data, participants weighted by their SE, n = 28).
+- **Check:** the unweighted means reproduce the old numbers (measured HP − next −9.2, next − opposite −17.1; predicted −7.2, −1.5).
+- **Outputs:** `notes/data/u6_A4_measured_vs_predicted_2026-11-26/`.
+
+| % of the mean response, early | Measured | Predicted | Measured − predicted |
+|---|---|---|---|
+| HP − next | −4.4 [−13.7, +6.1], P = .81 | −8.9 [−15.2, −2.5], P = .994 | +5.0 [−8.3, +16.5], P(> 0) = .80 |
+| next − opposite | −4.2 [−13.8, +5.8], P = .81 | −1.4 [−2.6, −0.3], P = .994 | −3.3 [−13.5, +5.8], P = .75 |
+| HP − opposite | −15.1 [−30.5, −0.6], P = .975 | −10.5 [−17.2, −4.4], P = .999 | −4.4 [−18.9, +11.9], P = .71 |
+
+**What changes.**
+- **Unweighted:** the measured next − opposite difference (−17.1%) seemed larger than the predicted one (−1.5%), p = .023.
+- **Weighted by precision:** measured and predicted do not differ for any contrast.
+- **Why:** the measured next − opposite difference shrinks to −4.2% and is not credible, as in update 4, item 13. The large unweighted gradient came from participants with very noisy relative estimates: the median per-participant SE is about 30 percentage points for measured, against about 2 for predicted.
+- **What not to claim:**
+  - Do not write that the model misses the LP gradient.
+  - Do not write that the model captures it either. The measured gradient is not established.
+
+**Suggested sentence** (replaces "−9.2 vs −7.2% (p = .94) and −17.1 vs −1.5% (p = .023)"):
+
+> "Weighted by the precision of each participant's estimate, the measured and the predicted responses in early visual cortex did not differ (HP − next: measured −4.4%, 95% HDI [−13.7, +6.1], predicted −8.9% [−15.2, −2.5], difference +5.0 [−8.3, +16.5]; next − opposite: measured −4.2% [−13.8, +5.8], predicted −1.4% [−2.6, −0.3], difference −3.3 [−13.5, +5.8])."
 
 ## A6. Joint dD variant on the zero-sum fits
 
