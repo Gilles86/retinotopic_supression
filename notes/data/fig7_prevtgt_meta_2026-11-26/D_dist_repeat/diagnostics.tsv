@@ -1,0 +1,7 @@
+question	variant	n_obs	n_subjects	divergences	rhat_max	ess_bulk_min	ess_tail_min	ppc_obs_coverage95	ppc_area_means_inside	n_areas
+D_dist_repeat	abs	230	28	0	1.0	1259.0	1432.0	0.9826086956521739	9	9
+D_dist_repeat	abs_t	230	28	0	1.0	1114.0	668.0	0.9826086956521739	9	9
+D_dist_repeat	abs_nose	230	28	0	1.0	2010.0	2116.0	0.9652173913043478	9	9
+D_dist_repeat	rel	230	28	0	1.0	1389.0	1428.0	0.9782608695652174	9	9
+D_dist_repeat	rel_t	230	28	0	1.0	1155.0	1547.0	0.9739130434782609	9	9
+D_dist_repeat	rel_nose	230	28	0	1.0	2037.0	2079.0	0.9695652173913043	9	9

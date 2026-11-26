@@ -27,7 +27,7 @@ Rules (unchanged):
 | B3 Table S3, n = 30 | **needs cluster, running** | sub-01, sub-02 had no zero-sum fits; SLURM 8902950 (fits) and 8902951 (SEs), expected about 19:00; table follows tonight |
 | B4 Fig. 6c, d hierarchical | done, **one conclusion changes** | Only V3 credible (−1.40 [−2.81, −0.06], P = .984); all areas P = .90, early P = .968 |
 | Follow-up 1: voxels per item location | done, one correction | Fig. 3 uses the earlier joint DoG fit's voxels (A2). Median per item location: V1 26, V2 25, V3 14, V3AB 8, hV4 6, LO 4, TO 4, IPS 3, VO 3. The "7 to 12" in the text and the old S6 legend was each participant's sparsest location (V1 9, V2 13, V3 7); S6 legend corrected |
-| Follow-up 2: Fig. 7 from one model | **running on the cluster** | Panels a, b and their numbers from the model with the neutral-at-previous-target term: SLURM 8911166. S14 stays on the model without the term (no trial-wise fits with it for the looser selections) |
+| Follow-up 2: Fig. 7 from one model | done | All panels from the model with the neutral-at-previous-target term (`fig7_compact_zs_lm_prevtgt_n28_studentt_c`). Target repeat −21.7 [−31.2, −12.2], no longer credible in occipitotemporal areas; distractor gain per SD log RT −2.8 [−4.7, −0.7]. S14 stays on the model without the term |
 | C Consistency check | done | All listed numbers confirmed. Target repeat −17.1% is the model without the neutral-at-previous-target term; Fig. 7c shows the model with it (−21.7%): cite one model consistently |
 
 
@@ -174,6 +174,42 @@ There is no further criterion: no additional R², p_signal or SD threshold, and 
 
 > "Letting the distractor gain differ between the HP and the LP locations did not reveal a distractor-specific effect (HP − LP, +1.3 percentage points over all areas, 95% HDI [−1.6, +4.0]), and adding this term made the prediction of held-out runs worse in all 28 participants (Wilcoxon signed-rank test, p = 7.5 × 10⁻⁹)."
 
+
+## Follow-up 2. Fig. 7 from one model
+
+**Status: done.** All three panels now come from the model with the neutral-at-previous-target term, the model of panel c.
+
+**What was done.**
+- **No new trial-wise fit:** the trial-wise fits on the main voxel selection already contain the term (`trialwise_signal_se_prevtgt_zs_lm_2026-11-24`). Only the hierarchical model was run for the remaining questions, on the cluster (SLURM 8911262).
+- **Model:** Student-t, pathway = mean of its areas.
+- **Diagnostics:** no divergences in the Student-t fits, max R̂ 1.01, min bulk ESS 931.
+- **Figure:** `fig7_compact_zs_lm_prevtgt_n28_studentt_c.{png,pdf,md}`. This replaces `fig7_compact_zs_lm_2026-11-13_n28_studentt_c`.
+- **Outputs:** `notes/data/trialwise_meta_bayes_signal_se_prevtgt_zs_lm_2026-11-26_full/`.
+
+**Numbers.** Posterior mean [95% HDI], P = posterior probability of the sign. In brackets, the previous model without the term.
+
+| | All areas | Early | Dorsal | Occipitotemporal |
+|---|---|---|---|---|
+| Target repeat, % change in target gain | **−21.7 [−31.2, −12.2], P > .999** (−17.1) | **−42.1 [−64.7, −21.1], P > .999** (−28.5) | **−23.6 [−39.8, −6.6], P = .998** (−19.4) | −5.3 [−12.9, +1.3], P = .94 (−7.4, P = .977) |
+| Distractor repeat, % change in distractor gain | −12.9 [−51.6, +21.3], P = .76 (−17.6) | −0.4 [−50.1, +50.6], P = .50 | −21.2 [−88.2, +43.5], P = .73 | −18.2 [−59.8, +18.1], P = .82 |
+| Distractor gain per SD of log RT, percentage points | **−2.8 [−4.7, −0.7], P = .998** (−2.7) | **−3.1 [−5.8, −0.3], P = .985** | **−3.6 [−6.9, −0.4], P = .986** | −2.1 [−4.4, +0.1], P = .972 |
+| Global gain per SD of log RT | −1.8 [−4.7, +1.1], P = .90 (−2.2, P = .945) | −2.1 [−5.1, +0.9], P = .92 | +1.6 [−2.7, +6.1], P = .76 | **−3.3 [−6.4, −0.3], P = .982** |
+| Target gain per SD of log RT | +0.7 [−1.1, +2.5], P = .78 (+0.8) | +1.6 [−1.4, +4.9], P = .83 | −0.4 [−3.3, +2.1], P = .61 | +0.6 [−1.3, +2.7], P = .73 |
+
+**What changes compared with the previous model.**
+- **Target repeat:** larger over all areas (−21.7 against −17.1) and in early areas (−42 against −29). It is no longer credible in occipitotemporal areas (P = .94).
+- **No other conclusion changes.**
+  - The distractor gain is lower on slower trials, over all areas and in early and dorsal areas.
+  - Neither the distractor repeat nor the target gain per SD of RT is credible.
+  - The global gain per SD of RT is credible only in occipitotemporal areas, as before (P = .989 there before, .982 now).
+
+**Suggested sentences:**
+
+> "When the target appeared at the previous target's location, its gain was lower by 21.7% (95% HDI [−31.2, −12.2]) over all areas, most strongly in early visual cortex (−42.1% [−64.7, −21.1]); a distractor at the previous distractor's location did not change the distractor gain credibly (−12.9% [−51.6, +21.3])."
+
+> "On slower trials the distractor gain was lower (−2.8 percentage points per SD of log response time [−4.7, −0.7], P = .998), whereas the target gain did not change (+0.7 [−1.1, +2.5])."
+
+**S14 stays on the model without the term.** The looser voxel selections have no trial-wise fits with the neutral-at-previous-target term. Add to its legend: "(model without the neutral-at-previous-target term; Fig. 7 uses the model with it)".
 
 ## A5. Width of the sustained field: value at the neighbouring location
 
