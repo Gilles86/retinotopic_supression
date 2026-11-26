@@ -7,7 +7,7 @@ The three gains of one fit share estimation error, so their correlation over the
 error covariance. Here each pair is correlated across halves of the runs: Spearman ρ(x from odd runs, y from even runs),
 averaged with ρ(x even, y odd); estimation errors of different halves are independent. The split-half reliability of each
 term (ρ of odd with even) is the ceiling such a correlation can reach. Pathways and all areas: per participant the mean
-over their areas, separately for each half. 95% CI by bootstrapping participants ({N_BOOT} draws).
+over their areas, separately for each half. 95% CI by bootstrapping participants (2000 draws).
 
     PYTHONPATH=. ~/mambaforge/envs/bauer/bin/python -m retsupp.visualize.paper.gain_term_correlations
 """
