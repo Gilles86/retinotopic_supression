@@ -1,14 +1,15 @@
-"""Gaze towards HP in the pRF model (2026-11-30): a run-wise displacement of every pRF towards the run's HP location.
+"""Gaze towards HP in the pRF model (2026-11-30): a run-wise translation of all pRFs along the diagonal towards HP.
 
-If participants fixated a little closer to the HP location, every pRF would sit at a displaced screen position in that
-run: by g (deg) along the diagonal towards the run's HP location. Per subject x ROI, on the main model (zero-sum joint
+If participants fixated a little closer to the HP location, the retinal image would move by −g, so in screen
+coordinates every pRF moves by the same vector, +g along the diagonal from fixation towards the run's HP location (a
+uniform translation: pRFs do not converge on HP). Per subject x ROI, on the main model (zero-sum joint
 DoG fit, read as m7_full from the zero-sum view root), linearised around the fit:
 
     Y − P_fit ≈ ΔdS X_dS + ΔT X_T + ΔD X_D + g X_g
 
 X_dS, X_T, X_D: the main model's free gains (zero-sum sustained field, target, tied distractor), exact (the prediction is
-linear in the gains); X_g: the change of the prediction when every voxel's pRF centre moves by h towards the run's HP
-location (central difference, ±h), i.e. a gaze offset of g towards HP. Stored per run: A_r, b_r (four terms), c_r, so
+linear in the gains); X_g: the change of the prediction when every voxel's pRF centre moves by the same vector, h along the
+diagonal towards the run's HP location (central difference, ±h), i.e. a gaze offset of g towards HP. Stored per run: A_r, b_r (four terms), c_r, so
 the joint solve (dS = dS_fit + ΔdS together with g), the solve without g, and jackknife SEs are done offline.
 ``lin_err``: ‖forward − backward difference‖ / ‖X_g‖ over all rows and voxels.
 
