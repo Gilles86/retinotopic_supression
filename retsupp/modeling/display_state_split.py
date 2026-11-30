@@ -47,7 +47,7 @@ CASES = ('on', 'all')
 
 
 def main(subject, bids_folder, rois, output_subdir, overlay_root, hrf_table, ts_ref, n_sim, sim_ds, seed):
-    fgm.BASE_ROOT = overlay_root
+    fgm.BASE_ROOT = 'af_prf_cv_ladder_nested_full_bounded_maxsd20_reliable_roihrf'   # fallback, as fit_width_profiles
     fgm.HRF_TABLE = load_hrf_table(hrf_table)
     bids = Path(bids_folder)
     deriv = bids / 'derivatives'
