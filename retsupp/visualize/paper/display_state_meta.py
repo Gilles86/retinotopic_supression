@@ -10,7 +10,7 @@ Recovery: the same re-solve on each simulated dataset (``b_sim``: case ``on``, d
 ``all``, the same dS_true on every frame; phase-randomised residuals).
 
 ``collect`` (local, small npz files): writes ``estimates.tsv`` and ``estimates_sim.tsv``. ``bayes`` (cluster, PyMC):
-the Student-t hierarchical model of ``gain_meta_zs.bayes`` per term, on the data and on the first simulation of each
+the Student-t hierarchical model of ``gain_meta_zs.bayes`` per term, on the data and on every simulation of each
 case; writes ``bayes.tsv``.
 
     python -m retsupp.visualize.paper.display_state_meta collect --npz-dir /data/ds-retsupp/derivatives/display_state_split_2026-11-30
@@ -89,13 +89,14 @@ def collect(npz_dir, out_dir, exclude=(1, 2)):
     print('power ratio (signal on display frames only / on every frame), median:', round(d.power_ratio.median(), 3))
 
 
-def bayes(out_dir, sim_index=0):
+def bayes(out_dir, sim_index=None):
     from retsupp.visualize.paper.gain_meta_zs import bayes as hb
     out_dir = Path(out_dir)
     d = pd.read_csv(out_dir / 'estimates.tsv', sep='\t')
     sims = pd.read_csv(out_dir / 'estimates_sim.tsv', sep='\t')
     res, diags = [], []
-    jobs = [('data', d)] + [(f'sim_{c}', sims[(sims.case == c) & (sims.sim == sim_index)]) for c in ('on', 'all')]
+    ks = sorted(sims.sim.unique()) if sim_index is None else [sim_index]
+    jobs = [('data', d)] + [(f'sim_{c}_{k}', sims[(sims.case == c) & (sims.sim == k)]) for c in ('on', 'all') for k in ks]
     for name, t_all in jobs:
         for term in TERMS:
             t = t_all[t_all.term == term].copy()

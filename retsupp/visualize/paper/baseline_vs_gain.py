@@ -182,12 +182,12 @@ def step1_split(ts_dir, out, exclude=(1, 2), ycols=('raw',)):
     difference (off − on), pooled per subject as the median over the areas of a group, as ``step1``."""
     ts_dir = Path(ts_dir)
     rows = []
-    for f in sorted(ts_dir.glob('sub-*_timeseries.tsv.gz')):
+    for f in sorted(list(ts_dir.glob('sub-*_timeseries.tsv.gz')) + list(ts_dir.glob('sub-*/sub-*_timeseries.tsv.gz'))):
         s = int(f.name[4:6])
         if s in exclude:
             continue
         ts = pd.read_csv(f, sep='\t')
-        trials = pd.read_csv(ts_dir / f'sub-{s:02d}_trials.tsv', sep='\t')
+        trials = pd.read_csv(f.parent / f'sub-{s:02d}_trials.tsv', sep='\t')
         cols = [c for c in ts.columns if c == 'raw' or c.startswith('raw_sim_')] if ycols == ('all',) else list(ycols)
         for (roi, loc), g in ts.groupby(['roi', 'loc']):
             for yc in cols:
