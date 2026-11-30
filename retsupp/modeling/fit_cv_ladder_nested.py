@@ -144,6 +144,7 @@ from retsupp.modeling.lp_split import NEW as LP_D, LPSplitDN, LPSplitDoG
 from retsupp.modeling.sigma_tied import SigmaTiedDN, SigmaTiedDoG
 from retsupp.modeling.dn_baseline_field import NEW as BF_TERMS, DNBaselineField
 from retsupp.modeling.dog_centre_surround_field import NEW as KAPPA, DoGCentreSurroundField
+from retsupp.modeling.dog_centre_surround_field import NEW_T as KAPPA_T, DoGCentreSurroundTargetField
 from retsupp.modeling.hp_item_gain import CLASSES as HP_ITEM_CLASSES, MODES as HP_ITEM_TERMS
 from retsupp.modeling.gauss_attention_field import gauss_init, gaussian
 from retsupp.modeling.local_models import (
@@ -195,6 +196,10 @@ LADDER = {
     'm5_TDS_dS_zs': ('free', 'free', 'tied', 'free', 'free', 'free', 'm4_TDS_zs'),
     # The main model with the sustained LP gain split into next to HP vs opposite HP (lp_split), zero-sum.
     'm6_TDS_dS_adjopp_zs': ('free', 'free', 'tied', 'free', 'free', 'free', 'm5_TDS_dS_zs'),
+    # The main model with the sustained field split between the DoG centre and surround (tilt κ), zero-sum.
+    'm6_TDS_dS_dogk_zs': ('free', 'free', 'tied', 'free', 'free', 'free', 'm5_TDS_dS_zs'),
+    # The main model with the transient target field split between the DoG centre and surround (tilt κ_T), zero-sum.
+    'm6_TDS_dS_dogkT_zs': ('free', 'free', 'tied', 'free', 'free', 'free', 'm5_TDS_dS_zs'),
 }
 # Zero-sum sustained field (notes/joint_optimisation_2026-11-13.md, notes/zero_sum_refit_2026-11-13.md). With the pRFs
 # free, the condition-invariant part of the sustained field, 1 + g·Σ_ℓ A_ℓ, is a reshaping of every pRF, so its level
@@ -211,8 +216,16 @@ LADDER = {
 #               remains zero-sum: g_HP + 2·g_next + g_opp = g_HP + 3·g_LP = 0); fitted on top of a finished zero-sum
 #               ladder (ancestors from --base-root), starts: the m5_TDS_dS_zs fit with δ = 0 (asserted to reproduce
 #               it) and the same with δ = dS of that fit
-ZERO_SUM_MODELS = ('m4_TDS_zs', 'm7_full_zs', 'm5_TDS_dS_zs', 'm6_TDS_dS_adjopp_zs')
-ZERO_SUM_CONSTRAINED = ('m7_full_zs', 'm5_TDS_dS_zs', 'm6_TDS_dS_adjopp_zs')   # g_HP + 3·g_LP = 0
+#   m6_TDS_dS_dogk_zs  m5_TDS_dS_zs + the centre/surround tilt κ (DoGCentreSurroundField, CS_FIELD); on top of a
+#               finished zero-sum ladder like adjopp, starts: the m5_TDS_dS_zs fit with κ = 0 (asserted to reproduce
+#               it) and the same with κ = ±1 (KAPPA_STARTS)
+#   m6_TDS_dS_dogkT_zs  m5_TDS_dS_zs + the centre/surround tilt κ_T of the *target* field
+#               (DoGCentreSurroundTargetField; sustained κ fixed at 0), starts: the m5_TDS_dS_zs fit with κ_T = 0
+#               (asserted to reproduce it) and the same with κ_T = ±1
+ZERO_SUM_MODELS = ('m4_TDS_zs', 'm7_full_zs', 'm5_TDS_dS_zs', 'm6_TDS_dS_adjopp_zs', 'm6_TDS_dS_dogk_zs',
+                   'm6_TDS_dS_dogkT_zs')
+ZERO_SUM_CONSTRAINED = ('m7_full_zs', 'm5_TDS_dS_zs', 'm6_TDS_dS_adjopp_zs', 'm6_TDS_dS_dogk_zs',
+                        'm6_TDS_dS_dogkT_zs')   # g_HP + 3·g_LP = 0
 ZERO_SUM_COLD = {'m7_full_zs': 'm7_full', 'm5_TDS_dS_zs': 'm5_TDS_dS'}   # clamped fit projected onto zero-sum
 ZERO_SUM_NO_SUSTAINED = ('m4_TDS_zs',)   # σ_AF has no effect (both sustained gains 0): not fitted
 # Models fitted on top of finished ladders, run only when asked: the target gain split by target at HP vs
@@ -231,7 +244,9 @@ THETA_STARTS = (0.785398, -0.785398, 1.570796)   # extra θ starts (parent σ's)
 # tilt κ (``dog_centre_surround_field``): centre weight 1 + κ, surround 1 − κ, κ = 0 is m7_full exactly. dogk fits κ
 # (from κ = 0, checked to reproduce m7, and from κ = ±1); dogcen / dogsur are the special cases κ = +1 / −1 (field on
 # the centre / surround pooling only), fitted only when asked.
-CS_FIELD = {'m8_full_dogk': None, 'm8_full_dogcen': 1.0, 'm8_full_dogsur': -1.0}
+CS_FIELD = {'m8_full_dogk': None, 'm8_full_dogcen': 1.0, 'm8_full_dogsur': -1.0, 'm6_TDS_dS_dogk_zs': None,
+            'm6_TDS_dS_dogkT_zs': 0.0}
+CS_TARGET = ('m6_TDS_dS_dogkT_zs',)   # κ_T on the target field (sustained κ fixed at CS_FIELD's value, 0)
 KAPPA_STARTS = (1.0, -1.0)   # extra κ starts of dogk (parent σ's and gains)
 # DoG only: at the HP location the transient target and distractor gains are scaled by (1 + h) (hpmult) or get + a
 # (hpadd), h / a shared (``hp_item_gain``). Both are m5_TDS_dS (no dT, dD) plus one term, so they have the same
@@ -261,7 +276,7 @@ SHARED_BOUNDS = {'sigma_AF': (0.5, 8.0), 'sigma_dyn': (0.5, 8.0),
                  'item_scale': (1e-3, 50.0),
                  **{g: (-10.0, 10.0) for g in GAINS + [T_HP, LP_D]},
                  'w_b': (-5.0, 5.0), 'w_d': (-5.0, 5.0), 'theta_bd': (-6.3, 6.3),
-                 KAPPA: (-2.0, 2.0), **{t: (-10.0, 10.0) for t in HP_ITEM_TERMS.values()}}
+                 KAPPA: (-2.0, 2.0), KAPPA_T: (-2.0, 2.0), **{t: (-10.0, 10.0) for t in HP_ITEM_TERMS.values()}}
 POLISH_MAX_ITER = 3000
 # Bounds of the zero-sum LM fits: the sustained field stays non-negative (g_HP ≥ −1 and g_LP = −g_HP/3 ≥ −1); the
 # transient gains, which scale the drive while the distractor / target is on, likewise ≥ −1, and ≤ ZS_TRANSIENT_HI;
@@ -290,6 +305,8 @@ def extra_terms(name):
     if name in BASELINE_FIELD:
         return [t for t, k in zip(BF_TERMS, ('b', 'd', None))
                 if k is None or k in BASELINE_FIELD[name]]
+    if name in CS_TARGET:
+        return [KAPPA_T]
     if name in CS_FIELD:
         return [KAPPA] if CS_FIELD[name] is None else []
     if name in HP_ITEM:
@@ -1034,6 +1051,19 @@ def main(subject, bids_folder, rois, cv_scheme='loco', resolution=50,
                 alt = parent.copy()
                 alt[SPLIT_TERMS[name]] = float(base['g_HP'].iloc[0] - base['g_LP'].iloc[0])
                 starts += [(f'parent_{par_name}', parent), ('parent_delta_dS', alt)]
+            elif name in CS_FIELD:   # m6_TDS_dS_dogk_zs: on top of the main model's fit
+                par_name = LADDER[name][6]
+                base = polished[par_name][k]
+                parent = base.reindex(columns=labels).copy()
+                parent[KAPPA] = 0.0
+                kcol = KAPPA_T if name in CS_TARGET else KAPPA
+                parent[kcol] = 0.0
+                check_equal(parent, par_name, base, f'parent start = {par_name} fit')
+                starts.append((f'parent_{par_name}', parent))
+                for kap in KAPPA_STARTS:
+                    alt = parent.copy()
+                    alt[kcol] = kap
+                    starts.append((f'parent_{kcol}{kap:+.0f}', alt))
             else:   # m7_full_zs, m5_TDS_dS_zs
                 cold_name = ZERO_SUM_COLD[name]
                 cold = fits[cold_name][k].reindex(columns=labels).copy()
@@ -1066,7 +1096,8 @@ def main(subject, bids_folder, rois, cv_scheme='loco', resolution=50,
             info['candidates'] = [dict(start=lb, sse_start=v[1]['sse_start'], sse_final=v[1]['sse_final'],
                                        nit=v[1]['nit'], seconds=v[1]['seconds'], reason=v[1]['reason'],
                                        **{t: float(v[0][t].iloc[0])
-                                          for t in GAINS + ['sigma_AF', 'sigma_dyn', 'item_scale']})
+                                          for t in GAINS + ['sigma_AF', 'sigma_dyn', 'item_scale']
+                                          + [t for t in extra_terms(name) if t in v[0]]})
                                   for lb, v in done.items()]
             info['seconds'] = sum(c['seconds'] for c in info['candidates'])
             if name in ZERO_SUM_CONSTRAINED:
@@ -1208,7 +1239,7 @@ def main(subject, bids_folder, rois, cv_scheme='loco', resolution=50,
                     if name in CS_FIELD:
                         if family != 'dog':
                             raise ValueError(f'{name} needs --family dog')
-                        return DoGCentreSurroundField(
+                        return (DoGCentreSurroundTargetField if name in CS_TARGET else DoGCentreSurroundField)(
                             kappa_fixed=CS_FIELD[name], item_scale_mode=item_scale,
                             grid_coordinates=grid_coords, paradigm=d['paradigm'], hrf_model=hrf_model,
                             condition_indicator=d['condition_indicator'],
