@@ -6,6 +6,9 @@ its leave-one-run-out jackknife SE and its odd-even calibration. Then the Studen
 ``gain_meta_zs`` (pathway = mean of its areas) and, for comparison, the Wilcoxon table.
 
     PYTHONPATH=. ~/mambaforge/envs/bauer/bin/python -m retsupp.visualize.paper.decode_meta
+
+Frames split by display state (``decode/readout_display_state.py``): ``--readout <that table> --subset quiet``
+(no search display in the preceding 4 s), ``near`` or ``all``; ``--own`` adds the area-only fits.
 """
 from __future__ import annotations
 
@@ -26,8 +29,12 @@ def effect(g):
     return r['hp'] - r.drop('hp').mean()
 
 
-def collect(readout, exclude=(1, 2)):
+def collect(readout, exclude=(1, 2), subset=None):
     d = pd.read_csv(readout, sep='\t')
+    if 'decoder' not in d:            # decode/readout_display_state.py output: one decoder, frames split by subset
+        d['decoder'] = DECODER
+    if subset is not None:
+        d = d[d.subset == subset]
     d = d[(d.decoder == DECODER) & ~d.subject.isin(exclude)].copy()
     rel = (d.quadrant.map(QUAD_ANGLE) - d.hp_location.map(QUAD_ANGLE)) % 360
     d['pos'] = rel.map({0: 'hp', 90: 'left', 180: 'opposite', 270: 'right'})
@@ -52,7 +59,7 @@ def collect(readout, exclude=(1, 2)):
 def main(a):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    t = collect(a.readout)
+    t = collect(a.readout, subset=a.subset)
     t.to_csv(out / 'estimates.tsv', sep='\t', index=False)
     print('calibration (0.67 expected):', round(float(np.median(t.halfdiff / t.se)), 3),
           t.groupby('pathway').apply(lambda x: np.median(x.halfdiff / x.se), include_groups=False).round(3).to_dict())
@@ -61,10 +68,15 @@ def main(a):
     s.assign(variant='t').to_csv(out / 'bayes.tsv', sep='\t', index=False)
     pd.DataFrame([dg]).to_csv(out / 'bayes_diagnostics.tsv', sep='\t', index=False)
     print(s.round(3).to_string(), dg)
+    if a.own:   # each area on its own data (no pooling), the single-area rule
+        from retsupp.visualize.paper.fig3_meta import own_data
+        own_data(t).assign(level='area').to_csv(out / 'own_data.tsv', sep='\t', index=False)
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--readout', default='notes/data/decoding_readout_jointhrf_2026-11.tsv')
     ap.add_argument('--out', default='notes/data/decode_meta_2026-11-25')
+    ap.add_argument('--subset', default=None, help='with a readout_display_state table: all, quiet or near')
+    ap.add_argument('--own', action='store_true', help='also fit each area on its own data (own_data.tsv)')
     main(ap.parse_args())
