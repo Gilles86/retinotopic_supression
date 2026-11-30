@@ -1480,7 +1480,7 @@ def sweep_half_icons_up(ax, w=.1, h=.55, y=-1.0):
         ax.text(tx, y + h / 2, lab, transform=ax.transAxes, fontsize=6, color='.3', ha=side, va='center')
 
 
-def panel_sweep_slim(ax, source, pred=None, icons=None):
+def panel_sweep_slim(ax, source, pred=None, icons=None, show_stars=True):
     """c (v10): the segment differences against the bar centre (outline decoder), no thumbnails: HP quadrant (red),
     next to HP (mid purple) and opposite (light purple, dashed); data points ± SEM, the model as line + band; stars in one
     colour (two-sided Wilcoxon per position, uncorrected). Returns the per-position statistics text."""
@@ -1509,7 +1509,7 @@ def panel_sweep_slim(ax, source, pred=None, icons=None):
         for b in np.flatnonzero(ok):
             p_ = stats.wilcoxon(v[:, b]).pvalue
             stats_txt.append(f'{lab} at {centres[b]:+.1f}°: {m[b]:+.2f} ± {se[b]:.2f}%, p = {p_:.3f}')
-            st = stars(p_)
+            st = stars(p_) if show_stars else ''
             if st:
                 up = m[b] > 0
                 ax.text(centres[b] + dx, m[b] + (se[b] + .15) * (1 if up else -1), st, color=FG, fontsize=7,
@@ -1907,7 +1907,139 @@ def panel_pooled(ax, ast, lo=-9.5, hi=7.):
     offset_spines(ax)
 
 
-def plot_v12(name='fig6_decoding_v12', source='jointhrf', decoder=DECODER, prediction='decode_simfit'):
+# ---------------------------------------------------------------- hierarchical model (as the gain fields)
+
+def bstars(P, trend=True):
+    """Stars for the posterior probability of the sign (Fig. 5): * > .975, ** > .995, *** > .9995; † > .95."""
+    return '***' if P > .9995 else '**' if P > .995 else '*' if P > .975 else ('†' if trend and P > .95 else '')
+
+
+def fP(P):
+    return 'P > .999' if P > .9995 else f'P = {P:.3f}'.replace('0.', '.', 1)
+
+
+def load_decode_bayes(bayes_dir):
+    """``decode_meta`` outputs: per-cell estimates, the hierarchical model (areas pooled; pathways, all areas) and the
+    area-only fits. Returns dict(est, post (unit -> row with mean, hdi_lo, hdi_hi, p_lt0), own)."""
+    d = Path(bayes_dir)
+    est = pd.read_csv(d / 'estimates.tsv', sep='\t')
+    b = pd.read_csv(d / 'bayes.tsv', sep='\t')
+    b = b[b.level.isin(['overall', 'group', 'area'])].set_index('unit')
+    own = pd.read_csv(d / 'own_data.tsv', sep='\t').set_index('unit') if (d / 'own_data.tsv').exists() else None
+    return dict(est=est, post=b, own=own)
+
+
+def panel_area_effect_bayes(ax, B, lo=-9.5, hi=7.):
+    """c: per area, posterior mean and 95% HDI of the hierarchical model (areas pooled towards their pathway); stars
+    from the posterior probability that HP is lower, † for P > .95; pale where P < .975."""
+    from retsupp.visualize.paper.paper_style import FG, HP, ROI_X, offset_spines, roi_axis
+    for r in ROI_ORDER_ALL:
+        if r not in B['post'].index:
+            continue
+        x = B['post'].loc[r]
+        P = x.p_lt0
+        ax.errorbar(ROI_X[r], x['mean'], yerr=[[x['mean'] - x.hdi_lo], [x.hdi_hi - x['mean']]], fmt='o', ms=4, color=HP,
+                    mec='w', mew=.6, lw=1.1, capsize=0, zorder=4, alpha=1 if P > .975 else .5)
+        st = bstars(P)
+        if st:
+            ax.text(ROI_X[r], x.hdi_lo - .35, st, ha='center', va='top', fontsize=7, color=FG)
+    ax.axhline(0, color='.85', lw=.6, zorder=0)
+    ax.set_ylim(lo, hi)
+    ax.set_yticks([-6, -3, 0, 3, 6])
+    ax.set_yticklabels(['−6', '−3', '0', '3', '6'])
+    ax.set_ylabel(EFFECT_LABEL, fontsize=7)
+    offset_spines(ax)
+    roi_axis(ax, rotate=True, fontsize=6, group_fontsize=6)
+
+
+POOLED_BAYES = [('All areas', 'all', None), ('Early', 'early', ['V1', 'V2', 'V3']),
+                ('Occipitotemporal', 'occipitotemporal', ['hV4', 'VO', 'LO', 'TO']), ('Dorsal', 'dorsal', ['V3AB', 'IPS'])]
+
+
+def panel_pooled_bayes(ax, B, lo=-9.5, hi=7.):
+    """d: all areas and the pathways: subject dots (per subject the mean over the areas they have), posterior mean and
+    95% HDI of the hierarchical model, stars (and †) and the posterior probability; same y axis as c."""
+    from retsupp.visualize.paper.paper_style import FG, HP, offset_spines
+    rng = np.random.default_rng(5)
+    e = B['est']
+    for i, (lab, unit, rois) in enumerate(POOLED_BAYES):
+        v = (e if rois is None else e[e.roi.isin(rois)]).groupby('subject').y.mean().clip(lo + .2, hi - .2)
+        ax.scatter(i - .17 + rng.uniform(-.13, .13, len(v)), v, s=5, color=HP, alpha=.35, lw=0, zorder=2)
+        x = B['post'].loc[unit]
+        P = x.p_lt0
+        ax.errorbar(i + .17, x['mean'], yerr=[[x['mean'] - x.hdi_lo], [x.hdi_hi - x['mean']]], fmt='o', ms=4.5,
+                    color=HP, mec='w', mew=.7, lw=1.3, capsize=0, zorder=4, alpha=1 if P > .975 else .5)
+        st = bstars(P)
+        if st:
+            ax.text(i + .17, x.hdi_lo - .35, st, ha='center', va='top', fontsize=7, color=FG)
+        ax.text(i, hi + .3, fP(P).replace(' = ', ' =\n').replace(' > ', ' >\n'), ha='center', va='bottom', fontsize=5.5, color=FG, clip_on=False,
+                linespacing=.95)
+    ax.axhline(0, color='.85', lw=.6, zorder=0)
+    ax.set_ylim(lo, hi)
+    ax.set_yticks([-6, -3, 0, 3, 6])
+    ax.set_yticklabels([])
+    ax.set_xlim(-.6, len(POOLED_BAYES) - .4)
+    ax.set_xticks(range(len(POOLED_BAYES)))
+    ax.set_xticklabels(['All areas', 'Early', 'Occ.-temp.', 'Dorsal'], fontsize=6.5)
+    ax.tick_params(axis='x', length=0, labelrotation=40)
+    offset_spines(ax)
+
+
+def bayes_caption(leg, B, Bn, quiet_dir):
+    """Swap the Wilcoxon statements of c, d, the sweep and f for the hierarchical model's."""
+    import re
+    f = lambda x: (f"{x['mean']:+.2f}% [{x.hdi_lo:+.2f}, {x.hdi_hi:+.2f}], {fP(x.p_lt0)}").replace('-', '−')   # noqa: E731
+    post = B['post']
+    model = ('Per participant and area, the contrast with its leave-one-run-out jackknife SE, combined in the Student-t '
+             'hierarchical model of the gain-field terms (pathway means, area deviations and participant deviations; '
+             'participant × area cells with fewer than four runs left out); points and bars, posterior mean and 95% HDI; '
+             'stars, posterior probability that the contrast is negative (HP lower): * > .975, ** > .995, *** > .9995; '
+             '† > .95 (trend); pale points do not reach .975. Areas are estimated together, each pulled towards its '
+             'pathway, so no correction across areas is applied; per-area estimates without this pooling are in the '
+             'Supplementary Information, and single-area statements rest on those.')
+    areas = '; '.join(f'{r} {f(post.loc[r])}' for r in ROI_ORDER_ALL if r in post.index)
+    own = ''
+    if B['own'] is not None:
+        o = B['own']
+        cred = [r for r in ROI_ORDER_ALL if r in o.index and o.loc[r].p_lt0 > .975]
+        own = (' On its own data (no pooling) the reduction is credible in ' + (', '.join(cred) or 'no area') +
+               (' (' + '; '.join(f'{r} {f(o.loc[r])}' for r in cred) + ')' if cred else '') + '.')
+    c_new = ("c, Per area (same axis as b), the decoded intensity on the bar's pixels in the quadrant facing HP minus the "
+             'mean of the three other quadrants, per subject and area averaged over runs and expressed in % vs the mean of '
+             f'the four quadrants (the normalisation of f). {model} {areas}.{own}')
+    leg, n = re.subn(r'c, Per area \(same axis as b\).*?(?= d, The same contrast)', lambda m: c_new, leg, flags=re.S)
+    assert n == 1, 'c'
+    pooled = '; '.join(f'{lab.lower()} {f(post.loc[u])}' for lab, u, _ in POOLED_BAYES)
+    quiet = ''
+    if quiet_dir:
+        Q = load_decode_bayes(quiet_dir)['post']
+        quiet = (' On frames whose bar time had no search display in the preceding 4 s (30% of frames; approximate, '
+                 f'because of the HRF): all areas {f(Q.loc["all"])}; early {f(Q.loc["early"])}.')
+    d_new = (' d, The same contrast over all nine areas and per pathway (dots, per subject the mean over the areas they '
+             f'have; same y axis as c, labelled on c); hierarchical model as in c: {pooled}.{quiet} With equal weights per '
+             'participant (one-sided Wilcoxon), the reduction is significant over all areas and in early areas '
+             '(Supplementary Information).')
+    leg, n = re.subn(r' d, The same contrast averaged per subject.*?(?= e, V1–V3 pooled)', lambda m: d_new, leg, flags=re.S)
+    assert n == 1, 'd'
+    leg, n = re.subn(r' Stars, two-sided Wilcoxon signed-rank test per position, uncorrected \(\* p < \.05, \*\* p < \.01\): .*?(?= f, V1–V3 pooled)',
+                     lambda m: ' Descriptive (no test per position).', leg, flags=re.S)
+    assert n == 1, 'e'
+    leg, n = re.subn(r'^\*\*Figure 6\..*?\*\*',
+                     lambda m: ('**Figure 6. The bar stimulus can be read out of visual cortex, and it is read out at lower '
+                                'intensity in the quadrant facing the HP location, credibly in V3 and in early visual cortex '
+                                'relative to the quadrants next to HP.**'), leg.lstrip(), flags=re.S)
+    assert n == 1, 'title'
+    if Bn is not None:
+        x = Bn['post'].loc['early']
+        leg, n = re.subn(r'HP below next to HP, one-sided Wilcoxon p = [^;]*;',
+                         lambda m: ('HP below next to HP in the hierarchical model (early areas; HP minus the mean of the '
+                                    f'two quadrants next to it, per-area jackknife SEs): {f(x)} (bracket);'), leg)
+        assert n == 1, 'f'
+    return leg
+
+
+def plot_v12(name='fig6_decoding_v12', source='jointhrf', decoder=DECODER, prediction='decode_simfit', bayes_dir=None,
+             bayes_next_dir=None, quiet_dir=None):
     """Fig. 6 in two rows. Row 1: a frames | b decoding quality per area over c the HP effect per area (shared ROI axis),
     d the pathways pooled beside c (the b key above d). Row 2: e data and model maps + bar sweep, f quadrants. Tops and
     bottoms of the axes boxes aligned within each row."""
@@ -1924,7 +2056,10 @@ def plot_v12(name='fig6_decoding_v12', source='jointhrf', decoder=DECODER, predi
     T1, B1, gap = 4.5, 2.74, .1
     hh = (T1 - B1 - gap) / 2
     fig.text(.02 / W, 4.74 / H, 'a', fontsize=8, fontweight='bold', va='center')
-    fig.text(.2 / W, 4.74 / H, 'Bar decoded in every area, lower facing HP', fontsize=7.5, color=STIM, va='center')
+    B = load_decode_bayes(bayes_dir) if bayes_dir else None
+    title = ('Bar decoded in every area; lower facing HP in V3 and early areas' if B is not None
+             else 'Bar decoded in every area, lower facing HP')
+    fig.text(.2 / W, 4.74 / H, title, fontsize=7.5, color=STIM, va='center')
     frame_axes = panel_frames(fig, (.6, B1, 2.3, T1 - B1), frames, W, H, style='magma', times=[15, 28, 72, 89],
                               labels=('Bar', f'Best run\nr = {ex_r:.2f}'.replace('0.', '.'), f'Mean\n(n = {n_group})'))
     xb0, xb1 = 3.62, 5.42
@@ -1944,12 +2079,12 @@ def plot_v12(name='fig6_decoding_v12', source='jointhrf', decoder=DECODER, predi
     ax_b.spines['bottom'].set_visible(False)
     letter(ax_b, 'b', x=-.2, y=.98)
     ax_c = fig.add_axes([xb0 / W, B1 / H, (xb1 - xb0) / W, hh / H])
-    panel_area_effect(ax_c, ast)
+    (panel_area_effect_bayes(ax_c, B) if B is not None else panel_area_effect(ax_c, ast))
     ax_c.set_xlim(ax_b.get_xlim())
     letter(ax_c, 'c', x=-.2, y=.98)
     xd0, xd1 = 5.68, 7.04
     ax_d = fig.add_axes([xd0 / W, B1 / H, (xd1 - xd0) / W, hh / H])
-    panel_pooled(ax_d, ast)
+    (panel_pooled_bayes(ax_d, B) if B is not None else panel_pooled(ax_d, ast))
     letter(ax_d, 'd', x=-.04, y=.98)
     # key of b in the corner above d
     for j, (lab, col) in enumerate((('Held-out run', STIM), ('Frames shuffled', '.45'))):
@@ -1980,7 +2115,7 @@ def plot_v12(name='fig6_decoding_v12', source='jointhrf', decoder=DECODER, predi
     cb.outline.set_linewidth(.4)
     cb.ax.set_xlabel('Decoded intensity (% vs mean)', fontsize=6.5, labelpad=2)
     ax_s = fig.add_axes([2.85 / W, B2 / H, 2.15 / W, s_ / H])
-    sweep_stats = panel_sweep_slim(ax_s, source, pred[2], icons=dict(w=.085, h=.38, y=-.66))
+    sweep_stats = panel_sweep_slim(ax_s, source, pred[2], icons=dict(w=.085, h=.38, y=-.66), show_stars=B is None)
     # model/data key on the row title line, right of the title
     kax = fig.add_axes([3.4 / W, 1.92 / H, 2.0 / W, .16 / H])
     kax.set_axis_off()
@@ -1988,7 +2123,14 @@ def plot_v12(name='fig6_decoding_v12', source='jointhrf', decoder=DECODER, predi
     kax.set_ylim(0, 1)
     glyph_key(kax, [('Gain-field model', 'line', FG, '-'), ('Data', 'point', FG, None)], x=.0, y=.5, dx=.5, seg=.1)
     ax_f = fig.add_axes([5.6 / W, B2 / H, 1.42 / W, s_ / H])
-    panel_quadrants_v10(ax_f, qe, qst, pred[0])
+    Bn = load_decode_bayes(bayes_next_dir) if bayes_next_dir else None
+    panel_quadrants_v10(ax_f, qe, dict(qst, p_adj=1.) if Bn is not None else qst, pred[0])
+    if Bn is not None:   # the HP vs next bracket from the hierarchical model (early pathway; f pools V1–V3)
+        st = bstars(Bn['post'].loc['early'].p_lt0)
+        if st:
+            y = 3.8
+            ax_f.plot([.2, .2, 1.2, 1.2], [y - .3, y, y, y - .3], color=FG, lw=.7)
+            ax_f.text(.7, y + .05, st, ha='center', va='bottom', fontsize=7, color=FG)
     letter(ax_f, 'f', x=-.36, y=1.02)
 
     fig.canvas.draw()
@@ -2021,6 +2163,8 @@ def plot_v12(name='fig6_decoding_v12', source='jointhrf', decoder=DECODER, predi
                             n_runs=len(qf), r_med=qf.r.median(), ap=APERTURE, quality=quality,
                             map_r=f2(map_r).lstrip('+'), sweep_stats=sweep_stats, q_lr=qst['p_lr'], quad=qst['text'],
                             pathways=pw_txt, areas=areas, pred_numbers=pt)
+    if B is not None:
+        leg = bayes_caption(leg, B, Bn, quiet_dir)
     save(fig, name, leg)
     return fig
 
@@ -2330,6 +2474,9 @@ if __name__ == '__main__':
     ap.add_argument('--v10', action='store_true', help='condensed Fig. 6 (plot_v10) and its supplements')
     ap.add_argument('--v12', action='store_true', help='Fig. 6 in two rows (plot_v12)')
     ap.add_argument('--v11', action='store_true', help='with --v10: row 3 full width, row bottoms aligned')
+    ap.add_argument('--bayes-dir', default=None, help='v12: c, d from the hierarchical model (decode_meta output)')
+    ap.add_argument('--bayes-next-dir', default=None, help='v12: f bracket from decode_meta --contrast hp_vs_next')
+    ap.add_argument('--quiet-dir', default=None, help='v12: decode_meta --subset quiet, quoted in the caption of d')
     ap.add_argument('--ecc-name', default=None, help='v10: name of the eccentricity supplement')
     ap.add_argument('--sweep-opposite', action='store_true',
                     help='c: the opposite-quadrant segment as a third line and icons of the quadrants each half crosses')
@@ -2348,7 +2495,8 @@ if __name__ == '__main__':
     elif a.step == 'plot_bar_crossing':
         plot_bar_crossing(name='figS_bar_crossing_response' + a.supp_suffix, source_note='')
     elif a.v12:
-        plot_v12(a.name, a.source, a.decoder, prediction=a.prediction or 'decode_simfit')
+        plot_v12(a.name, a.source, a.decoder, prediction=a.prediction or 'decode_simfit', bayes_dir=a.bayes_dir,
+                 bayes_next_dir=a.bayes_next_dir, quiet_dir=a.quiet_dir)
     elif a.v10:
         plot_v10(a.name, a.source, a.decoder, prediction=a.prediction or 'decode_simfit', supp_suffix=a.supp_suffix,
                  ecc_name=a.ecc_name, v11=a.v11)
