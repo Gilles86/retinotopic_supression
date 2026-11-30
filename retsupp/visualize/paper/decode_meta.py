@@ -22,10 +22,16 @@ from retsupp.visualize.paper.fig6_decoding import DECODER, QUAD_ANGLE
 from retsupp.visualize.paper.gain_meta_zs import PW_OF, bayes, wilcoxon_table
 
 
+CONTRAST = 'hp_vs_others'
+
+
 def effect(g):
-    """g: rows of one subject x area (some runs). HP minus mean of the others, % of the mean of the four."""
+    """g: rows of one subject x area (some runs). HP minus mean of the others (``CONTRAST`` 'hp_vs_others'), or HP minus
+    the mean of the two quadrants next to it ('hp_vs_next'), in % of the mean of the four."""
     r = g.groupby('pos').drive_bar.mean()
     r = r / r.mean() * 100 - 100
+    if CONTRAST == 'hp_vs_next':
+        return r['hp'] - r[['left', 'right']].mean()
     return r['hp'] - r.drop('hp').mean()
 
 
@@ -59,6 +65,8 @@ def collect(readout, exclude=(1, 2), subset=None):
 def main(a):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    global CONTRAST
+    CONTRAST = a.contrast
     t = collect(a.readout, subset=a.subset)
     t.to_csv(out / 'estimates.tsv', sep='\t', index=False)
     print('calibration (0.67 expected):', round(float(np.median(t.halfdiff / t.se)), 3),
@@ -78,5 +86,6 @@ if __name__ == '__main__':
     ap.add_argument('--readout', default='notes/data/decoding_readout_jointhrf_2026-11.tsv')
     ap.add_argument('--out', default='notes/data/decode_meta_2026-11-25')
     ap.add_argument('--subset', default=None, help='with a readout_display_state table: all, quiet or near')
+    ap.add_argument('--contrast', default='hp_vs_others', choices=['hp_vs_others', 'hp_vs_next'])
     ap.add_argument('--own', action='store_true', help='also fit each area on its own data (own_data.tsv)')
     main(ap.parse_args())
