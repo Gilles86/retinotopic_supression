@@ -10,7 +10,7 @@ X_dS, X_T, X_D: the main model's free gains (zero-sum sustained field, target, t
 linear in the gains); X_g: the change of the prediction when every voxel's pRF centre moves by h towards the run's HP
 location (central difference, ±h), i.e. a gaze offset of g towards HP. Stored per run: A_r, b_r (four terms), c_r, so
 the joint solve (dS = dS_fit + ΔdS together with g), the solve without g, and jackknife SEs are done offline.
-``lin_err``: |forward − backward| difference of X_g relative to its size.
+``lin_err``: ‖forward − backward difference‖ / ‖X_g‖ over all rows and voxels.
 
     python -m retsupp.modeling.gaze_offset_terms 3 --rois V1     # canary
 """
@@ -76,7 +76,7 @@ def main(subject, bids_folder, rois, output_subdir, overlay_root, hrf_table, h):
                     sl = slice(rm.start, rm.start + rm.n_T)
                     xg[sl] = (Pp[sl] - Pm[sl]) / (2 * h)
                     fwd[sl], bwd[sl] = (Pp[sl] - P[sl]) / h, (P[sl] - Pm[sl]) / h
-        lin = float(np.abs(fwd - bwd).max() / max(np.abs(xg).max(), 1e-12))
+        lin = float(np.linalg.norm(fwd - bwd) / max(np.linalg.norm(xg), 1e-12))   # curvature over the step, relative
         Xs = np.stack([x_ds, X['g_T'], x_d, xg])
         A, b, c = run_stats(Xs, Y - P, run_meta)
         fitted = dict(dS=float(pars['g_HP'].iloc[0] - pars['g_LP'].iloc[0]), target=float(pars['g_T_dyn'].iloc[0]),
@@ -99,6 +99,6 @@ if __name__ == '__main__':
     ap.add_argument('--output-subdir', default='gaze_offset_terms_2026-11-30')
     ap.add_argument('--overlay-root', default=REF)
     ap.add_argument('--hrf-table', default='/shares/zne.uzh/gdehol/ds-retsupp/derivatives/paper_2026-11/roi_hrf_dog_final2.tsv')
-    ap.add_argument('--h', type=float, default=0.1, help='pRF displacement (deg) for the gaze derivative')
+    ap.add_argument('--h', type=float, default=0.02, help='pRF displacement (deg) for the gaze derivative')
     a = ap.parse_args()
     main(a.subject, a.bids_folder, a.rois, a.output_subdir, a.overlay_root, a.hrf_table, a.h)
