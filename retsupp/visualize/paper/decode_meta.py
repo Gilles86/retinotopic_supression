@@ -41,7 +41,11 @@ def effect(g):
 
 
 def collect(readout, exclude=(1, 2), subset=None):
-    d = pd.read_csv(readout, sep='\t')
+    if '*' in str(readout):           # per-run readout files of decode_final (one decoder folder)
+        import glob
+        d = pd.concat(pd.read_csv(f, sep='\t') for f in sorted(glob.glob(str(readout))))
+    else:
+        d = pd.read_csv(readout, sep='\t')
     if 'decoder' not in d:            # decode/readout_display_state.py output: one decoder, frames split by subset
         d['decoder'] = DECODER
     if subset is not None:
