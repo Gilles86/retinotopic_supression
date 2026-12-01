@@ -154,7 +154,33 @@ def summarise(excl):
 LIM = (-10.5, 11.6)      # y range of the subject-dot panels; values beyond it are drawn as triangles at the edge
 
 
-def dots(ax, x, v, color, seed, w=.09, s=4, lim=LIM):
+BAYES = None   # --bayes-dir: d and e from the hierarchical model (decode_meta outputs per selection)
+UNIT = {'All areas': 'all', 'Early': 'early', 'Dorsal': 'dorsal', 'Occipitotemporal': 'occipitotemporal'}
+
+
+def bayes_tables(root):
+    out = {}
+    for s, src, _ in SELECTIONS:
+        d = Path(root) / f'{src}_free_hp_vs_others'
+        if (d / 'bayes.tsv').exists():
+            b = pd.read_csv(d / 'bayes.tsv', sep='\t')
+            out[s] = dict(post=b[b.level.isin(['overall', 'group'])].set_index('unit'),
+                          own=pd.read_csv(d / 'own_data.tsv', sep='\t').set_index('unit'),
+                          est=pd.read_csv(d / 'estimates.tsv', sep='\t'))
+    return out
+
+
+def bstar(P):
+    return '***' if P > .9995 else '**' if P > .995 else '*' if P > .975 else ''
+
+
+def post_point(ax, x, r, color, ms=3.6):
+    P = r.p_lt0
+    ax.errorbar(x, r['mean'], yerr=[[r['mean'] - r.hdi_lo], [r.hdi_hi - r['mean']]], fmt='o', ms=ms, color=color,
+                mec='w', mew=.5, lw=1.1, capsize=0, zorder=4, alpha=1 if P > .975 else .55)
+
+
+def dots(ax, x, v, color, seed, w=.09, s=4, lim=LIM, summary=True):
     v = pd.Series(v).dropna().to_numpy()
     rng = np.random.default_rng(seed)
     jx = x + rng.uniform(-w, w, len(v))
@@ -165,8 +191,9 @@ def dots(ax, x, v, color, seed, w=.09, s=4, lim=LIM):
         k = (v > hi) if m == '^' else (v < lo)
         if k.any():
             ax.scatter(jx[k], np.full(k.sum(), y), s=9, marker=m, facecolor='none', edgecolor=color, lw=.6, zorder=3)
-    ax.errorbar(x + w + .07, v.mean(), yerr=v.std(ddof=1) / np.sqrt(len(v)), fmt='o', ms=3.6, color=color, mec='w', mew=.5, lw=1.1,
-                capsize=0, zorder=4)
+    if summary:
+        ax.errorbar(x + w + .07, v.mean(), yerr=v.std(ddof=1) / np.sqrt(len(v)), fmt='o', ms=3.6, color=color, mec='w',
+                    mew=.5, lw=1.1, capsize=0, zorder=4)
 
 
 def p_stack(ax, x, y, ps, colors, fs=5.5, dy=1.05):
@@ -261,10 +288,24 @@ def plot(tab, keep, name, n_note):
     groups = ['All areas', 'Early', 'Dorsal', 'Occipitotemporal']
     for i, k in enumerate(groups):
         for s in sels:
-            st = keep[s]['ast']['pooled'][k]
             x = i + off[s] * 1.3
-            dots(ax, x, st['v'], COLORS[s], 40 + i * 10 + sels.index(s), w=.06, s=3)
-        p_stack(ax, i + .05, LIM[1], [keep[s]['ast']['pooled'][k]['p'] for s in sels], [COLORS[s] for s in sels])
+            if BAYES is not None:
+                e = BAYES[s]['est']
+                rois = None if k == 'All areas' else dict(PATHWAYS)[k] if isinstance(PATHWAYS, (list, tuple)) else PATHWAYS[k]
+                v = (e if rois is None else e[e.roi.isin(rois)]).groupby('subject').y.mean()
+                dots(ax, x, v, COLORS[s], 40 + i * 10 + sels.index(s), w=.06, s=3, summary=False)
+                post_point(ax, x + .13, BAYES[s]['post'].loc[UNIT[k]], COLORS[s])
+            else:
+                st = keep[s]['ast']['pooled'][k]
+                dots(ax, x, st['v'], COLORS[s], 40 + i * 10 + sels.index(s), w=.06, s=3)
+        if BAYES is not None:
+            for j, s in enumerate(sels):
+                P = BAYES[s]['post'].loc[UNIT[k]].p_lt0
+                ax.text(i + .05, LIM[1] - j * 1.05, (bstar(P) + ' ' if bstar(P) else '') +
+                        ('P > .999' if P > .9995 else f'P = {P:.3f}'.replace('0.', '.', 1)), ha='center', va='top',
+                        fontsize=5.5, color=COLORS[s])
+        else:
+            p_stack(ax, i + .05, LIM[1], [keep[s]['ast']['pooled'][k]['p'] for s in sels], [COLORS[s] for s in sels])
     ax.axhline(0, color='.6', lw=.6, ls='--', zorder=0)
     ax.set_ylim(*LIM)
     ax.set_yticks([-8, -4, 0, 4, 8])
@@ -280,8 +321,17 @@ def plot(tab, keep, name, n_note):
     ax = axes(.55, 2.2, 3.6, 1.45)
     for s in sels:
         for r in ROI_ORDER_ALL:
-            st = keep[s]['ast']['area'][r]
             x = ROI_X[r] + off[s]
+            if BAYES is not None:
+                if r not in BAYES[s]['own'].index:
+                    continue
+                o = BAYES[s]['own'].loc[r]
+                post_point(ax, x, o, COLORS[s], ms=3)
+                if bstar(o.p_lt0):
+                    ax.text(x, 5.6 + .9 * sels.index(s), bstar(o.p_lt0), ha='center', va='center', fontsize=6.5,
+                            color=COLORS[s])
+                continue
+            st = keep[s]['ast']['area'][r]
             sig = st['q'] < .05
             ax.errorbar(x, st['m'], yerr=st['se'], fmt='o', ms=3, color=COLORS[s], mec='w', mew=.4, lw=.9, capsize=0,
                         zorder=4)
@@ -421,7 +471,10 @@ if __name__ == '__main__':
     ap.add_argument('--exclude-subjects', nargs='*', type=int, default=[1, 2])
     ap.add_argument('--name', default='figS_decoding_voxel_selection_n28')
     ap.add_argument('--table', default=str(DATA / 'decoding_voxel_selection_2026-11.tsv'))
+    ap.add_argument('--bayes-dir', default=None, help='d, e from the hierarchical model (decode_meta per selection)')
     a = ap.parse_args()
+    if a.bayes_dir:
+        BAYES = bayes_tables(a.bayes_dir)
     tab, keep = summarise(set(a.exclude_subjects))
     tab.to_csv(a.table, sep='\t', index=False)
     print(tab.drop(columns=[c for c in ['test'] if c in tab]).round(4).to_string(index=False))

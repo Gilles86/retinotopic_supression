@@ -61,6 +61,7 @@ TGT, DIS = 'opp', 'left'          # target opposite HP; distractor at the LP loc
 
 
 ZERO_SUM = False   # --zero-sum: draw the sustained field as zero-sum (LP = -dS/4, HP = 3/4 dS) of the dS drawn
+AREA_OWN = False
 TARGET_YLIM = (-25, 85)   # --target-ylim: panel b's y range (%) with --bayes-dir
 HP_ANGLE = 0.      # --hp-angle: where HP is drawn, degrees clockwise from the top (45: upper right, a real search position)
 
@@ -683,12 +684,12 @@ def main(gain_table, conditional_table, slope_table, sigma_table, suffix, per_ar
     # b: target and distractor gain per area (the earlier a)
     yb = y_bottom - .05
     d_rois = t[(t.model == 'DoG') & (t.term == 'D') & (t.q < .05)].roi.tolist()
-    if B is not None:
-        d_rois = B['sm']['distractor'].query('q < .05').index.tolist()
+    if B is not None:   # heading: single areas credible on their own data (each area fitted without pooling)
+        d_rois = area_only_credible(B, 'distractor')
     d_where = ' in ' + ', '.join(d_rois) if d_rois else ' nowhere reliably'
     t_rois = t[(t.model == 'DoG') & (t.term == 'T') & (t.q < .05)].roi.tolist()
     if B is not None:
-        t_rois = B['sm']['target'].query('q < .05 and median > 0').index.tolist()   # credible gains, not losses
+        t_rois = area_only_credible(B, 'target')   # credible gains, not losses
     t_where = (' in every area' if len(t_rois) == 9 else ' beyond V1' if set(t_rois) == set(ROI_ORDER) - {'V1'}
                else f' in {len(t_rois)} of 9 areas')
     row(fig, yb, 'b', [('Gain at the ', FG), ('target', TARGET), (t_where, FG),
@@ -704,8 +705,9 @@ def main(gain_table, conditional_table, slope_table, sigma_table, suffix, per_ar
         sm100 = lambda term: sm(term).assign(median=lambda x: x['median'] * k, ci_low=lambda x: x.ci_low * k,
                                              ci_high=lambda x: x.ci_high * k)
         if B is not None:
-            F.dot_panel(ax, [(B['est']['target'], 'y', TARGET, B['sm']['target']),
-                             (B['est']['distractor'], 'y', DISTRACTOR, B['sm']['distractor'])], TARGET_YLIM,
+            smk = 'sm_own' if AREA_OWN else 'sm'
+            F.dot_panel(ax, [(B['est']['target'], 'y', TARGET, B[smk]['target']),
+                             (B['est']['distractor'], 'y', DISTRACTOR, B[smk]['distractor'])], TARGET_YLIM,
                         'Gain change (%)')
             pooled_bayes(ax, B, TARGET_YLIM, series=(('target', TARGET), ('distractor', DISTRACTOR)))
             ax.set_yticks([0, 40, 80])
@@ -727,7 +729,7 @@ def main(gain_table, conditional_table, slope_table, sigma_table, suffix, per_ar
     ax = at(LX, Y(y2 + .62 + ch), 6.45 if split_d else PW, ch)     # split: c over the full width, as b
     if v9:
         if B is not None:
-            F.dot_panel(ax, [(B['est']['dS'], 'y', HP, B['sm']['dS'])], (-25, 15), 'HP − LP (%)')
+            F.dot_panel(ax, [(B['est']['dS'], 'y', HP, B['sm_own' if AREA_OWN else 'sm']['dS'])], (-25, 15), 'HP − LP (%)')
             ax.set_yticks([-20, -10, 0, 10])
             pooled_c = pooled_bayes(ax, B, (-25, 15))
         else:
@@ -871,6 +873,11 @@ def main(gain_table, conditional_table, slope_table, sigma_table, suffix, per_ar
     return p
 
 
+def load_alone(path):
+    from retsupp.visualize.paper.tableS_gain_estimates import load_alone as la
+    return la(path)
+
+
 def load_bayes(bayes_dir, variant='t'):
     """dS_meta outputs: per-cell estimates (in %, re-solved around the joint fit, with jackknife SEs) and the
     hierarchical model's posteriors. Summaries in dot_panel's format: median = posterior mean, ci = 95% HDI, and
@@ -878,13 +885,22 @@ def load_bayes(bayes_dir, variant='t'):
     est = pd.read_csv(f'{bayes_dir}/estimates.tsv', sep='\t')
     b = pd.read_csv(f'{bayes_dir}/bayes.tsv', sep='\t')
     b = b[b.variant == variant]
-    out = dict(est={}, sm={}, post=b, variant=variant)
+    out = dict(est={}, sm={}, post=b, variant=variant, alone=load_alone(f'{bayes_dir}/no_pooling_per_area.tsv'))
     for term in ('dS', 'target', 'distractor'):
         out['est'][term] = est[est.term == term]
         a = b[(b.question == term) & (b.level == 'area')].set_index('unit').loc[ROI_ORDER]
         out['sm'][term] = pd.DataFrame(dict(median=a['mean'], ci_low=a.hdi_lo, ci_high=a.hdi_hi,
                                             q=2 * (1 - np.maximum(a.p_gt0, a.p_lt0))))
+        al = out['alone'].xs(term, level='term').reindex(ROI_ORDER)
+        out.setdefault('sm_own', {})[term] = pd.DataFrame(dict(median=al['mean'], ci_low=al.hdi_lo, ci_high=al.hdi_hi,
+                                                               q=2 * (1 - np.maximum(al.p_gt0, al.p_lt0))))
     return out
+
+
+def area_only_credible(B, term):
+    """Areas whose gain is credibly above 0 (P(> 0) > .975) when the area is fitted on its own, in ROI order."""
+    a = B['alone']
+    return [r for r in ROI_ORDER if (term, r) in a.index and a.loc[(term, r), 'p_gt0'] > .975]
 
 
 BAYES_UNITS = [('all', 'All\nareas', -4.3), ('early', 'Early', -3.25), ('dorsal', 'Dorsal', -2.45),
@@ -989,8 +1005,7 @@ def bayes_legend(legend, B, n):
            f"{credible('target')}; distractor {credible('distractor')}. "
            f"c, Sustained gain at HP minus at LP (dS). Left of the divider, the mean over all nine areas "
            f"{f(g('dS', 'all'), '%')} and the pathway means: early {f(g('dS', 'early'), '%')}, dorsal "
-           f"{f(g('dS', 'dorsal'), '%')}, occipitotemporal {f(g('dS', 'occipitotemporal'), '%')}. Per area: "
-           f"{areas('dS')}. Without the SEs (each estimate weighted equally) nothing is credible, because a few "
+           f"{f(g('dS', 'dorsal'), '%')}, occipitotemporal {f(g('dS', 'occipitotemporal'), '%')}. Without the SEs (each estimate weighted equally) nothing is credible, because a few "
            f"participant × area estimates are very noisy (SEs up to 3 times the gain itself).")
     return head + txt
 
@@ -1356,7 +1371,10 @@ if __name__ == '__main__':
     ap.add_argument('--bayes-variant', default='t', choices=['t', 'normal', 'no_se'])
     ap.add_argument('--map-areas', nargs=3, default=None, help='the three areas of the panel-a maps (default V3 hV4 TO)')
     ap.add_argument('--target-ylim', nargs=2, type=float, default=None, help='panel b y range in %% (default -25 85)')
+    ap.add_argument('--area-own', action='store_true', help='--bayes-dir: per-area points and stars from each area '
+                    'fitted on its own data (no_pooling_per_area.tsv); pooled columns unchanged')
     a = ap.parse_args()
+    AREA_OWN = a.area_own
     ZERO_SUM = a.zero_sum
     if a.target_ylim:
         TARGET_YLIM = tuple(a.target_ylim)
