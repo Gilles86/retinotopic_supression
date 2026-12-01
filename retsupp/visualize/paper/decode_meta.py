@@ -30,8 +30,13 @@ def effect(g):
     the mean of the two quadrants next to it ('hp_vs_next'), in % of the mean of the four."""
     r = g.groupby('pos').drive_bar.mean()
     r = r / r.mean() * 100 - 100
+    nxt = r[['left', 'right']].mean()
     if CONTRAST == 'hp_vs_next':
-        return r['hp'] - r[['left', 'right']].mean()
+        return r['hp'] - nxt
+    if CONTRAST == 'opp_vs_next':
+        return r['opposite'] - nxt
+    if CONTRAST == 'gaze_sum':          # (HP − next) + (opposite − next): 0 under a uniform gaze shift
+        return r['hp'] + r['opposite'] - 2 * nxt
     return r['hp'] - r.drop('hp').mean()
 
 
@@ -86,6 +91,6 @@ if __name__ == '__main__':
     ap.add_argument('--readout', default='notes/data/decoding_readout_jointhrf_2026-11.tsv')
     ap.add_argument('--out', default='notes/data/decode_meta_2026-11-25')
     ap.add_argument('--subset', default=None, help='with a readout_display_state table: all, quiet or near')
-    ap.add_argument('--contrast', default='hp_vs_others', choices=['hp_vs_others', 'hp_vs_next'])
+    ap.add_argument('--contrast', default='hp_vs_others', choices=['hp_vs_others', 'hp_vs_next', 'opp_vs_next', 'gaze_sum'])
     ap.add_argument('--own', action='store_true', help='also fit each area on its own data (own_data.tsv)')
     main(ap.parse_args())
