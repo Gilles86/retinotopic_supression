@@ -56,7 +56,7 @@ def main(npz_dir, out_dir):
     d = collect(npz_dir)
     d.to_csv(out / 'estimates.tsv', sep='\t', index=False)
     print(d.groupby(['scenario', 'term']).agg(n=('y', 'size'), median=('y', 'median'), truth=('truth', 'first'),
-                                              lin_vs_lm=('y_lin', lambda s: 0)).to_string())
+                                              median_lin=('y_lin', 'median')).to_string())
     rows = []
     for (sc, term), t in d.groupby(['scenario', 'term']):
         t = t[np.isfinite(t.se) & (t.se > 0)].reset_index(drop=True)
