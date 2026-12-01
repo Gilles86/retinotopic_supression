@@ -23,6 +23,7 @@ from retsupp.visualize.paper.gain_meta_zs import PW_OF, bayes, wilcoxon_table
 
 
 CONTRAST = 'hp_vs_others'
+DECODER_SEL = DECODER
 
 
 def effect(g):
@@ -50,7 +51,7 @@ def collect(readout, exclude=(1, 2), subset=None):
         d['decoder'] = DECODER
     if subset is not None:
         d = d[d.subset == subset]
-    d = d[(d.decoder == DECODER) & ~d.subject.isin(exclude)].copy()
+    d = d[(d.decoder == DECODER_SEL) & ~d.subject.isin(exclude)].copy()
     rel = (d.quadrant.map(QUAD_ANGLE) - d.hp_location.map(QUAD_ANGLE)) % 360
     d['pos'] = rel.map({0: 'hp', 90: 'left', 180: 'opposite', 270: 'right'})
     d['runkey'] = d.session.astype(str) + '_' + d.run.astype(str)
@@ -74,8 +75,8 @@ def collect(readout, exclude=(1, 2), subset=None):
 def main(a):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    global CONTRAST
-    CONTRAST = a.contrast
+    global CONTRAST, DECODER_SEL
+    CONTRAST, DECODER_SEL = a.contrast, a.decoder
     t = collect(a.readout, subset=a.subset)
     t.to_csv(out / 'estimates.tsv', sep='\t', index=False)
     print('calibration (0.67 expected):', round(float(np.median(t.halfdiff / t.se)), 3),
@@ -95,6 +96,7 @@ if __name__ == '__main__':
     ap.add_argument('--readout', default='notes/data/decoding_readout_jointhrf_2026-11.tsv')
     ap.add_argument('--out', default='notes/data/decode_meta_2026-11-25')
     ap.add_argument('--subset', default=None, help='with a readout_display_state table: all, quiet or near')
+    ap.add_argument('--decoder', default=DECODER, help='free (Fig. 6) or outline')
     ap.add_argument('--contrast', default='hp_vs_others', choices=['hp_vs_others', 'hp_vs_next', 'opp_vs_next', 'gaze_sum'])
     ap.add_argument('--own', action='store_true', help='also fit each area on its own data (own_data.tsv)')
     main(ap.parse_args())
