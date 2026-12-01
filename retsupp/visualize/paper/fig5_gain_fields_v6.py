@@ -1371,10 +1371,14 @@ if __name__ == '__main__':
     ap.add_argument('--bayes-variant', default='t', choices=['t', 'normal', 'no_se'])
     ap.add_argument('--map-areas', nargs=3, default=None, help='the three areas of the panel-a maps (default V3 hV4 TO)')
     ap.add_argument('--target-ylim', nargs=2, type=float, default=None, help='panel b y range in %% (default -25 85)')
+    ap.add_argument('--trend', action='store_true', help='† for a posterior probability of the sign in (.95, .975]')
     ap.add_argument('--area-own', action='store_true', help='--bayes-dir: per-area points and stars from each area '
                     'fitted on its own data (no_pooling_per_area.tsv); pooled columns unchanged')
     a = ap.parse_args()
     AREA_OWN = a.area_own
+    if a.trend:   # † for .95 < P(sign) <= .975 (q = 2(1 − P) in [.05, .10)), as Fig. 6
+        _stars = F.stars
+        F.stars = lambda q: _stars(q) or ('†' if q < .10 else '')
     ZERO_SUM = a.zero_sum
     if a.target_ylim:
         TARGET_YLIM = tuple(a.target_ylim)
