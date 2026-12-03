@@ -1,0 +1,67 @@
+split	term	unit	n	rho	lo	hi	sb
+oddeven	HP-LP	V1	28	0.130	-0.287	0.528	0.231
+oddeven	HP-LP	V2	28	0.325	-0.109	0.653	0.491
+oddeven	HP-LP	V3	28	0.564	0.200	0.821	0.721
+oddeven	HP-LP	V3AB	27	0.478	0.080	0.792	0.647
+oddeven	HP-LP	IPS	25	0.457	-0.048	0.807	0.627
+oddeven	HP-LP	hV4	28	0.545	0.133	0.834	0.706
+oddeven	HP-LP	VO	21	0.678	0.273	0.910	0.808
+oddeven	HP-LP	LO	28	0.788	0.547	0.932	0.882
+oddeven	HP-LP	TO	28	0.396	-0.032	0.819	0.568
+oddeven	HP-LP	pooled within area	241	0.478	0.322	0.622	0.647
+oddeven	HP-LP	mean over areas	28	0.372	-0.076	0.695	0.542
+oddeven	distractor	V1	28	0.373	-0.041	0.727	0.543
+oddeven	distractor	V2	28	0.417	0.040	0.708	0.588
+oddeven	distractor	V3	28	0.483	0.179	0.693	0.651
+oddeven	distractor	V3AB	27	0.661	0.285	0.903	0.796
+oddeven	distractor	IPS	25	0.613	0.247	0.861	0.760
+oddeven	distractor	hV4	28	0.386	-0.082	0.787	0.557
+oddeven	distractor	VO	21	0.812	0.480	0.960	0.896
+oddeven	distractor	LO	28	0.404	-0.050	0.744	0.575
+oddeven	distractor	TO	28	0.202	-0.278	0.643	0.336
+oddeven	distractor	pooled within area	241	0.469	0.347	0.575	0.638
+oddeven	distractor	mean over areas	28	0.530	0.179	0.769	0.693
+oddeven	target	V1	28	0.519	0.171	0.777	0.683
+oddeven	target	V2	28	0.541	0.132	0.779	0.702
+oddeven	target	V3	28	0.832	0.606	0.945	0.908
+oddeven	target	V3AB	27	0.877	0.693	0.966	0.935
+oddeven	target	IPS	25	0.891	0.640	0.986	0.942
+oddeven	target	hV4	28	0.881	0.703	0.960	0.937
+oddeven	target	VO	21	0.891	0.663	0.970	0.942
+oddeven	target	LO	28	0.853	0.605	0.968	0.921
+oddeven	target	TO	28	0.425	-0.053	0.827	0.596
+oddeven	target	pooled within area	241	0.737	0.638	0.810	0.849
+oddeven	target	mean over areas	28	0.694	0.453	0.838	0.819
+session	HP-LP	V1	28	0.478	0.041	0.834	0.647
+session	HP-LP	V2	28	0.008	-0.425	0.405	0.016
+session	HP-LP	V3	28	0.367	-0.055	0.788	0.537
+session	HP-LP	V3AB	27	0.272	-0.244	0.736	0.427
+session	HP-LP	IPS	25	0.411	-0.030	0.769	0.582
+session	HP-LP	hV4	28	0.637	0.288	0.855	0.778
+session	HP-LP	VO	21	0.199	-0.391	0.659	0.332
+session	HP-LP	LO	28	0.361	-0.108	0.732	0.531
+session	HP-LP	TO	28	0.667	0.262	0.935	0.800
+session	HP-LP	pooled within area	241	0.382	0.239	0.521	0.552
+session	HP-LP	mean over areas	28	0.418	0.039	0.723	0.589
+session	distractor	V1	28	0.391	-0.056	0.747	0.562
+session	distractor	V2	28	-0.080	-0.514	0.409	-0.175
+session	distractor	V3	28	0.119	-0.221	0.474	0.213
+session	distractor	V3AB	27	0.038	-0.412	0.501	0.074
+session	distractor	IPS	25	0.616	0.192	0.889	0.762
+session	distractor	hV4	28	0.534	0.132	0.804	0.696
+session	distractor	VO	21	0.740	0.372	0.916	0.851
+session	distractor	LO	28	0.413	-0.064	0.810	0.584
+session	distractor	TO	28	0.296	-0.209	0.704	0.456
+session	distractor	pooled within area	241	0.327	0.191	0.450	0.493
+session	distractor	mean over areas	28	0.321	-0.063	0.613	0.486
+session	target	V1	28	-0.014	-0.433	0.466	-0.029
+session	target	V2	28	-0.048	-0.503	0.357	-0.101
+session	target	V3	28	0.617	0.324	0.820	0.763
+session	target	V3AB	27	0.697	0.351	0.898	0.822
+session	target	IPS	25	0.807	0.538	0.942	0.893
+session	target	hV4	28	0.658	0.260	0.926	0.794
+session	target	VO	21	0.792	0.400	0.978	0.884
+session	target	LO	28	0.599	0.190	0.896	0.749
+session	target	TO	28	0.573	0.148	0.895	0.728
+session	target	pooled within area	241	0.505	0.378	0.635	0.671
+session	target	mean over areas	28	0.195	-0.204	0.549	0.326
