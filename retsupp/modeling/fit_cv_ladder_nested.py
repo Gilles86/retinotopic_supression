@@ -145,6 +145,7 @@ from retsupp.modeling.sigma_tied import SigmaTiedDN, SigmaTiedDoG
 from retsupp.modeling.dn_baseline_field import NEW as BF_TERMS, DNBaselineField
 from retsupp.modeling.dog_centre_surround_field import NEW as KAPPA, DoGCentreSurroundField
 from retsupp.modeling.dog_centre_surround_field import NEW_T as KAPPA_T, DoGCentreSurroundTargetField
+from retsupp.modeling.dn_pool_field import DNPoolField
 from retsupp.modeling.hp_item_gain import CLASSES as HP_ITEM_CLASSES, MODES as HP_ITEM_TERMS
 from retsupp.modeling.gauss_attention_field import gauss_init, gaussian
 from retsupp.modeling.local_models import (
@@ -200,6 +201,9 @@ LADDER = {
     'm6_TDS_dS_dogk_zs': ('free', 'free', 'tied', 'free', 'free', 'free', 'm5_TDS_dS_zs'),
     # The main model with the transient target field split between the DoG centre and surround (tilt κ_T), zero-sum.
     'm6_TDS_dS_dogkT_zs': ('free', 'free', 'tied', 'free', 'free', 'free', 'm5_TDS_dS_zs'),
+    # DN only: the sustained (κ) or target (κ_T) field split between the activation and the normalization pool.
+    'm6_TDS_dS_dnk_zs': ('free', 'free', 'tied', 'free', 'free', 'free', 'm5_TDS_dS_zs'),
+    'm6_TDS_dS_dnkT_zs': ('free', 'free', 'tied', 'free', 'free', 'free', 'm5_TDS_dS_zs'),
 }
 # Zero-sum sustained field (notes/joint_optimisation_2026-11-13.md, notes/zero_sum_refit_2026-11-13.md). With the pRFs
 # free, the condition-invariant part of the sustained field, 1 + g·Σ_ℓ A_ℓ, is a reshaping of every pRF, so its level
@@ -222,10 +226,12 @@ LADDER = {
 #   m6_TDS_dS_dogkT_zs  m5_TDS_dS_zs + the centre/surround tilt κ_T of the *target* field
 #               (DoGCentreSurroundTargetField; sustained κ fixed at 0), starts: the m5_TDS_dS_zs fit with κ_T = 0
 #               (asserted to reproduce it) and the same with κ_T = ±1
+#   m6_TDS_dS_dnk_zs / m6_TDS_dS_dnkT_zs  --family dn: the same two tilts between the activation and the
+#               normalization pool of the DN pRF (``dn_pool_field``), same starts
 ZERO_SUM_MODELS = ('m4_TDS_zs', 'm7_full_zs', 'm5_TDS_dS_zs', 'm6_TDS_dS_adjopp_zs', 'm6_TDS_dS_dogk_zs',
-                   'm6_TDS_dS_dogkT_zs')
+                   'm6_TDS_dS_dogkT_zs', 'm6_TDS_dS_dnk_zs', 'm6_TDS_dS_dnkT_zs')
 ZERO_SUM_CONSTRAINED = ('m7_full_zs', 'm5_TDS_dS_zs', 'm6_TDS_dS_adjopp_zs', 'm6_TDS_dS_dogk_zs',
-                        'm6_TDS_dS_dogkT_zs')   # g_HP + 3·g_LP = 0
+                        'm6_TDS_dS_dogkT_zs', 'm6_TDS_dS_dnk_zs', 'm6_TDS_dS_dnkT_zs')   # g_HP + 3·g_LP = 0
 ZERO_SUM_COLD = {'m7_full_zs': 'm7_full', 'm5_TDS_dS_zs': 'm5_TDS_dS'}   # clamped fit projected onto zero-sum
 ZERO_SUM_NO_SUSTAINED = ('m4_TDS_zs',)   # σ_AF has no effect (both sustained gains 0): not fitted
 # Models fitted on top of finished ladders, run only when asked: the target gain split by target at HP vs
@@ -245,8 +251,9 @@ THETA_STARTS = (0.785398, -0.785398, 1.570796)   # extra θ starts (parent σ's)
 # (from κ = 0, checked to reproduce m7, and from κ = ±1); dogcen / dogsur are the special cases κ = +1 / −1 (field on
 # the centre / surround pooling only), fitted only when asked.
 CS_FIELD = {'m8_full_dogk': None, 'm8_full_dogcen': 1.0, 'm8_full_dogsur': -1.0, 'm6_TDS_dS_dogk_zs': None,
-            'm6_TDS_dS_dogkT_zs': 0.0}
-CS_TARGET = ('m6_TDS_dS_dogkT_zs',)   # κ_T on the target field (sustained κ fixed at CS_FIELD's value, 0)
+            'm6_TDS_dS_dogkT_zs': 0.0, 'm6_TDS_dS_dnk_zs': None, 'm6_TDS_dS_dnkT_zs': 0.0}
+DN_POOL = ('m6_TDS_dS_dnk_zs', 'm6_TDS_dS_dnkT_zs')   # the CS_FIELD models of the DN family
+CS_TARGET = ('m6_TDS_dS_dogkT_zs', 'm6_TDS_dS_dnkT_zs')   # κ_T on the target field (sustained κ fixed at CS_FIELD's value, 0)
 KAPPA_STARTS = (1.0, -1.0)   # extra κ starts of dogk (parent σ's and gains)
 # DoG only: at the HP location the transient target and distractor gains are scaled by (1 + h) (hpmult) or get + a
 # (hpadd), h / a shared (``hp_item_gain``). Both are m5_TDS_dS (no dT, dD) plus one term, so they have the same
@@ -997,7 +1004,10 @@ def main(subject, bids_folder, rois, cv_scheme='loco', resolution=50,
             free_sh = [p for p in shared if p != 'sigma_T_dyn'] + extra_terms(name)
             if name in ZERO_SUM_NO_SUSTAINED:
                 free_sh = [p for p in free_sh if p != 'sigma_AF']
-            free_pv = [p for p in labels if p not in shared and p not in fixed]
+            # The shared terms a model adds are not in shared_pars_for; listed as per-voxel columns too, they enter the
+            # Jacobian twice and the step of every voxel's pRF is computed for a term that cannot move per voxel.
+            free_pv = [p for p in labels if p not in shared and p not in fixed and p not in (KAPPA, KAPPA_T)
+                       and p not in extra_terms(name)]
             if family == 'gauss':   # the Gaussian classes keep the surround columns at 0, with no gradient
                 free_pv = [p for p in free_pv if p not in ('srf_amplitude', 'srf_size')]
             fix = ('zerosum', None) if name in ZERO_SUM_CONSTRAINED else None
@@ -1236,6 +1246,15 @@ def main(subject, bids_folder, rois, cv_scheme='loco', resolution=50,
                             hrf_model=hrf_model, condition_indicator=d['condition_indicator'],
                             dynamic_indicator=d['dynamic_indicator'], target_indicator=d['target_indicator'],
                             ring_positions=ring_positions, sign_pattern=sp)
+                    if name in DN_POOL:
+                        if family != 'dn':
+                            raise ValueError(f'{name} needs --family dn')
+                        return DNPoolField(
+                            free=KAPPA_T if name in CS_TARGET else KAPPA,
+                            grid_coordinates=grid_coords, paradigm=d['paradigm'], hrf_model=hrf_model,
+                            condition_indicator=d['condition_indicator'], dynamic_indicator=d['dynamic_indicator'],
+                            target_indicator=d['target_indicator'], ring_positions=ring_positions,
+                            sign_pattern=sp, item_scale_mode=item_scale)
                     if name in CS_FIELD:
                         if family != 'dog':
                             raise ValueError(f'{name} needs --family dog')
