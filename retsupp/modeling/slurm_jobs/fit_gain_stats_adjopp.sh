@@ -21,6 +21,6 @@ export CUDA_VISIBLE_DEVICES="" TF_NUM_INTRAOP_THREADS="${SLURM_CPUS_PER_TASK:-2}
 CODE_DIR="${CODE_DIR:-$(cd "${SLURM_SUBMIT_DIR}" && git rev-parse --show-toplevel)}"
 export PYTHONPATH="${CODE_DIR}${PYTHONPATH:+:$PYTHONPATH}"
 echo "Code: ${CODE_DIR} @ $(git -C "$CODE_DIR" rev-parse --short HEAD)"
-"$HOME/data/conda/envs/retsupp_cuda/bin/python" -u -m retsupp.modeling.fit_gain_stats_adjopp "$subject" ${ROIS:+--rois $ROIS}
+"$HOME/data/conda/envs/retsupp_cuda/bin/python" -u -m retsupp.modeling.fit_gain_stats_adjopp "$subject" ${ROIS:+--rois $ROIS} ${ROOT:+--root $ROOT} ${OUTPUT_SUBDIR:+--output-subdir $OUTPUT_SUBDIR}
 rm -rf "$TMPDIR"
 echo "Finished $(date)"
