@@ -1,0 +1,5 @@
+question	variant	n_obs	n_subjects	divergences	rhat_max	ess_bulk_min	ess_tail_min	ppc_obs_coverage95	ppc_area_means_inside	n_areas	term
+next_minus_opp	x	241	28	0	1.0	989.0	955.0	0.941908713692946	9	9	next_minus_opp
+hp_minus_next	x	241	28	0	1.0	1063.0	754.0	0.9543568464730291	9	9	hp_minus_next
+hp_minus_opp	x	241	28	0	1.01	1251.0	1813.0	0.9336099585062241	9	9	hp_minus_opp
+dS	x	241	28	0	1.01	1065.0	1052.0	0.9585062240663901	9	9	dS
