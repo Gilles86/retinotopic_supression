@@ -1,0 +1,37 @@
+params	term	areas	level	mean	lo	hi	p_pos	div	rhat	ess
+joint	target	all	area	-0.2366	-0.8652	0.4745	0.2618	0	1.0034	1177.5916
+joint	target	all	subject	0.2085	-0.3952	0.7613	0.7691	0	1.0034	1177.5916
+joint	target	all	cell	0.2657	-0.0528	0.5636	0.9495	0	1.0034	1177.5916
+joint	target	no IPS	area	-0.0996	-0.8858	0.7406	0.4022	0	1.0031	1621.9397
+joint	target	no IPS	subject	0.2277	-0.3109	0.7406	0.8011	0	1.0031	1621.9397
+joint	target	no IPS	cell	0.2512	-0.0846	0.5864	0.9217	0	1.0031	1621.9397
+joint	distractor	all	area	0.1277	-0.7123	0.9213	0.6208	0	1.0060	1243.6624
+joint	distractor	all	subject	0.4797	-0.0067	0.9224	0.9620	0	1.0060	1243.6624
+joint	distractor	all	cell	0.1608	-0.2888	0.5827	0.7645	0	1.0060	1243.6624
+joint	distractor	no IPS	area	0.0673	-0.8364	0.9310	0.5585	1	1.0026	1901.2478
+joint	distractor	no IPS	subject	0.4580	-0.0481	0.8854	0.9553	1	1.0026	1901.2478
+joint	distractor	no IPS	cell	0.2046	-0.2374	0.6186	0.8269	1	1.0026	1901.2478
+joint	dS	all	area	-0.3684	-0.9999	0.4939	0.2008	0	1.0023	1111.4862
+joint	dS	all	subject	-0.5763	-0.9999	-0.1408	0.0187	0	1.0023	1111.4862
+joint	dS	all	cell	-0.1130	-0.6603	0.4389	0.3343	0	1.0023	1111.4862
+joint	dS	no IPS	area	-0.2843	-0.9987	0.6540	0.2750	0	1.0031	1858.8292
+joint	dS	no IPS	subject	-0.5701	-0.9739	-0.1322	0.0166	0	1.0031	1858.8292
+joint	dS	no IPS	cell	-0.2026	-0.7101	0.3294	0.2174	0	1.0031	1858.8292
+nogain	target	all	area	-0.3134	-0.8912	0.3384	0.1907	0	1.0030	787.6529
+nogain	target	all	subject	0.5288	0.0636	0.9452	0.9770	0	1.0030	787.6529
+nogain	target	all	cell	0.0550	-0.3337	0.4365	0.6060	0	1.0030	787.6529
+nogain	target	no IPS	area	-0.3795	-0.9188	0.2564	0.1368	0	1.0058	1430.7660
+nogain	target	no IPS	subject	0.5359	0.0897	0.9340	0.9824	0	1.0058	1430.7660
+nogain	target	no IPS	cell	0.0084	-0.4382	0.4512	0.5118	0	1.0058	1430.7660
+nogain	distractor	all	area	0.0249	-0.8111	0.8612	0.5255	0	1.0086	925.4046
+nogain	distractor	all	subject	0.5162	0.0841	0.8758	0.9817	0	1.0086	925.4046
+nogain	distractor	all	cell	0.4046	-0.0979	0.9088	0.9291	0	1.0086	925.4046
+nogain	distractor	no IPS	area	-0.1368	-0.9404	0.6625	0.3726	0	1.0019	1748.9389
+nogain	distractor	no IPS	subject	0.5252	0.1081	0.8930	0.9846	0	1.0019	1748.9389
+nogain	distractor	no IPS	cell	0.4255	-0.0832	0.9327	0.9325	0	1.0019	1748.9389
+nogain	dS	all	area	-0.4626	-0.9998	0.3222	0.1331	0	1.0057	1003.3896
+nogain	dS	all	subject	-0.5280	-0.9143	-0.0906	0.0165	0	1.0057	1003.3896
+nogain	dS	all	cell	-0.4548	-0.9895	0.0771	0.0732	0	1.0057	1003.3896
+nogain	dS	no IPS	area	-0.6031	-0.9999	0.0826	0.0665	0	1.0029	2140.4890
+nogain	dS	no IPS	subject	-0.5220	-0.8835	-0.1177	0.0129	0	1.0029	2140.4890
+nogain	dS	no IPS	cell	-0.4486	-0.9856	0.1304	0.0909	0	1.0029	2140.4890
