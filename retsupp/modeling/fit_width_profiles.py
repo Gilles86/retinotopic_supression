@@ -20,6 +20,10 @@ leave-one-run-out jackknife and the profile over the width are done offline (``f
 
 Output ``derivatives/<output-subdir>/sub-XX/sub-XX_roi-R_widthprof.npz``.
 
+``--fixed-sus-fwhm F1 F2 ...`` instead stores, for each sustained width (FWHM, °), the per-run statistics of all five
+gains together (sustained, target, distractor), with the sustained width set to that value and every other parameter
+(pRFs, HRF, item weight, transient width) held at the joint fit: ``sub-XX_roi-R_fixedsus.npz`` (A (W, R, 5, 5), b, c).
+
     python -m retsupp.modeling.fit_width_profiles 3 --rois V3   # canary
 """
 from __future__ import annotations
@@ -37,6 +41,7 @@ from retsupp.utils.data import Subject
 ROIS = ['V1', 'V2', 'V3', 'V3AB', 'hV4', 'LO', 'TO', 'VO', 'IPS']
 GRID = np.geomspace(0.5, 8.0, 17)
 H = 0.5
+FWHM = 2 * np.sqrt(2 * np.log(2))
 GAINS = {'g_HP': ['g_HP'], 'g_LP': ['g_LP'], 'g_T': ['g_T_dyn', 'g_T_HP_dyn'],
          'g_D_HP': ['g_HP_dyn'], 'g_D_LP': ['g_LP_dyn']}
 SUS, DYN = ['g_HP', 'g_LP'], ['g_T', 'g_D_HP', 'g_D_LP']
@@ -114,13 +119,44 @@ def fit_roi(sub, roi, data, out_dir, overlay_root):
           + f'; σ_AF {out["sigma_AF"]:.2f}, σ_dyn {out["sigma_dyn"]:.2f}', flush=True)
 
 
-def main(subject, bids_folder, rois, output_subdir, base_root, hrf_table, overlay_root, family='dog'):
+def fixed_sus_roi(sub, roi, data, out_dir, overlay_root, fwhms):
+    bold, paradigm, _ci, _di, _ti, _grid, run_meta = data
+    model = fgm.build_full_model(sub, data, roi)
+    fit, pars, _w, _n = fgm.base_parameters(sub, model, roi, 'm7_full', None, overlay_root)
+    Y = bold[:, fit['voxel_ids']].astype(np.float64)
+
+    def pred(p):
+        return np.asarray(model.predict(paradigm=paradigm, parameters=p), dtype=np.float64)
+
+    names = list(GAINS)
+    As, bs, cs = [], [], []
+    for f in fwhms:
+        ps = pars.copy()
+        ps['sigma_AF'] = f / FWHM
+        _P0, X, R = design(pred, ps, names, Y)
+        a_, b_, c_ = run_stats(X, R, run_meta)
+        As.append(a_)
+        bs.append(b_)
+        cs.append(c_)
+    fitted = {n: float(pars[GAINS[n][0]].iloc[0]) for n in names}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(out_dir / f'sub-{sub.subject_id:02d}_roi-{roi}_fixedsus.npz', subject=sub.subject_id, roi=roi,
+                        n_voxels=Y.shape[1], gain_names=np.array(names), fwhm=np.array(fwhms), A=np.stack(As),
+                        b=np.stack(bs), c=np.stack(cs), fitted_gains=np.array([fitted[n] for n in names]),
+                        sigma_AF=float(pars['sigma_AF'].iloc[0]), sigma_dyn=float(pars['sigma_dyn'].iloc[0]),
+                        runs=np.array([[rm.session, rm.run] for rm in run_meta]))
+    print(f'sub-{sub.subject_id:02d} {roi}: {Y.shape[1]} voxels, fixed sustained FWHM {fwhms}', flush=True)
+
+
+def main(subject, bids_folder, rois, output_subdir, base_root, hrf_table, overlay_root, family='dog',
+         fixed_sus_fwhm=None):
     fgm.BASE_ROOT = base_root
     fgm.HRF_TABLE = load_hrf_table(hrf_table)
     fgm.FAMILY = family   # dog (default), gauss or dn: the pRF family of the fits read
     sub = Subject(subject, bids_folder=Path(bids_folder))
     out_dir = Path(bids_folder) / 'derivatives' / output_subdir / f'sub-{subject:02d}'
-    todo = [r for r in rois if not (out_dir / f'sub-{subject:02d}_roi-{r}_widthprof.npz').exists()]
+    suffix = 'fixedsus' if fixed_sus_fwhm else 'widthprof'
+    todo = [r for r in rois if not (out_dir / f'sub-{subject:02d}_roi-{r}_{suffix}.npz').exists()]
     todo = [r for r in todo if fgm.fit_path(bids_folder, 'm7_full', subject, r, overlay_root).exists()]
     if not todo:
         print('Nothing to do')
@@ -129,7 +165,10 @@ def main(subject, bids_folder, rois, output_subdir, base_root, hrf_table, overla
         sub, resolution=50, grid_radius=5.0, item_shape='rectangle')
     data = (bold, paradigm, ci, di, ti, grid, run_meta)
     for roi in todo:
-        fit_roi(sub, roi, data, out_dir, overlay_root)
+        if fixed_sus_fwhm:
+            fixed_sus_roi(sub, roi, data, out_dir, overlay_root, fixed_sus_fwhm)
+        else:
+            fit_roi(sub, roi, data, out_dir, overlay_root)
 
 
 if __name__ == '__main__':
@@ -142,5 +181,7 @@ if __name__ == '__main__':
     ap.add_argument('--hrf-table', default='/shares/zne.uzh/gdehol/ds-retsupp/derivatives/paper_2026-11/roi_hrf_dog_final2.tsv')
     ap.add_argument('--overlay-root', default=None)
     ap.add_argument('--family', choices=['dog', 'gauss', 'dn'], default='dog')
+    ap.add_argument('--fixed-sus-fwhm', type=float, nargs='+', default=None)
     a = ap.parse_args()
-    main(a.subject, a.bids_folder, a.rois, a.output_subdir, a.base_root, a.hrf_table, a.overlay_root, a.family)
+    main(a.subject, a.bids_folder, a.rois, a.output_subdir, a.base_root, a.hrf_table, a.overlay_root, a.family,
+         a.fixed_sus_fwhm)
