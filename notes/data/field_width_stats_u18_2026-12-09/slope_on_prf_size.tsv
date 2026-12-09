@@ -1,0 +1,9 @@
+field	y	cells	quantity	divergences	mean	hdi_lo	hdi_hi	P
+sustained	log2 FWHM (doublings)	all cells	slope per doubling of pRF size	0	-0.40282757968682964	-0.8530249437565726	0.03847812664334936	0.96475
+sustained	log2 FWHM (doublings)	no cell on a bound	slope per doubling of pRF size	0	0.132603560082069	-0.17978625552914754	0.4653058699283525	0.81
+sustained	FWHM (deg)	all cells	slope per doubling of pRF size	0	-0.7915260046884639	-1.8361167024247915	0.28811917558293	0.93625
+sustained	FWHM (deg)	no cell on a bound	slope per doubling of pRF size	0	0.12710810840056416	-0.7091479152704027	1.0291957406164252	0.625
+transient	log2 FWHM (doublings)	all cells	slope per doubling of pRF size	0	-0.6621389226832	-1.7311390256006627	0.34919540765991697	0.905625
+transient	log2 FWHM (doublings)	no cell on a bound	slope per doubling of pRF size	0	-0.27121074163084347	-0.7037112697667715	0.16231282046251136	0.8985
+transient	FWHM (deg)	all cells	slope per doubling of pRF size	0	-0.008807835451700604	-0.13070212697145803	0.11034732912037626	0.526375
+transient	FWHM (deg)	no cell on a bound	slope per doubling of pRF size	0	-0.5383535527867398	-1.8836290249075505	0.7426832628417491	0.808

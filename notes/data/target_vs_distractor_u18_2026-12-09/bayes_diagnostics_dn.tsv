@@ -1,0 +1,3 @@
+question	variant	n_obs	n_subjects	divergences	rhat_max	ess_bulk_min	ess_tail_min	ppc_obs_coverage95	ppc_area_means_inside	n_areas	family
+target	t	241	28	0	1.01	1572.0	2299.0	0.950207468879668	9	9	dn
+distractor	t	241	28	0	1.0	998.0	987.0	0.9543568464730291	9	9	dn

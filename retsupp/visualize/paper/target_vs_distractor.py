@@ -149,7 +149,7 @@ def cmd_figure(a):
         b = pd.read_csv(out / f'bayes_{fam}.tsv', sep='\t')
         b = b[b.level == 'area'].set_index(['question', 'unit'])
         p = d.pivot_table(index=['roi', 'subject'], columns='term', values='y').reset_index()
-        xl, yl = (-40, 120), (-25, 45)
+        xl, yl = ((-40, 120), (-25, 45)) if fam == 'dog' else ((-60, 200), (-40, 70))
         for roi in AREAS:
             g = p[p.roi == roi]
             x, y = g.target.clip(*xl), g.distractor.clip(*yl)
@@ -178,6 +178,7 @@ def cmd_figure(a):
                 transform=ax.transAxes, va='top', fontsize=5.5)
         offset_spines(ax)
     axes[0].set_ylabel('Distractor gain (%)')
+    fig.subplots_adjust(bottom=.17, wspace=.3)
     save(fig, a.name, LEGEND)
 
 

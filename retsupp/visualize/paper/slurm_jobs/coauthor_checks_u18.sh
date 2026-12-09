@@ -7,6 +7,7 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=/home/%u/logs/%x_%A_%a.txt
 # Update 18 hierarchical models (PyMC/nutpie), one analysis per array task; submit from the repo root with --array=0-5.
+#   6 fixed sustained widths (step 1, after fit_width_profiles --fixed-sus-fwhm)
 #   0 field widths (step 1)   1 target vs distractor (step 2)   2-5 DN parameters vs gains (step 3)
 set -eo pipefail
 export PYTHONPATH=. OMP_NUM_THREADS=1 MPLBACKEND=Agg
@@ -19,4 +20,6 @@ case "$SLURM_ARRAY_TASK_ID" in
 3) $PY retsupp.visualize.paper.dn_bd_mixed bayes --source nogain --gains dn ;;
 4) $PY retsupp.visualize.paper.dn_bd_mixed bayes --source joint --gains dog ;;
 5) $PY retsupp.visualize.paper.dn_bd_mixed bayes --source joint --gains dn ;;
+6) $PY retsupp.visualize.paper.field_width_stats fixedsus --out notes/data/field_width_stats_u18_2026-12-09 \
+       --root /shares/zne.uzh/gdehol/ds-retsupp/derivatives/field_widths_fixedsus_zs_lm_2026-12-09 ;;
 esac

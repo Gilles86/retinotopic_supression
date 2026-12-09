@@ -276,6 +276,40 @@ def cmd_bayes(a):
     pd.DataFrame(diags).to_csv(out / 'bayes_diagnostics.tsv', sep='\t', index=False)
 
 
+def cmd_fixedsus(a):
+    """dS, target and distractor gain re-solved together at fixed sustained widths (``fit_width_profiles
+    --fixed-sus-fwhm``), leave-one-run-out jackknife SEs, and the hierarchical model per gain and width (cluster)."""
+    from retsupp.visualize.paper.gain_meta_zs import M
+    out = Path(a.out)
+    rows = []
+    for f in sorted(glob.glob(f'{a.root}/sub-*/*_fixedsus.npz')):
+        z = np.load(f, allow_pickle=True)
+        s, roi = int(z['subject']), str(z['roi'])
+        if s in (1, 2) or roi not in AREAS:
+            continue
+        for w, fw in enumerate(z['fwhm']):
+            A = np.einsum('ij,rjk,kl->ril', M.T, z['A'][w], M)
+            b = np.einsum('ij,rj->ri', M.T, z['b'][w])
+            full = np.linalg.solve(A.sum(0), b.sum(0))
+            loo = np.stack([np.linalg.solve(A.sum(0) - A[r], b.sum(0) - b[r]) for r in range(len(A))])
+            R = len(A)
+            se = np.sqrt((R - 1) / R * ((loo - loo.mean(0)) ** 2).sum(0))
+            for k, term in enumerate(['dS', 'target', 'distractor']):
+                rows.append(dict(subject=s, roi=roi, pathway=PW_OF[roi], fwhm=float(fw), term=term,
+                                 y=100 * full[k], se=100 * se[k]))
+    c = pd.DataFrame(rows)
+    c.to_csv(out / 'fixed_sustained_width_cells.tsv', sep='\t', index=False)
+    print(f'{c.subject.nunique()} participants, {len(c) // (3 * c.fwhm.nunique())} cells', flush=True)
+    res, diags = [], []
+    for (fw, term), t in c.groupby(['fwhm', 'term']):
+        sm, dg = hier(t)
+        res.append(sm.assign(fwhm=fw, term=term))
+        diags.append({**dg, 'fwhm': fw, 'term': term})
+        print(fw, term, dg, flush=True)
+    pd.concat(res).to_csv(out / 'bayes_fixed_sustained_width.tsv', sep='\t', index=False)
+    pd.DataFrame(diags).to_csv(out / 'bayes_fixed_sustained_width_diagnostics.tsv', sep='\t', index=False)
+
+
 # ---------------------------------------------------------------- figure
 
 def cmd_figure(a):
@@ -307,6 +341,7 @@ def cmd_figure(a):
             ax.axhline(yb, color='0.6', lw=.6, ls=':', zorder=1)
         ax.axhline(4 * np.sqrt(2), color='#7B3294', lw=.7, ls='--', zorder=1)
         ax.set_yscale('log')
+        ax.set_ylim(1.0, 24)
         ax.set_yticks([1, 2, 5, 10, 20])
         ax.set_yticklabels(['1', '2', '5', '10', '20'])
         ax.set_xticks(range(len(AREAS)))
@@ -314,9 +349,10 @@ def cmd_figure(a):
         ax.set_title(titles[field], fontsize=8)
         offset_spines(ax)
     axes[0].set_ylabel('Field width, FWHM (°)')
-    axes[0].text(8.6, 4 * np.sqrt(2) * 1.06, 'Neighbouring possible HP locations', color='#7B3294', fontsize=6, ha='right',
+    axes[0].text(-0.4, 4 * np.sqrt(2) * 1.06, 'Neighbouring possible HP locations', color='#7B3294', fontsize=6, ha='left',
                  va='bottom')
     axes[0].text(8.6, HI_B * FWHM * 0.9, 'Bounds of the fit', color='0.45', fontsize=6, ha='right', va='top')
+    fig.subplots_adjust(bottom=.12, wspace=.12)
     save(fig, a.name, LEGEND)
 
 
@@ -331,8 +367,11 @@ if __name__ == '__main__':
     p.add_argument('--out', required=True)
     p.add_argument('--size-table', default=SIZE_TABLE)
     p.add_argument('--fwhm-grid', type=float, nargs='+', default=[1.98, 2.80, 3.33, 4.71, 5.60, 6.66])
+    p = sp.add_parser('fixedsus')
+    p.add_argument('--root', required=True)
+    p.add_argument('--out', required=True)
     p = sp.add_parser('figure')
     p.add_argument('--out', required=True)
     p.add_argument('--name', default='figS_field_widths_by_area_u18_n28')
     a = ap.parse_args()
-    {'collect': cmd_collect, 'bayes': cmd_bayes, 'figure': cmd_figure}[a.cmd](a)
+    {'collect': cmd_collect, 'bayes': cmd_bayes, 'fixedsus': cmd_fixedsus, 'figure': cmd_figure}[a.cmd](a)

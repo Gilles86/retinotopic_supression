@@ -1,0 +1,7 @@
+question	variant	n_obs	n_subjects	divergences	rhat_max	ess_bulk_min	ess_tail_min	ppc_obs_coverage95	ppc_area_means_inside	n_areas	field
+x	with SE	241	28	0	1.01	937.0	1045.0	0.991701244813278	9	9	sustained
+x	without SE	241	28	0	1.0	1420.0	1159.0	1.0	9	9	sustained
+x	with SE, no cell on a bound	165	28	0	1.0	1074.0	1162.0	0.9818181818181818	9	9	sustained
+x	with SE	241	28	0	1.0	1389.0	1144.0	0.995850622406639	9	9	transient
+x	without SE	241	28	0	1.0	1528.0	2012.0	0.991701244813278	9	9	transient
+x	with SE, no cell on a bound	111	27	0	1.01	1061.0	1358.0	1.0	9	9	transient
