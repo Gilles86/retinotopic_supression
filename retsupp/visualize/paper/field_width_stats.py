@@ -310,6 +310,41 @@ def cmd_fixedsus(a):
     pd.DataFrame(diags).to_csv(out / 'bayes_fixed_sustained_width_diagnostics.tsv', sep='\t', index=False)
 
 
+def cmd_peak(a):
+    """Overall sustained FWHM of the hierarchical model, three treatments of the fits on a bound, and the share of the
+    field's peak left at the neighbouring possible HP location (5.7° = 4·√2 away): exp(−d² / (2σ²)) per posterior draw."""
+    import arviz as az
+    from retsupp.visualize.paper import trialwise_meta_bayes as tmb
+    tmb.GROUPS, tmb.AREAS, tmb.GROUP_OF = PW, AREAS, PW_OF
+    out = Path(a.out)
+    c = pd.read_csv(out / 'cells.tsv', sep='\t')
+    c = c[c.field == 'sustained'].assign(y=lambda d: d.log2_fwhm)
+    whole_grid = np.log2(HI_B / LO_B)                       # 4 log2 units: the whole width range of the fit
+    variants = {'(a) all fits, jackknife SE (update 18)': c,
+                '(b) without the fits on a bound': c[~c.at_bound],
+                '(c) fits on a bound with SE = whole grid (4 log2 units)': c.assign(
+                    se=np.where(c.at_bound, whole_grid, c.se))}
+    dist = 4 * np.sqrt(2)
+    rows = []
+    for name, t in variants.items():
+        tt = t[['subject', 'roi', 'y', 'se']].reset_index(drop=True)
+        idata, _a, _g = tmb.fit(tt, likelihood='t', seed=0)
+        post = idata.posterior
+        for unit, x in [('all areas', post['mu'])] + [(g, post['group_avg'].sel(group=g)) for g in PW]:
+            x = np.asarray(x).ravel()
+            fw = 2 ** x
+            share = np.exp(-dist ** 2 / (2 * (fw / FWHM) ** 2))
+            r = dict(variant=name, unit=unit, n_fits=len(t), divergences=int(idata.sample_stats['diverging'].sum()),
+                     rhat_max=float(az.summary(idata, var_names=['mu']).r_hat.max()))
+            for k, v in (('fwhm', fw), ('share_of_peak_at_5p7', share)):
+                lo, hi = az.hdi(v, hdi_prob=.95)
+                r.update({f'{k}_mean': float(np.mean(v)), f'{k}_median': float(np.median(v)), f'{k}_hdi_lo': lo,
+                          f'{k}_hdi_hi': hi})
+            rows.append(r)
+            print(r, flush=True)
+    pd.DataFrame(rows).to_csv(out / 'sustained_fwhm_bound_treatments.tsv', sep='\t', index=False)
+
+
 # ---------------------------------------------------------------- figure
 
 def cmd_figure(a):
@@ -367,6 +402,8 @@ if __name__ == '__main__':
     p.add_argument('--out', required=True)
     p.add_argument('--size-table', default=SIZE_TABLE)
     p.add_argument('--fwhm-grid', type=float, nargs='+', default=[1.98, 2.80, 3.33, 4.71, 5.60, 6.66])
+    p = sp.add_parser('peak')
+    p.add_argument('--out', required=True)
     p = sp.add_parser('fixedsus')
     p.add_argument('--root', required=True)
     p.add_argument('--out', required=True)
@@ -374,4 +411,4 @@ if __name__ == '__main__':
     p.add_argument('--out', required=True)
     p.add_argument('--name', default='figS_field_widths_by_area_u18_n28')
     a = ap.parse_args()
-    {'collect': cmd_collect, 'bayes': cmd_bayes, 'fixedsus': cmd_fixedsus, 'figure': cmd_figure}[a.cmd](a)
+    {'collect': cmd_collect, 'bayes': cmd_bayes, 'fixedsus': cmd_fixedsus, 'peak': cmd_peak, 'figure': cmd_figure}[a.cmd](a)
