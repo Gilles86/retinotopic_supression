@@ -83,6 +83,7 @@ def cmd_plot(a):
                  f"R² this run {m['r2_this_run']:.2f}; fold {m['fold']}: in-sample {m['r2_train']:.2f}, "
                  f"held-out {m['r2_test']:.2f}", fontsize=7, loc='left')
     offset_spines(ax)
+    fig.tight_layout()
     legend = (f"**Supplementary Figure S. One voxel's time course and its pRF prediction.** Participant sub-{m['subject']:02d}, "
               f"one {m['roi']} voxel (BOLD-mask index {m['voxel_index']}; among the V1 and V2 voxels with cross-run "
               f"reliability > 0 in every fold, the one with the highest held-out R² averaged over the three folds). Black, "
