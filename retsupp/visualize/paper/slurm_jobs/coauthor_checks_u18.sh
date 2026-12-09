@@ -23,5 +23,5 @@ case "$SLURM_ARRAY_TASK_ID" in
 6) $PY retsupp.visualize.paper.field_width_stats fixedsus --out notes/data/field_width_stats_u18_2026-12-09 \
        --root /shares/zne.uzh/gdehol/ds-retsupp/derivatives/field_widths_fixedsus_zs_lm_2026-12-09 ;;
 7) $PY retsupp.visualize.paper.field_width_stats peak --out notes/data/field_width_stats_u18_2026-12-09 ;;
-8) $PY retsupp.visualize.paper.aperture_checks bayes ;;
+8) $PY retsupp.visualize.paper.aperture_checks collect && $PY retsupp.visualize.paper.aperture_checks bayes ;;
 esac
