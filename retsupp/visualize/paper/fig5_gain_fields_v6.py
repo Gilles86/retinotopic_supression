@@ -63,6 +63,8 @@ TGT, DIS = 'opp', 'left'          # target opposite HP; distractor at the LP loc
 ZERO_SUM = False   # --zero-sum: draw the sustained field as zero-sum (LP = -dS/4, HP = 3/4 dS) of the dS drawn
 AREA_OWN = False
 TARGET_YLIM = (-25, 85)   # --target-ylim: panel b's y range (%) with --bayes-dir
+TD_SCATTER = None  # --td-scatter: panel d, target against distractor gain (target_vs_distractor output folder)
+SUS_WIDTH_TABLE = None   # --sustained-width-table: sustained display widths from the hierarchical width model
 HP_ANGLE = 0.      # --hp-angle: where HP is drawn, degrees clockwise from the top (45: upper right, a real search position)
 
 
@@ -616,6 +618,13 @@ def main(gain_table, conditional_table, slope_table, sigma_table, suffix, per_ar
     v9 = layout in ('v9', 'v10', 'v11')
     v8 = layout in ('v8', 'v9', 'v10', 'v11')        # v9: the v8 layout and parameters, in percent, sustained block as HP − LP maps
     p = map_parameters(gain_table, cond=cond if v8 else None, widths=widths_table if v11 else None)
+    if SUS_WIDTH_TABLE:   # sustained display width: the area-level posterior FWHM of the hierarchical width model
+        w = pd.read_csv(SUS_WIDTH_TABLE, sep='\t')
+        w = w[w.field == 'sustained'].set_index('unit')
+        p['sigma_AF'] = (w.post_fwhm.reindex(p.index) / FWHM).fillna(p.sigma_AF)
+        p['fwhm_AF'] = FWHM * p.sigma_AF
+        p['post_lo'], p['post_hi'] = w.post_lo.reindex(p.index), w.post_hi.reindex(p.index)
+        print('sustained display FWHM (posterior):', p.loc[AREAS, 'fwhm_AF'].round(2).to_dict())
     B = None
     if bayes_dir:   # panels b, c (and the HP − LP maps of a) from the hierarchical model of dS_meta
         assert v11 and split_d, '--bayes-dir needs --layout v11 --split-d'
@@ -651,6 +660,9 @@ def main(gain_table, conditional_table, slope_table, sigma_table, suffix, per_ar
         cw, gap, bgap, under = 1.0, .1, .42, (.5 if v9 else .44)
         x0 = (W - 6 * cw - 4 * gap - bgap) / 2
         H = .58 + cw + under + (.3 + bh + .44) + (.62 + .85 + .55) + (.14 if v9 else .2)
+    TDH, TDW = 1.75, 3.3                 # panel d (--td-scatter): axes height and width (in)
+    if TD_SCATTER:
+        H += .3 + TDH + .62
     print('figure height (in):', round(H, 2))
     fig = plt.figure(figsize=(W, H))
     at = lambda x, y, w, h: fig.add_axes([x / W, y / H, w / W, h / H])
@@ -740,6 +752,34 @@ def main(gain_table, conditional_table, slope_table, sigma_table, suffix, per_ar
     else:
         F.dot_panel(ax, [(cond, 'dS', HP, None)], (-.12, .06), 'Gain, HP − LP')
         ax.set_yticks([-.1, 0, .05])
+    if TD_SCATTER:      # d: target against distractor gain, per participant × area and per area
+        from retsupp.visualize.paper.target_vs_distractor import scatter_panel
+        from retsupp.visualize.paper.paper_style import offset_spines
+        yd = y2 + .62 + ch + .55
+        row(fig, Y(yd), 'd', [('Where the ', FG), ('target', TARGET), (' gain is larger, so is the ', FG),
+                              ('distractor', DISTRACTOR), (' gain', FG)], [], x_let=.02, x_title=.2)
+        # left: participants × areas and the area means; right: the area means enlarged (grey box on the left)
+        axd = at(LX, Y(yd + .3 + TDH), TDW, TDH)
+        TD = scatter_panel(axd, 'dog', TD_SCATTER, fontsize=6, labels=False)
+        tb = pd.read_csv(f'{TD_SCATTER}/bayes_dog.tsv', sep='\t')
+        tb = tb[tb.level == 'area'].set_index(['question', 'unit'])['mean']
+        dmax = max(abs(tb[(q, r)] - B['sm'][q].loc[r, 'median']) for q in ('target', 'distractor') for r in ROI_ORDER)
+        TD = (*TD, dmax)
+        axd.set_ylabel('Distractor gain (%)')
+        axd.set_xticks([-40, 0, 40, 80, 120])
+        zl = ((-15, 60), (-6, 18))
+        axd.add_patch(mpl.patches.Rectangle((zl[0][0], zl[1][0]), np.diff(zl[0])[0], np.diff(zl[1])[0], fill=False,
+                                            ec='.45', lw=.5, ls=(0, (2, 1.5)), zorder=5))
+        axz = at(LX + TDW + .75, Y(yd + .3 + TDH), 6.45 - TDW - .75, TDH)
+        scatter_panel(axz, 'dog', TD_SCATTER, fontsize=6.5, dots=False, text=False, lims=zl, halo=True,
+                      label_offsets={'V1': (-4, 5), 'V2': (4, -9), 'V3': (6, -9), 'V3AB': (5, 3), 'IPS': (9, 2),
+                                     'hV4': (5, 3), 'VO': (3, 5), 'LO': (-15, -9), 'TO': (-17, 3)})
+        axz.set_xticks([0, 20, 40, 60])
+        axz.set_yticks([0, 10])
+        axz.text(.02, .98, 'Area means, enlarged (dashed box)', transform=axz.transAxes, va='top', fontsize=6,
+                 color='.4')
+        for a_ in (axd, axz):
+            offset_spines(a_)
     title_d = [('Transient gain at HP: slightly less for ', FG), ('distractor', DISTRACTOR), (' and ', FG),
                ('target', TARGET)]
     if stats.wilcoxon(cond.groupby('subject').dD.median().dropna()).pvalue >= .05:
@@ -850,7 +890,12 @@ def main(gain_table, conditional_table, slope_table, sigma_table, suffix, per_ar
                                 'trades off against the item weight and the pRF amplitude, so read its sign, not its '
                                 'size)')
     if B is not None:
-        save(fig, f'fig5_gain_fields_{layout}_abc' + suffix + '_bayes', bayes_legend(legend, B, n))
+        leg = bayes_legend(legend, B, n)
+        if SUS_WIDTH_TABLE:
+            leg = sustained_width_legend(leg, p)
+        if TD_SCATTER:
+            leg = td_legend(leg, TD, n)
+        save(fig, f'fig5_gain_fields_{layout}_abc' + suffix + '_bayes', leg)
         plt.close(fig_d)
         return p
     if split_d:
@@ -1008,6 +1053,45 @@ def bayes_legend(legend, B, n):
            f"{f(g('dS', 'dorsal'), '%')}, occipitotemporal {f(g('dS', 'occipitotemporal'), '%')}. Without the SEs (each estimate weighted equally) nothing is credible, because a few "
            f"participant × area estimates are very noisy (SEs up to 3 times the gain itself).")
     return head + txt
+
+
+def sustained_width_legend(legend, p):
+    """--sustained-width-table: the width sentence of panel a for the posterior widths."""
+    old = ("width: the area's median full width at half maximum among fits whose sustained gain is reliably different "
+           "from zero, |gain| > 2 SE; Supplementary Fig., field widths")
+    assert old in legend
+    new = ("width: the area-level posterior mean full width at half maximum of the sustained field in the hierarchical "
+           "model of the fitted widths, all participants' fits, each weighted by its leave-one-run-out SE (as panels b "
+           "and c, on log2 FWHM, back-transformed): " + ', '.join(
+               f"{a} {p.loc[a, 'fwhm_AF']:.1f}° [{p.loc[a, 'post_lo']:.1f}, {p.loc[a, 'post_hi']:.1f}]" for a in AREAS)
+           + "; Supplementary Fig., field widths")
+    old2 = '(posterior means; widths, the median over participants)'
+    assert old2 in legend
+    return legend.replace(old, new).replace(old2, '(posterior means; sustained widths, the area-level posterior full '
+                                                  'width at half maximum)')
+
+
+def td_legend(legend, TD, n):
+    """--td-scatter: the legend of panel d, appended."""
+    ra, rw, c, dmax = TD
+    sp = c[c.level.str.startswith('across areas (nine') & (c.estimate == 'Spearman rho')].iloc[0]
+    rp = c[c.level.str.startswith('across areas, posterior')].iloc[0]
+    f2 = lambda v: f'{v:+.2f}'.replace('-', '−').replace('+0.', '+.').replace('−0.', '−.')
+    per = rw.per_area.replace('+0.', '+.').replace('-0.', '−.')
+    txt = (f" d, Target gain (x) against distractor gain (y), the gains of panel b. Small dots, participant × area "
+           f"estimates of the joint fit (triangles, beyond the axis); large points and bars, the area-level posterior "
+           f"means and 95% HDIs of the hierarchical model of panels b and c, refitted for this panel separately for the "
+           f"target and the distractor gain (pooled over areas, as the values of panel a, from which they differ by at "
+           f"most {dmax:.1f} percentage points); colours, areas. Right, the area means enlarged (dashed box on the "
+           f"left). Across the nine areas the two "
+           f"means go together: Pearson r = {f2(ra.value)} [{f2(ra.lo)}, {f2(ra.hi)}] (Fisher-z 95% CI), Spearman "
+           f"ρ = {f2(sp.value)} (p = {sp.p:.3f})".replace('0.', '.', 1) + f"; with each draw of the target model paired with a draw of the "
+           f"distractor model, r = {f2(rp.value)} [{f2(rp.lo)}, {f2(rp.hi)}] (95% HDI). Within areas, across "
+           f"participants: the mean over the nine areas of the Spearman correlation, with the target gain from the odd "
+           f"runs paired with the distractor gain from the even runs and vice versa, so that the estimation errors of "
+           f"the two gains are independent, ρ = {f2(rw.value)} [{f2(rw.lo)}, {f2(rw.hi)}] (participant bootstrap 95% "
+           f"CI), positive in all {int(rw.k_areas_positive)} areas ({per}); n = {n}.")
+    return legend.rstrip() + txt
 
 
 def split_legend_d(legend):
@@ -1374,7 +1458,13 @@ if __name__ == '__main__':
     ap.add_argument('--trend', action='store_true', help='† for a posterior probability of the sign in (.95, .975]')
     ap.add_argument('--area-own', action='store_true', help='--bayes-dir: per-area points and stars from each area '
                     'fitted on its own data (no_pooling_per_area.tsv); pooled columns unchanged')
+    ap.add_argument('--td-scatter', default=None, help='v11 --bayes-dir: add panel d, target against distractor gain '
+                    '(DoG), from this target_vs_distractor output folder (bayes_dog.tsv, correlations.tsv)')
+    ap.add_argument('--sustained-width-table', default=None, help='sustained display width of the maps: the area-level '
+                    'posterior FWHM (column post_fwhm, field sustained) of this field_width_stats table instead of the '
+                    'median among reliable fits')
     a = ap.parse_args()
+    TD_SCATTER, SUS_WIDTH_TABLE = a.td_scatter, a.sustained_width_table
     AREA_OWN = a.area_own
     if a.trend:   # † for .95 < P(sign) <= .975 (q = 2(1 − P) in [.05, .10)), as Fig. 6
         _stars = F.stars

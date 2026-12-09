@@ -138,6 +138,49 @@ def cmd_stats(a):
     print(pd.DataFrame(rows)[['family', 'level', 'estimate', 'value', 'lo', 'hi']].round(3).to_string())
 
 
+def scatter_panel(ax, fam, out, fontsize=5.5, label_offsets=None, dots=True, labels=True, text=True, lims=None,
+                  halo=False):
+    """Target gain (x) against distractor gain (y): participant × area dots, area-level posterior means with 95% HDIs
+    (bayes_{fam}.tsv in out) and the across- and within-area correlations (correlations.tsv in out)."""
+    import matplotlib.patheffects as pe
+    from retsupp.visualize.paper.paper_style import ROI_COLORS
+    out = Path(out)
+    d = pd.read_csv(EST[fam], sep='\t')
+    b = pd.read_csv(out / f'bayes_{fam}.tsv', sep='\t')
+    b = b[b.level == 'area'].set_index(['question', 'unit'])
+    p = d.pivot_table(index=['roi', 'subject'], columns='term', values='y').reset_index()
+    xl, yl = lims or (((-40, 120), (-25, 45)) if fam == 'dog' else ((-60, 200), (-40, 70)))
+    for roi in AREAS if dots else []:
+        g = p[p.roi == roi]
+        x, y = g.target.clip(*xl), g.distractor.clip(*yl)
+        out_ = (g.target != x) | (g.distractor != y)
+        ax.scatter(x[~out_], y[~out_], s=5, color=ROI_COLORS[roi], alpha=.35, lw=0, zorder=1)
+        ax.scatter(x[out_], y[out_], s=7, marker='^', color=ROI_COLORS[roi], alpha=.35, lw=0, zorder=1)
+    for roi in AREAS:
+        t, dd = b.loc[('target', roi)], b.loc[('distractor', roi)]
+        ax.errorbar(t['mean'], dd['mean'], xerr=[[t['mean'] - t.hdi_lo], [t.hdi_hi - t['mean']]],
+                    yerr=[[dd['mean'] - dd.hdi_lo], [dd.hdi_hi - dd['mean']]], fmt='o', ms=4.5,
+                    color=ROI_COLORS[roi], mec='w', mew=.5, lw=.9, capsize=0, zorder=3)
+        if labels:
+            ax.annotate(roi, (t['mean'], dd['mean']), xytext=(label_offsets or {}).get(roi, (3, 3)),
+                        textcoords='offset points', fontsize=fontsize, color=ROI_COLORS[roi], zorder=4,
+                        path_effects=[pe.withStroke(linewidth=1.5, foreground='w')] if halo else None)
+    ax.axhline(0, color='0.7', lw=.6, zorder=0)
+    ax.axvline(0, color='0.7', lw=.6, zorder=0)
+    ax.set_xlim(*xl)
+    ax.set_ylim(*yl)
+    ax.set_xlabel('Target gain (%)')
+    c = pd.read_csv(out / 'correlations.tsv', sep='\t')
+    c = c[c.family == fam]
+    ra = c[c.level.str.startswith('across areas (nine')].iloc[0]
+    rw = c[c.level.str.contains('split half')].iloc[0]
+    if text:
+        ax.text(.02, .98, f'Across areas r = {ra.value:+.2f} [{ra.lo:+.2f}, {ra.hi:+.2f}]\n'
+                          f'Within areas ρ = {rw.value:+.2f} [{rw.lo:+.2f}, {rw.hi:+.2f}]'.replace('-', '−'),
+                transform=ax.transAxes, va='top', fontsize=fontsize)
+    return ra, rw, c
+
+
 def cmd_figure(a):
     import matplotlib.pyplot as plt
     from retsupp.visualize.paper.paper_style import ROI_COLORS, offset_spines, save
@@ -145,37 +188,8 @@ def cmd_figure(a):
     fams = ['dog', 'dn']
     fig, axes = plt.subplots(1, 2, figsize=(5.6, 2.7))
     for ax, fam in zip(axes, fams):
-        d = pd.read_csv(EST[fam], sep='\t')
-        b = pd.read_csv(out / f'bayes_{fam}.tsv', sep='\t')
-        b = b[b.level == 'area'].set_index(['question', 'unit'])
-        p = d.pivot_table(index=['roi', 'subject'], columns='term', values='y').reset_index()
-        xl, yl = ((-40, 120), (-25, 45)) if fam == 'dog' else ((-60, 200), (-40, 70))
-        for roi in AREAS:
-            g = p[p.roi == roi]
-            x, y = g.target.clip(*xl), g.distractor.clip(*yl)
-            out_ = (g.target != x) | (g.distractor != y)
-            ax.scatter(x[~out_], y[~out_], s=5, color=ROI_COLORS[roi], alpha=.35, lw=0, zorder=1)
-            ax.scatter(x[out_], y[out_], s=7, marker='^', color=ROI_COLORS[roi], alpha=.35, lw=0, zorder=1)
-        for roi in AREAS:
-            t, dd = b.loc[('target', roi)], b.loc[('distractor', roi)]
-            ax.errorbar(t['mean'], dd['mean'], xerr=[[t['mean'] - t.hdi_lo], [t.hdi_hi - t['mean']]],
-                        yerr=[[dd['mean'] - dd.hdi_lo], [dd.hdi_hi - dd['mean']]], fmt='o', ms=4.5,
-                        color=ROI_COLORS[roi], mec='w', mew=.5, lw=.9, capsize=0, zorder=3)
-            ax.annotate(roi, (t['mean'], dd['mean']), xytext=(3, 3), textcoords='offset points', fontsize=5.5,
-                        color=ROI_COLORS[roi], zorder=4)
-        ax.axhline(0, color='0.7', lw=.6, zorder=0)
-        ax.axvline(0, color='0.7', lw=.6, zorder=0)
-        ax.set_xlim(*xl)
-        ax.set_ylim(*yl)
-        ax.set_xlabel('Target gain (%)')
+        scatter_panel(ax, fam, out)
         ax.set_title(LABEL[fam], fontsize=8)
-        c = pd.read_csv(out / 'correlations.tsv', sep='\t')
-        c = c[c.family == fam]
-        ra = c[c.level.str.startswith('across areas (nine')].iloc[0]
-        rw = c[c.level.str.contains('split half')].iloc[0]
-        ax.text(.02, .98, f'Across areas r = {ra.value:+.2f} [{ra.lo:+.2f}, {ra.hi:+.2f}]\n'
-                          f'Within areas ρ = {rw.value:+.2f} [{rw.lo:+.2f}, {rw.hi:+.2f}]',
-                transform=ax.transAxes, va='top', fontsize=5.5)
         offset_spines(ax)
     axes[0].set_ylabel('Distractor gain (%)')
     fig.subplots_adjust(bottom=.17, wspace=.3)
