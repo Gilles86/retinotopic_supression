@@ -1,0 +1,5 @@
+field	test	n_participants	df	chi2	p	kendall_W
+sustained	Friedman over nine areas	21	8	21.035449299258026	0.007053855601887918	0.12521100773367871
+sustained	Friedman over three pathways (participant medians)	27	2	9.140186915887838	0.010356991729229104	0.1692627206645896
+transient	Friedman over nine areas	21	8	48.779599271402546	7.007133657383587e-08	0.2903547575678723
+transient	Friedman over three pathways (participant medians)	27	2	12.933333333333335	0.0015543984350843028	0.2395061728395062
