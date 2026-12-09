@@ -1085,7 +1085,7 @@ def td_legend(legend, TD, n):
            f"most {dmax:.1f} percentage points); colours, areas. Right, the area means enlarged (dashed box on the "
            f"left). Across the nine areas the two "
            f"means go together: Pearson r = {f2(ra.value)} [{f2(ra.lo)}, {f2(ra.hi)}] (Fisher-z 95% CI), Spearman "
-           f"ρ = {f2(sp.value)} (p = {sp.p:.3f})".replace('0.', '.', 1) + f"; with each draw of the target model paired with a draw of the "
+           f"ρ = {f2(sp.value)} (p = {f'{sp.p:.3f}'.lstrip('0')}); with each draw of the target model paired with a draw of the "
            f"distractor model, r = {f2(rp.value)} [{f2(rp.lo)}, {f2(rp.hi)}] (95% HDI). Within areas, across "
            f"participants: the mean over the nine areas of the Spearman correlation, with the target gain from the odd "
            f"runs paired with the distractor gain from the even runs and vice versa, so that the estimation errors of "
