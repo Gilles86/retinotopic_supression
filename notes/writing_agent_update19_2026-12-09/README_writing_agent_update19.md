@@ -33,7 +33,21 @@ Mean [95% HDI], % (dS in percentage points), P = posterior probability of the si
 
 Suggested wording: "The results did not depend on the width assumed for the sustained field. With its FWHM fixed at 2, 3, 4.7 or 6° and all gains re-estimated, the HP-specific gain was negative at every width (all areas −1.8, −2.2, −1.4 and −1.1 percentage points, 95% HDIs excluding zero), and the target (+23%) and distractor gains (+4%) did not change. The size of dS did depend on the width, as expected for a peak value: a wider field spreads a similar loss over more of the display."
 
-**A3. Step 5a, pRF reliability figure (Ningkai).** Still running at the time of writing. It needs flattened surfaces for the candidate participants, and those are being built on the cluster (autoflatten). A finished part: `notes/figures/paper_2026-11/figS_example_voxel_timecourse_sub-03_2026-12-09.{pdf,png,md}` shows one V1 voxel of sub-03 over one full run with the prediction of the DoG pRF with one HRF per participant × area. This is the voxel among the V1/V2 voxels with reliability > 0 in every fold that has the highest held-out R². R² on that run is .69; in sample (the fold's training runs) .72; held out .66, mean held out over the three folds .68. Ranking of participants on polar-angle quality: `notes/data/polar_angle_candidates_2026-12-09.tsv`. The maps, and whether sub-21 is among the best, follow in an addendum.
+**A3. Step 5a, pRF reliability figure (Ningkai).** Participants ranked on V1–V3 vertices inside the 3.17° aperture (Fig. 2a pRF fit). The scores are coverage (share with R² ≥ .10), median R², median angle error against the neuropythy atlas, and share of contralateral centres; the rank is the mean of the four ranks. Source: `notes/data/polar_angle_candidates_2026-12-09.tsv` (27 participants: sub-16 has mismatched vertex counts, and sub-10 and sub-12 have no surface pRFs). Code: `retsupp/visualize/pycortex/polar_angle_candidates.py`.
+
+| Rank | Participant | Coverage | Median R² | Angle error | Contralateral |
+|---|---|---|---|---|---|
+| 1 | sub-03 | .86 | .257 | 19.6° | .90 |
+| 2 | sub-09 | .86 | .267 | 20.8° | .90 |
+| 3 | sub-17 | .82 | .250 | 18.7° | .90 |
+| 6 | sub-23 (current Fig. 2a) | .88 | .250 | 24.0° | .84 |
+| 8 | sub-21 | .85 | .258 | 28.8° | .88 |
+
+**sub-21 is not among the best.** Its coverage and R² are good, but its angle error is the second worst of the 27, so its maps follow the atlas reversals less well. **The figure uses sub-03**, the top-ranked participant that has a flattened surface. sub-09 has none, and sub-17's flattening had not finished.
+- Maps: `figures/figS_prf_maps_sub-03_2026-12-09.{pdf,png,md}`: R², polar angle and eccentricity on the flattened cortex, plus a cleaner polar-angle map (only R² ≥ .10, no fade, cyclic colour wheel of constant lightness).
+- Example voxel: `figures/figS_example_voxel_timecourse_sub-03_2026-12-09.{pdf,png,md}`, a V1 voxel over one full run (session 1, run 1), with the prediction of the DoG pRF with one HRF per area. R²: in sample .72 (training runs of fold 0), held out .66 (that fold), .69 on the run shown, .68 held out averaged over the three folds. It is a selected voxel (the highest held-out R² among the reliable V1/V2 voxels), and the legend says so.
+- Candidate comparison: `figures/polar_angle_candidates_2026-12-09.pdf` (sub-23, sub-03, sub-04, sub-01, rendered as in Fig. 2a).
+- **Inconclusive as a replacement for Fig. 2a.** sub-03 scores best and looks about as clean as sub-23, with a slightly fuller V1–V3 map; it is not a large visual improvement. In the cleaner rendering the speckle is gone, but the hues vary less within a hemisphere, so the meridian reversals are harder to see. Compare both before choosing.
 
 **A4. Fig. 2d: n = 28.** The panel in the manuscript figure (`notes/figures/paper_2026-11/fig2_prf_fits_n28_palA.{pdf,md}`) was rendered through the subject filter (`notes/figures/palette_proposal_2026-11-13/render_palA.sh`, line 25: `run_excluding --exclude 1 2 -- ... fig2_prf_fits --final-prfs --name fig2_prf_fits_n28_palA`), which drops sub-01 and sub-02 from both input tables (`notes/data/prf_cv_roi_summary.tsv`, `notes/data/hrf_comparison_jointhrf_final2_2026-11.tsv`; 30 subjects each). Its legend already says n = 28 for d and e. The "n = 30" I flagged in update 18 is only the default legend string inside `retsupp/visualize/paper/fig2_prf_fits.py`, used when the script runs without the filter. **Nothing to regenerate; my update-18 note was wrong.**
 
