@@ -34,6 +34,8 @@ COMMON_ZS = ("A search display on screen is reduced to the model input: the bar 
              "more at each LP location (gold). The pRFs, the HRF and the gains are fitted together. HP is at the lower "
              "right (purple dashed ring). All gains are illustrative and exaggerated for clarity.")
 ZERO_SUM = False
+U19 = False   # update 19 (Tomas): colour bar under the sustained map, coloured markers in the mini displays
+NEUTRAL_DOT = '#C9CED4'
 LEGEND = f"""
 **Figure 4. Gain-field model.** a, {COMMON} b, A schematic stretch of a run with illustrative trials: one bar sweep from left to right and four trials, with symbols above their onsets (target: diamond; distractor: dot; HP: purple ring; pRF: charcoal circle). For three pRFs, the rows show the stimulus reaching the pRF (bar and items), the gain it sees, and the predicted BOLD response after the HRF, with and without gain. Rows share their scale across columns.
 """
@@ -144,13 +146,24 @@ def icon(ax, t, ti, di, contour, hp_ix=None):
         cx, cy = RING * np.cos(a), RING * np.sin(a)
         if not any(np.hypot(cx - p[0], cy - p[1]) < .1 for p in POS):
             ax.add_patch(plt.Rectangle((cx - .45, cy - .12), .9, .24, facecolor='.25', lw=0, zorder=3))
-    for i, p in enumerate(POS):
-        ax.add_patch(Circle(p, .55, facecolor='w', ec=MUTED, lw=.5, zorder=3))
-    if hp_ix is not None:
-        ax.add_patch(Circle(POS[hp_ix], 1.05, fill=False, ec=HP, lw=.9, ls=(0, (2, 1.2)), zorder=6))
-    ax.scatter(*POS[ti], marker='D', s=9, color=FG, lw=0, zorder=4)
-    if di is not None:
-        ax.scatter(*POS[di], marker='o', s=12, color=FG, lw=0, zorder=4)
+    if U19:
+        # Target and distractor in their colours, 1.5 times larger; the other ring locations as small grey dots.
+        for i, p in enumerate(POS):
+            if i != ti and i != di:
+                ax.scatter(*p, marker='o', s=6, color=NEUTRAL_DOT, lw=0, zorder=4)
+        if hp_ix is not None:
+            ax.add_patch(Circle(POS[hp_ix], 1.15, fill=False, ec=HP, lw=.7, ls=(0, (2, 1.2)), zorder=6))
+        ax.scatter(*POS[ti], marker='D', s=20, color=TARGET, lw=0, zorder=7)
+        if di is not None:
+            ax.scatter(*POS[di], marker='o', s=27, color=DISTRACTOR, lw=0, zorder=7)
+    else:
+        for i, p in enumerate(POS):
+            ax.add_patch(Circle(p, .55, facecolor='w', ec=MUTED, lw=.5, zorder=3))
+        if hp_ix is not None:
+            ax.add_patch(Circle(POS[hp_ix], 1.05, fill=False, ec=HP, lw=.9, ls=(0, (2, 1.2)), zorder=6))
+        ax.scatter(*POS[ti], marker='D', s=9, color=FG, lw=0, zorder=4)
+        if di is not None:
+            ax.scatter(*POS[di], marker='o', s=12, color=FG, lw=0, zorder=4)
     x, y, sd = contour
     ax.add_patch(Circle((x, y), 1.18 * sd, fill=False, ec=PRF_TEAL, lw=.9, zorder=5))
     ax.set_xlim(-5, 5)
@@ -228,7 +241,7 @@ def top_row(fig, gs, prfs=None):
     sus = sum((GAINS['hp'] if i == HP_IX else GAINS['lp']) * gauss(*p, SIGMA['sus']) for i, p in enumerate(POS))
     tgt = GAINS['t'] * gauss(*POS[T_IX], SIGMA['dyn'])
     dis = GAINS['d'] * gauss(*POS[HP_IX], SIGMA['dyn'])
-    sus_map = (('Sustained', sus, DIV_CMAP, .75, HP, True, 'Whole block: less at HP, more at LP') if ZERO_SUM else
+    sus_map = (('Sustained', sus, DIV_CMAP, .75, HP, True, 'Whole block' if U19 else 'Whole block: less at HP, more at LP') if ZERO_SUM else
                ('Sustained', -sus, SUSTAINED_CMAP, .9, HP, False, 'Whole block, less at HP'))
     maps = [('Model input', stimulus(), IMAGE_CMAP, 2.6, FG, False, 'pRF' if ZERO_SUM else 'Fixed pRF'),
             sus_map,
@@ -248,6 +261,19 @@ def top_row(fig, gs, prfs=None):
                 ax.contour(X, Y, gauss(x, y, sd), levels=[.5], colors=[PRF_TEAL], linewidths=.9)
         if j == 2:
             ax.add_patch(Circle(POS[HP_IX], 1.12, fill=False, ec=HP, lw=.9, ls=(0, (2.5, 1.5))))
+            if U19:
+                # Short colour bar of the map's own colormap under it (the Target and Distractor maps get none).
+                cax = ax.inset_axes([.3, -.205, .4, .045])
+                cax.imshow(np.linspace(-lim, lim, 256)[None], aspect='auto', cmap=cmap, vmin=-lim, vmax=lim,
+                           extent=(0, 1, 0, 1))
+                cax.set_yticks([])
+                cax.set_xticks([.5])
+                cax.set_xticklabels(['0'], fontsize=6.5, color=FG)
+                cax.tick_params(axis='x', length=2, width=.5, pad=1)
+                cax.text(-.07, .5, 'Less gain', transform=cax.transAxes, ha='right', va='center', fontsize=6.5, color=FG)
+                cax.text(1.07, .5, 'More gain', transform=cax.transAxes, ha='left', va='center', fontsize=6.5, color=FG)
+                for sp in cax.spines.values():
+                    sp.set_visible(False)
     ax = fig.add_subplot(a[0, 5])
     ax.imshow(stimulus() * (1 + sus + tgt + dis), origin='lower', extent=(-LIM, LIM, -LIM, LIM), cmap=IMAGE_CMAP, vmin=0, vmax=2.6)
     ax.set_axis_off()
@@ -285,13 +311,19 @@ def row_labels(fig, lab, key_hp=False):
             x = bb.x0 - .05
     key = fig.add_subplot(lab[0])
     key.set_axis_off()
-    items = [('D', 'Target'), ('o', 'Distractor')] + ([('ring', 'HP location')] if key_hp else [])
-    for k, (m, txt) in enumerate(items):
-        y = .8 - k * .3
+    if U19:
+        items = [('D', 'Target', TARGET, 20), ('o', 'Distractor', DISTRACTOR, 27), ('o', 'Neutral', NEUTRAL_DOT, 6)]
+    else:
+        items = [('D', 'Target', FG, 10), ('o', 'Distractor', FG, 10)]
+    items += [('ring', 'HP location', HP, 0)] if key_hp else []
+    step = .24 if U19 else .3
+    for k, (m, txt, mc, ms) in enumerate(items):
+        y = .85 - k * step
         if m == 'ring':
-            key.add_patch(Circle((.42, y), .05, transform=key.transAxes, fill=False, ec=HP, lw=.9, ls=(0, (2, 1.2))))
+            key.add_patch(Circle((.42, y), .05, transform=key.transAxes, fill=False, ec=HP, lw=.7 if U19 else .9,
+                                 ls=(0, (2, 1.2))))
         else:
-            key.scatter([.42], [y], marker=m, s=10, color=FG, lw=0, transform=key.transAxes)
+            key.scatter([.42], [y], marker=m, s=ms, color=mc, lw=0, transform=key.transAxes)
         key.text(.5, y, txt, transform=key.transAxes, fontsize=6.5, va='center', color=FG)
     letter(key, 'b', x=.1, y=1.0)
 
@@ -303,8 +335,9 @@ def main_hp(name='fig4_model_hp_blocks'):
     trials = [(5, 1, 3), (16, 0, 2), (27, 2, 1), (37, 3, 0)]
     blocks = {'HP near this pRF': (3, trials), 'HP not near this pRF': (1, trials)}
     sim = {k: simulate(trials=tr, hp_ix=hp, prfs=prf)['pRF'] for k, (hp, tr) in blocks.items()}
-    fig = plt.figure(figsize=(DOUBLE, 4.45))
-    outer = fig.add_gridspec(2, 1, height_ratios=[1.05, 2.2], hspace=.12, left=.012, right=.995, top=.95, bottom=.055)
+    # Update 19: a little more room between a and b for the colour bar under the sustained map.
+    fig = plt.figure(figsize=(DOUBLE, 4.55 if U19 else 4.45))
+    outer = fig.add_gridspec(2, 1, height_ratios=[1.05, 2.2], hspace=.17 if U19 else .12, left=.012, right=.995, top=.95, bottom=.055)
     top_row(fig, outer[0])
     low = outer[1].subgridspec(1, 3, width_ratios=[.55, 1, 1], wspace=.08)
     ratios = [1.25, .8, .95, 1.15]
@@ -400,6 +433,12 @@ def main_hp(name='fig4_model_hp_blocks'):
             '(purple shading: the sustained loss of gain with HP near, present for the whole block)',
             '(purple: the sustained field, present for the whole block; less gain with HP near, slightly more with HP '
             'at another location)').replace('(red arrows from above)', '(purple arrows from above)')
+    if U19:
+        legend = legend.replace('(target: diamond; distractor: dot; HP: purple ring)',
+                                '(target: orange diamond; distractor: green dot; other locations: grey dots; HP: purple ring)')
+        legend = legend.replace('HP is at the lower right (purple dashed ring).',
+                                'HP is at the lower right (purple dashed ring); the colour bar gives the sign of the '
+                                'sustained field (purple: less gain, gold: more gain).')
     save(fig, name, legend)
 
 
@@ -407,9 +446,12 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--version', choices=['locations', 'blocks'], default='blocks')
     ap.add_argument('--name', default=None)
+    ap.add_argument('--u19', action='store_true', help='update 19: colour bar under the sustained map, "Whole block", '
+                    'target and distractor in their colours in the mini displays, neutral locations as grey dots')
     ap.add_argument('--zero-sum', action='store_true', help='final model: zero-sum sustained field (LP slightly above 0, '
                     'drawn on a signed scale), one distractor gain, pRFs fitted with the gains (legend)')
     a = ap.parse_args()
+    U19 = a.u19
     if a.zero_sum:
         ZERO_SUM = True
         GAINS.update(hp=-.6, lp=.2)
