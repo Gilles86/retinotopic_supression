@@ -70,9 +70,9 @@ def angle_key(ax_l, ax_r):
         else:
             u = (np.mod(th + np.pi, 2 * np.pi) - .25 * np.pi) / (1.5 * np.pi)
             v = 1. - u
-        if ANGLE_PALETTE == 'hsv_even':
-            from retsupp.visualize.pycortex.polar_angle_wheel import hsv_even, mirror_unit
-            rgba = hsv_even()(mirror_unit(th))
+        if ANGLE_PALETTE != 'hsv':
+            from retsupp.visualize.pycortex.polar_angle_wheel import PALETTES, mirror_unit
+            rgba = PALETTES[ANGLE_PALETTE](mirror_unit(th))
         else:
             rgba = mpl.colormaps['hsv'](np.clip(v, 0, 1))
         rgba[..., 3] = ((np.hypot(x, y) <= 1) & (u >= 0) & (u <= 1)).astype(float)
@@ -368,6 +368,11 @@ def main(cv_table, hrf_table, name='fig2_prf_fits', nearest_dir=NEAREST_DIR, fin
         LEGEND = LEGEND.rstrip() + (' b, c: pRFs of the mean fit over all runs (DoG with a flexible HRF per voxel, '
                                     'model 4), voxels with R² ≥ .1 inside the bar aperture.') + '\n'
     LEGEND = LEGEND.replace('(sub-23;', f'(sub-{SUBJECT:02d};')
+    if ANGLE_PALETTE == 'neuropythy':
+        LEGEND = LEGEND.replace('Polar-angle key: the visual\nfield, coloured as mapped on the contralateral hemisphere.',
+                                'Polar-angle key: the visual\nfield, coloured as mapped on the contralateral hemisphere (the symmetric '
+                                'polar-angle colour map of neuropythy: dark blue, upper vertical meridian; dark green, horizontal; '
+                                'dark red, lower).')
     if ANGLE_PALETTE == 'hsv_even':
         LEGEND = LEGEND.replace('Polar-angle key: the visual\nfield, coloured as mapped on the contralateral hemisphere.',
                                 'Polar-angle key: the visual\nfield, coloured as mapped on the contralateral hemisphere (yellow, upper vertical meridian; cyan, '
@@ -415,7 +420,7 @@ if __name__ == '__main__':
                     help='deconvolved search-onset responses by pRF distance from the nearest item (e)')
     ap.add_argument('--map-dir', default=str(MAP_DIR), help='flat-map renders (render_fig3_flat.py), e.g. notes/figures/fig1_r2low_palA')
     ap.add_argument('--subject', type=int, default=23, help='participant of the maps in a')
-    ap.add_argument('--angle-palette', choices=['hsv', 'hsv_even'], default='hsv', help='polar-angle key; match the renders')
+    ap.add_argument('--angle-palette', choices=['hsv', 'hsv_even', 'neuropythy'], default='hsv', help='polar-angle key; match the renders')
     a = ap.parse_args()
     MAP_DIR = Path(a.map_dir)
     SUBJECT, ANGLE_PALETTE = a.subject, a.angle_palette

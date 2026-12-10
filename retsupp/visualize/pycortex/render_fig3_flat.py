@@ -153,7 +153,7 @@ if __name__ == '__main__':
     ap.add_argument('--out-dir', default='notes/figures/fig1_r2low')
     ap.add_argument('--r2-ramp', type=float, nargs=2, default=None,
                     help='R² at which the colour starts and reaches full opacity (default: render_fig1_prf.R2_RAMP).')
-    ap.add_argument('--angle-palette', choices=['hsv', 'hsv_even'], default='hsv')
+    ap.add_argument('--angle-palette', choices=['hsv', 'hsv_even', 'neuropythy'], default='hsv')
     a = ap.parse_args()
     import retsupp.visualize.pycortex.render_fig1_prf as _r1
     _r1.ANGLE_PALETTE = a.angle_palette

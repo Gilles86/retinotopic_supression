@@ -50,10 +50,17 @@ def hsv_even(n=256, lo=1 / 6, hi=5 / 6, sat=.85, val=.95):
     return ListedColormap(np.concatenate(cols), name='hsv_even')
 
 
+# neuropythy.graphics.cmap_polar_angle_sym (Benson et al.), its half from the upper to the lower vertical meridian:
+# dark blue (upper), cyan, dark green (horizontal), yellow, dark red (lower); equally spaced linear anchors.
+NEUROPYTHY_SYM = LinearSegmentedColormap.from_list(
+    'neuropythy_sym', [(0, 0, .5), (0, 1, 1), (0, .5, 0), (1, 1, 0), (.5, 0, 0)], N=256)
+
 KEY_TEXT = {'wheel': 'red, upper vertical meridian; green, horizontal meridian; purple, lower vertical meridian',
             'hsv_even': 'the colours of Fig. 2a, yellow at the upper vertical meridian, cyan at the horizontal meridian, '
                         'magenta at the lower vertical meridian, re-spaced so that equal angles are equal colour steps'}
-PALETTES = {'wheel': WHEEL, 'hsv_even': hsv_even()}
+KEY_TEXT['neuropythy'] = ('neuropythy\'s symmetric polar-angle map: dark blue, upper vertical meridian; dark green, '
+                          'horizontal meridian; dark red, lower vertical meridian')
+PALETTES = {'wheel': WHEEL, 'hsv_even': hsv_even(), 'neuropythy': NEUROPYTHY_SYM}
 MAP_DIR = Path('notes/figures/polar_angle_candidates_2026-12-09')
 FIG_DIR = Path('notes/figures/paper_2026-11')
 
