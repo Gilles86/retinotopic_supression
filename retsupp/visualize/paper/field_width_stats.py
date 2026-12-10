@@ -345,6 +345,26 @@ def cmd_peak(a):
     pd.DataFrame(rows).to_csv(out / 'sustained_fwhm_bound_treatments.tsv', sep='\t', index=False)
 
 
+def cmd_contrasts(a):
+    """Pathway contrasts of the sustained log2 FWHM under the three treatments of the fits on a bound (as cmd_peak)."""
+    out = Path(a.out)
+    c = pd.read_csv(out / 'cells.tsv', sep='\t')
+    c = c[c.field == 'sustained'].assign(y=lambda d: d.log2_fwhm)
+    whole_grid = np.log2(HI_B / LO_B)
+    variants = {'(a) all fits, jackknife SE (update 18)': c,
+                '(b) without the fits on a bound': c[~c.at_bound],
+                '(c) fits on a bound with SE = whole grid (4 log2 units)': c.assign(
+                    se=np.where(c.at_bound, whole_grid, c.se))}
+    rows, diags = [], []
+    for name, t in variants.items():
+        s, dg = hier(t)
+        rows.append(s.assign(variant=name, n_fits=len(t)))
+        diags.append({**dg, 'variant': name})
+        print(name, dg, flush=True)
+    pd.concat(rows).to_csv(out / 'sustained_contrasts_bound_treatments.tsv', sep='\t', index=False)
+    pd.DataFrame(diags).to_csv(out / 'sustained_contrasts_bound_treatments_diagnostics.tsv', sep='\t', index=False)
+
+
 # ---------------------------------------------------------------- figure
 
 def cmd_figure(a):
@@ -402,6 +422,8 @@ if __name__ == '__main__':
     p.add_argument('--out', required=True)
     p.add_argument('--size-table', default=SIZE_TABLE)
     p.add_argument('--fwhm-grid', type=float, nargs='+', default=[1.98, 2.80, 3.33, 4.71, 5.60, 6.66])
+    p = sp.add_parser('contrasts')
+    p.add_argument('--out', required=True)
     p = sp.add_parser('peak')
     p.add_argument('--out', required=True)
     p = sp.add_parser('fixedsus')
@@ -411,4 +433,4 @@ if __name__ == '__main__':
     p.add_argument('--out', required=True)
     p.add_argument('--name', default='figS_field_widths_by_area_u18_n28')
     a = ap.parse_args()
-    {'collect': cmd_collect, 'bayes': cmd_bayes, 'fixedsus': cmd_fixedsus, 'peak': cmd_peak, 'figure': cmd_figure}[a.cmd](a)
+    {'collect': cmd_collect, 'bayes': cmd_bayes, 'fixedsus': cmd_fixedsus, 'peak': cmd_peak, 'contrasts': cmd_contrasts, 'figure': cmd_figure}[a.cmd](a)
