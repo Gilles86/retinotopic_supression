@@ -1,0 +1,1759 @@
+subject	roi	subset	n_voxels	n_total	term	y	se
+3	V1	all voxels	421	421	dS	-9.718157699852853	17.625381716350084
+3	V1	all voxels	421	421	target	-5.713197657097953	10.452174252170138
+3	V1	all voxels	421	421	distractor	17.518586023053647	13.023196281419459
+3	V1	(i) centre inside the aperture	348	421	dS	-14.104343078201714	19.1381533722113
+3	V1	(i) centre inside the aperture	348	421	target	-7.256273385465738	10.82548311923789
+3	V1	(i) centre inside the aperture	348	421	distractor	19.423285635726444	13.276574408542649
+3	V1	(ii) centre outside the aperture	73	421	dS	36.704428294575386	18.947953474297588
+3	V1	(ii) centre outside the aperture	73	421	target	11.16818743631248	11.832430144591068
+3	V1	(ii) centre outside the aperture	73	421	distractor	-5.125968337033706	21.116167092572642
+3	V1	(iii) without small pRFs outside (FWHM < 1°)	418	421	dS	-9.764034510807573	17.651786385273187
+3	V1	(iii) without small pRFs outside (FWHM < 1°)	418	421	target	-5.761608238174663	10.460717948511665
+3	V1	(iii) without small pRFs outside (FWHM < 1°)	418	421	distractor	17.611993877030628	13.022978798027301
+3	V1	(iv) without outside voxels near an item (joint fit)	378	421	dS	-12.993951960336759	18.5302452510375
+3	V1	(iv) without outside voxels near an item (joint fit)	378	421	target	-6.770560329152099	10.667488557542267
+3	V1	(iv) without outside voxels near an item (joint fit)	378	421	distractor	18.95159170747546	13.128194933093113
+3	V1	(v) without outside voxels near an item (whole-brain fit)	395	421	dS	-11.481643583969992	18.363772811945207
+3	V1	(v) without outside voxels near an item (whole-brain fit)	395	421	target	-6.6787836079002005	10.742471358233383
+3	V1	(v) without outside voxels near an item (whole-brain fit)	395	421	distractor	18.83717188869175	13.065255695115594
+3	V1	(vi) without outside voxels near an item only with items in the stimulus	418	421	dS	-9.715964952019586	17.645316390164755
+3	V1	(vi) without outside voxels near an item only with items in the stimulus	418	421	target	-5.719041964477127	10.461429759062135
+3	V1	(vi) without outside voxels near an item only with items in the stimulus	418	421	distractor	17.53043908281425	13.022161203019511
+3	V2	all voxels	381	381	dS	-8.140485428971436	4.289770607732671
+3	V2	all voxels	381	381	target	30.02350697703279	8.851635150840616
+3	V2	all voxels	381	381	distractor	14.728814407275454	11.888197892738406
+3	V2	(i) centre inside the aperture	289	381	dS	-14.759037835004927	6.482590811133626
+3	V2	(i) centre inside the aperture	289	381	target	44.16823643303646	18.622835617105252
+3	V2	(i) centre inside the aperture	289	381	distractor	11.903509709668105	28.374560323425452
+3	V2	(ii) centre outside the aperture	92	381	dS	5.796089946266101	3.3525174714303567
+3	V2	(ii) centre outside the aperture	92	381	target	25.641796933328475	7.362268049684678
+3	V2	(ii) centre outside the aperture	92	381	distractor	7.836814986331457	9.685753784407849
+3	V2	(iii) without small pRFs outside (FWHM < 1°)	381	381	dS	-8.140485428971436	4.289770607732671
+3	V2	(iii) without small pRFs outside (FWHM < 1°)	381	381	target	30.02350697703279	8.851635150840616
+3	V2	(iii) without small pRFs outside (FWHM < 1°)	381	381	distractor	14.728814407275454	11.888197892738406
+3	V2	(iv) without outside voxels near an item (joint fit)	324	381	dS	-12.80009688419359	5.580235229669133
+3	V2	(iv) without outside voxels near an item (joint fit)	324	381	target	41.937101190948226	15.076555184909404
+3	V2	(iv) without outside voxels near an item (joint fit)	324	381	distractor	12.949499463902717	21.900319643416154
+3	V2	(v) without outside voxels near an item (whole-brain fit)	339	381	dS	-11.598915463007229	5.302091000883748
+3	V2	(v) without outside voxels near an item (whole-brain fit)	339	381	target	24.0925704408112	10.886502900269052
+3	V2	(v) without outside voxels near an item (whole-brain fit)	339	381	distractor	22.658222759179385	15.625146363951584
+3	V2	(vi) without outside voxels near an item only with items in the stimulus	376	381	dS	-8.160281692272983	4.361786100264399
+3	V2	(vi) without outside voxels near an item only with items in the stimulus	376	381	target	31.49768065745983	9.38506545550932
+3	V2	(vi) without outside voxels near an item only with items in the stimulus	376	381	distractor	14.573989327693845	12.53149548645474
+3	V3	all voxels	452	452	dS	4.13573525588441	5.584399045471353
+3	V3	all voxels	452	452	target	9.784758594298978	10.90268999395365
+3	V3	all voxels	452	452	distractor	-19.173931730248885	10.648914476775149
+3	V3	(i) centre inside the aperture	347	452	dS	11.691269479054423	11.80364927231572
+3	V3	(i) centre inside the aperture	347	452	target	8.466864864355243	15.184597881328576
+3	V3	(i) centre inside the aperture	347	452	distractor	-17.009581476628004	12.093453595182568
+3	V3	(ii) centre outside the aperture	105	452	dS	0.17610873161929844	4.762059307234697
+3	V3	(ii) centre outside the aperture	105	452	target	10.55306091931209	8.937331732072199
+3	V3	(ii) centre outside the aperture	105	452	distractor	-22.41034675990967	14.260515414459682
+3	V3	(iii) without small pRFs outside (FWHM < 1°)	452	452	dS	4.13573525588441	5.584399045471353
+3	V3	(iii) without small pRFs outside (FWHM < 1°)	452	452	target	9.784758594298978	10.90268999395365
+3	V3	(iii) without small pRFs outside (FWHM < 1°)	452	452	distractor	-19.173931730248885	10.648914476775149
+3	V3	(iv) without outside voxels near an item (joint fit)	394	452	dS	7.544121444858219	7.412061566521581
+3	V3	(iv) without outside voxels near an item (joint fit)	394	452	target	9.571528872982295	12.498233115731356
+3	V3	(iv) without outside voxels near an item (joint fit)	394	452	distractor	-18.94934531454616	11.1255691397594
+3	V3	(v) without outside voxels near an item (whole-brain fit)	399	452	dS	9.638671159778976	8.318373788628152
+3	V3	(v) without outside voxels near an item (whole-brain fit)	399	452	target	9.739121232512044	13.601216380683514
+3	V3	(v) without outside voxels near an item (whole-brain fit)	399	452	distractor	-18.429696222894158	11.4187487060093
+3	V3	(vi) without outside voxels near an item only with items in the stimulus	432	452	dS	4.479982923797919	5.905342102002787
+3	V3	(vi) without outside voxels near an item only with items in the stimulus	432	452	target	9.738530691363326	11.319424692010328
+3	V3	(vi) without outside voxels near an item only with items in the stimulus	432	452	distractor	-19.012661401050764	10.783355806912166
+4	V1	all voxels	498	498	dS	-5.837077625336811	14.46920465364771
+4	V1	all voxels	498	498	target	-20.413914298527718	7.423384542287204
+4	V1	all voxels	498	498	distractor	-0.4086728118889631	9.771756163175683
+4	V1	(i) centre inside the aperture	439	498	dS	-4.897795854472683	19.229923237140508
+4	V1	(i) centre inside the aperture	439	498	target	-21.268946825675314	7.966812139240864
+4	V1	(i) centre inside the aperture	439	498	distractor	1.6165229385139694	9.917673030619596
+4	V1	(ii) centre outside the aperture	59	498	dS	-7.89024725677669	14.39730899358154
+4	V1	(ii) centre outside the aperture	59	498	target	-17.679451664290383	10.895656200721218
+4	V1	(ii) centre outside the aperture	59	498	distractor	-10.056089443798509	14.514342586150425
+4	V1	(iii) without small pRFs outside (FWHM < 1°)	497	498	dS	-5.814232208862018	14.477853666065709
+4	V1	(iii) without small pRFs outside (FWHM < 1°)	497	498	target	-20.393793916610292	7.428421329179873
+4	V1	(iii) without small pRFs outside (FWHM < 1°)	497	498	distractor	-0.42711144361667375	9.776788829508911
+4	V1	(iv) without outside voxels near an item (joint fit)	457	498	dS	-5.060354157628578	18.666468025259505
+4	V1	(iv) without outside voxels near an item (joint fit)	457	498	target	-20.806448273307527	7.870315616678269
+4	V1	(iv) without outside voxels near an item (joint fit)	457	498	distractor	0.8936304692737072	9.810611828642681
+4	V1	(v) without outside voxels near an item (whole-brain fit)	462	498	dS	-5.456228280906285	18.6577459071577
+4	V1	(v) without outside voxels near an item (whole-brain fit)	462	498	target	-20.867043120413765	7.8892121142044624
+4	V1	(v) without outside voxels near an item (whole-brain fit)	462	498	distractor	0.9841745546627187	9.824440003591524
+4	V1	(vi) without outside voxels near an item only with items in the stimulus	495	498	dS	-5.677681232674051	14.498693953958567
+4	V1	(vi) without outside voxels near an item only with items in the stimulus	495	498	target	-20.45315957069232	7.426118391361344
+4	V1	(vi) without outside voxels near an item only with items in the stimulus	495	498	distractor	-0.34619769893967023	9.773490856816244
+4	V2	all voxels	495	495	dS	-4.115703931418199	5.137556929879014
+4	V2	all voxels	495	495	target	-21.65378989497343	8.032767677122141
+4	V2	all voxels	495	495	distractor	5.5379544300671295	8.93868614573537
+4	V2	(i) centre inside the aperture	455	495	dS	-4.132054821099014	7.660640473429978
+4	V2	(i) centre inside the aperture	455	495	target	-22.78398876858332	8.533002980601427
+4	V2	(i) centre inside the aperture	455	495	distractor	7.491122072660025	9.50110895771713
+4	V2	(ii) centre outside the aperture	40	495	dS	-3.257974495752536	2.7089742857155885
+4	V2	(ii) centre outside the aperture	40	495	target	-14.236217188680175	7.053730212955063
+4	V2	(ii) centre outside the aperture	40	495	distractor	-12.920504766638164	11.828407240439489
+4	V2	(iii) without small pRFs outside (FWHM < 1°)	494	495	dS	-4.08548029337195	5.152420203358619
+4	V2	(iii) without small pRFs outside (FWHM < 1°)	494	495	target	-21.658979288502906	8.039537911469113
+4	V2	(iii) without small pRFs outside (FWHM < 1°)	494	495	distractor	5.540671021628371	8.946060508520267
+4	V2	(iv) without outside voxels near an item (joint fit)	474	495	dS	-4.005998521249475	6.949012566718299
+4	V2	(iv) without outside voxels near an item (joint fit)	474	495	target	-22.727501729990745	8.423923169041496
+4	V2	(iv) without outside voxels near an item (joint fit)	474	495	distractor	7.187164301496256	9.307025467836274
+4	V2	(v) without outside voxels near an item (whole-brain fit)	469	495	dS	-4.160079796016474	7.209977694823235
+4	V2	(v) without outside voxels near an item (whole-brain fit)	469	495	target	-22.720296586318064	8.46562223515562
+4	V2	(v) without outside voxels near an item (whole-brain fit)	469	495	distractor	7.2569051930015425	9.381292745318795
+4	V2	(vi) without outside voxels near an item only with items in the stimulus	491	495	dS	-4.218727746053	5.266818443450415
+4	V2	(vi) without outside voxels near an item only with items in the stimulus	491	495	target	-21.648993674752518	8.055282199393396
+4	V2	(vi) without outside voxels near an item only with items in the stimulus	491	495	distractor	5.582316965120724	8.986038481062893
+4	V3	all voxels	467	467	dS	-17.64765932993415	11.785790416638285
+4	V3	all voxels	467	467	target	96.46362159019243	10.123822506818296
+4	V3	all voxels	467	467	distractor	49.46002539517293	18.212232271500245
+4	V3	(i) centre inside the aperture	413	467	dS	-21.90784620199398	15.756781686434126
+4	V3	(i) centre inside the aperture	413	467	target	144.1726505291724	18.029939172069856
+4	V3	(i) centre inside the aperture	413	467	distractor	50.375343494779656	20.050961284330317
+4	V3	(ii) centre outside the aperture	54	467	dS	-10.446489892253668	7.351072283978594
+4	V3	(ii) centre outside the aperture	54	467	target	75.77108229227994	8.967761458924704
+4	V3	(ii) centre outside the aperture	54	467	distractor	46.65674196437258	19.842977155299028
+4	V3	(iii) without small pRFs outside (FWHM < 1°)	467	467	dS	-17.64765932993415	11.785790416638285
+4	V3	(iii) without small pRFs outside (FWHM < 1°)	467	467	target	96.46362159019243	10.123822506818296
+4	V3	(iii) without small pRFs outside (FWHM < 1°)	467	467	distractor	49.46002539517293	18.212232271500245
+4	V3	(iv) without outside voxels near an item (joint fit)	441	467	dS	-20.84617982444861	13.449030799914635
+4	V3	(iv) without outside voxels near an item (joint fit)	441	467	target	120.86394705884062	11.266134224486084
+4	V3	(iv) without outside voxels near an item (joint fit)	441	467	distractor	47.085194591174066	17.505236674280912
+4	V3	(v) without outside voxels near an item (whole-brain fit)	431	467	dS	-20.850082196686962	14.093633648875
+4	V3	(v) without outside voxels near an item (whole-brain fit)	431	467	target	139.55623956757447	15.695529189986695
+4	V3	(v) without outside voxels near an item (whole-brain fit)	431	467	distractor	48.85416161324433	18.125721794946525
+4	V3	(vi) without outside voxels near an item only with items in the stimulus	453	467	dS	-18.690711567846755	12.190430606656186
+4	V3	(vi) without outside voxels near an item only with items in the stimulus	453	467	target	103.23938477176296	11.41556597067276
+4	V3	(vi) without outside voxels near an item only with items in the stimulus	453	467	distractor	46.980743374441374	16.464004942039647
+5	V1	all voxels	448	448	dS	-10.602669439354809	4.195637089652431
+5	V1	all voxels	448	448	target	11.935601641097946	11.176111860875949
+5	V1	all voxels	448	448	distractor	16.29423448439692	13.294043503111928
+5	V1	(i) centre inside the aperture	396	448	dS	-10.803651652364769	4.326114912507711
+5	V1	(i) centre inside the aperture	396	448	target	11.73120519359498	11.7453847049544
+5	V1	(i) centre inside the aperture	396	448	distractor	17.54705856758098	13.425392390807708
+5	V1	(ii) centre outside the aperture	52	448	dS	-8.26387273283706	5.325816206310712
+5	V1	(ii) centre outside the aperture	52	448	target	9.771845597863498	10.589011176459366
+5	V1	(ii) centre outside the aperture	52	448	distractor	2.5208851770679797	16.146905779867883
+5	V1	(iii) without small pRFs outside (FWHM < 1°)	448	448	dS	-10.602669439354809	4.195637089652431
+5	V1	(iii) without small pRFs outside (FWHM < 1°)	448	448	target	11.935601641097946	11.176111860875949
+5	V1	(iii) without small pRFs outside (FWHM < 1°)	448	448	distractor	16.29423448439692	13.294043503111928
+5	V1	(iv) without outside voxels near an item (joint fit)	428	448	dS	-10.640146342445833	4.247383272955382
+5	V1	(iv) without outside voxels near an item (joint fit)	428	448	target	12.191885499533441	11.260906150087347
+5	V1	(iv) without outside voxels near an item (joint fit)	428	448	distractor	16.443205124334707	13.212480591513037
+5	V1	(v) without outside voxels near an item (whole-brain fit)	432	448	dS	-10.717938896548922	4.282992375898922
+5	V1	(v) without outside voxels near an item (whole-brain fit)	432	448	target	12.049952286394744	11.31117042491303
+5	V1	(v) without outside voxels near an item (whole-brain fit)	432	448	distractor	16.58194935548933	13.302159892645694
+5	V1	(vi) without outside voxels near an item only with items in the stimulus	444	448	dS	-10.684089792888614	4.236787914886459
+5	V1	(vi) without outside voxels near an item only with items in the stimulus	444	448	target	11.83029272224441	11.274481456764589
+5	V1	(vi) without outside voxels near an item only with items in the stimulus	444	448	distractor	16.52998425264067	13.33821158716226
+5	V2	all voxels	415	415	dS	-2.281893389903349	7.69155678931759
+5	V2	all voxels	415	415	target	58.82199779148419	12.670378802477247
+5	V2	all voxels	415	415	distractor	-14.839999216834398	15.740067665562139
+5	V2	(i) centre inside the aperture	357	415	dS	-16.834784874289273	9.513293078341494
+5	V2	(i) centre inside the aperture	357	415	target	52.13474689290813	15.519896481678385
+5	V2	(i) centre inside the aperture	357	415	distractor	-17.223157216160985	25.817596213812216
+5	V2	(ii) centre outside the aperture	58	415	dS	2.205717657839578	8.297329912414826
+5	V2	(ii) centre outside the aperture	58	415	target	61.13825222063583	14.515218165696076
+5	V2	(ii) centre outside the aperture	58	415	distractor	-13.833176042112456	16.921740360150835
+5	V2	(iii) without small pRFs outside (FWHM < 1°)	415	415	dS	-2.281893389903349	7.69155678931759
+5	V2	(iii) without small pRFs outside (FWHM < 1°)	415	415	target	58.82199779148419	12.670378802477247
+5	V2	(iii) without small pRFs outside (FWHM < 1°)	415	415	distractor	-14.839999216834398	15.740067665562139
+5	V2	(iv) without outside voxels near an item (joint fit)	392	415	dS	-2.054858461249552	7.056484999935725
+5	V2	(iv) without outside voxels near an item (joint fit)	392	415	target	54.98908720675324	10.717819875912506
+5	V2	(iv) without outside voxels near an item (joint fit)	392	415	distractor	-21.55879526287337	18.119452089968963
+5	V2	(v) without outside voxels near an item (whole-brain fit)	390	415	dS	-3.5609244870285877	8.318476475638395
+5	V2	(v) without outside voxels near an item (whole-brain fit)	390	415	target	62.4345582558821	12.567337718624765
+5	V2	(v) without outside voxels near an item (whole-brain fit)	390	415	distractor	-21.101613551536598	16.78920653790213
+5	V2	(vi) without outside voxels near an item only with items in the stimulus	408	415	dS	-2.180750897878619	7.8775039882679865
+5	V2	(vi) without outside voxels near an item only with items in the stimulus	408	415	target	61.20604896466326	13.540859094238447
+5	V2	(vi) without outside voxels near an item only with items in the stimulus	408	415	distractor	-16.197476063878906	15.970629966685527
+5	V3	all voxels	383	383	dS	-37.04786417069335	15.133811328476568
+5	V3	all voxels	383	383	target	134.55629226662654	32.62760382803515
+5	V3	all voxels	383	383	distractor	7.420757218302419	29.734971825070062
+5	V3	(i) centre inside the aperture	316	383	dS	-44.78261995639093	18.28345998274717
+5	V3	(i) centre inside the aperture	316	383	target	169.450346224902	66.6685273254938
+5	V3	(i) centre inside the aperture	316	383	distractor	-34.70059614037564	59.03600814013661
+5	V3	(ii) centre outside the aperture	67	383	dS	-8.8628289706591	4.496302056874768
+5	V3	(ii) centre outside the aperture	67	383	target	110.82851984693963	16.64466636934477
+5	V3	(ii) centre outside the aperture	67	383	distractor	9.191203269316398	24.35968354457411
+5	V3	(iii) without small pRFs outside (FWHM < 1°)	383	383	dS	-37.04786417069335	15.133811328476568
+5	V3	(iii) without small pRFs outside (FWHM < 1°)	383	383	target	134.55629226662654	32.62760382803515
+5	V3	(iii) without small pRFs outside (FWHM < 1°)	383	383	distractor	7.420757218302419	29.734971825070062
+5	V3	(iv) without outside voxels near an item (joint fit)	363	383	dS	-38.11684775110543	15.523641854509334
+5	V3	(iv) without outside voxels near an item (joint fit)	363	383	target	136.95233187288366	34.168788436063025
+5	V3	(iv) without outside voxels near an item (joint fit)	363	383	distractor	3.2004288004233814	30.82243553676162
+5	V3	(v) without outside voxels near an item (whole-brain fit)	355	383	dS	-39.75191271647092	15.711960876562262
+5	V3	(v) without outside voxels near an item (whole-brain fit)	355	383	target	137.91341808186556	34.7055342617133
+5	V3	(v) without outside voxels near an item (whole-brain fit)	355	383	distractor	-0.5643270974976318	32.070134234821914
+5	V3	(vi) without outside voxels near an item only with items in the stimulus	373	383	dS	-38.12897175795722	15.26618566039229
+5	V3	(vi) without outside voxels near an item only with items in the stimulus	373	383	target	135.8546126192782	33.41655509783842
+5	V3	(vi) without outside voxels near an item only with items in the stimulus	373	383	distractor	3.092188933698636	30.18981008542535
+6	V1	all voxels	332	332	dS	20.471717554635415	5.888749690501372
+6	V1	all voxels	332	332	target	-14.770586456617266	7.623122935883512
+6	V1	all voxels	332	332	distractor	-34.16587754430871	15.412217265869222
+6	V1	(i) centre inside the aperture	299	332	dS	22.64982080015802	6.9851879101478875
+6	V1	(i) centre inside the aperture	299	332	target	-17.81758955969479	11.874454639439522
+6	V1	(i) centre inside the aperture	299	332	distractor	-39.293471738799916	20.427503413737586
+6	V1	(ii) centre outside the aperture	33	332	dS	11.168184964530134	4.087049526872221
+6	V1	(ii) centre outside the aperture	33	332	target	-6.162735565316801	6.088438172432074
+6	V1	(ii) centre outside the aperture	33	332	distractor	-18.349353497926547	14.322594219375334
+6	V1	(iii) without small pRFs outside (FWHM < 1°)	332	332	dS	20.471717554635415	5.888749690501372
+6	V1	(iii) without small pRFs outside (FWHM < 1°)	332	332	target	-14.770586456617266	7.623122935883512
+6	V1	(iii) without small pRFs outside (FWHM < 1°)	332	332	distractor	-34.16587754430871	15.412217265869222
+6	V1	(iv) without outside voxels near an item (joint fit)	313	332	dS	22.592369741983436	6.738619953720789
+6	V1	(iv) without outside voxels near an item (joint fit)	313	332	target	-16.18893725562517	10.903084083366293
+6	V1	(iv) without outside voxels near an item (joint fit)	313	332	distractor	-39.402928511347866	18.944988560382853
+6	V1	(v) without outside voxels near an item (whole-brain fit)	321	332	dS	20.64554900134216	6.127041104173539
+6	V1	(v) without outside voxels near an item (whole-brain fit)	321	332	target	-16.420991962675966	8.152156989004013
+6	V1	(v) without outside voxels near an item (whole-brain fit)	321	332	distractor	-34.591444362111105	16.91985809461347
+6	V1	(vi) without outside voxels near an item only with items in the stimulus	329	332	dS	20.302124182635534	5.936657192854252
+6	V1	(vi) without outside voxels near an item only with items in the stimulus	329	332	target	-15.117772417657704	7.701848689275585
+6	V1	(vi) without outside voxels near an item only with items in the stimulus	329	332	distractor	-34.39072771243375	15.472715562258166
+6	V2	all voxels	341	341	dS	12.228894207247412	6.7584513864619815
+6	V2	all voxels	341	341	target	-9.380377606582684	9.916421151571843
+6	V2	all voxels	341	341	distractor	-3.5604570669061157	10.175766381219947
+6	V2	(i) centre inside the aperture	316	341	dS	15.86532884453517	9.793356538065073
+6	V2	(i) centre inside the aperture	316	341	target	-9.680597990660255	10.279954577034792
+6	V2	(i) centre inside the aperture	316	341	distractor	-2.8871989188632923	10.87430721473342
+6	V2	(ii) centre outside the aperture	25	341	dS	5.611743413612942	2.7568762602751313
+6	V2	(ii) centre outside the aperture	25	341	target	-7.5404982785666	8.915464560136458
+6	V2	(ii) centre outside the aperture	25	341	distractor	-10.845009182077343	6.387859612733426
+6	V2	(iii) without small pRFs outside (FWHM < 1°)	341	341	dS	12.228894207247412	6.7584513864619815
+6	V2	(iii) without small pRFs outside (FWHM < 1°)	341	341	target	-9.380377606582684	9.916421151571843
+6	V2	(iii) without small pRFs outside (FWHM < 1°)	341	341	distractor	-3.5604570669061157	10.175766381219947
+6	V2	(iv) without outside voxels near an item (joint fit)	331	341	dS	14.435215627680723	8.63886168111262
+6	V2	(iv) without outside voxels near an item (joint fit)	331	341	target	-9.785202494357993	10.0903032754633
+6	V2	(iv) without outside voxels near an item (joint fit)	331	341	distractor	-3.0447245113240804	10.579405387573955
+6	V2	(v) without outside voxels near an item (whole-brain fit)	330	341	dS	13.321332075291828	8.380991426623378
+6	V2	(v) without outside voxels near an item (whole-brain fit)	330	341	target	-9.825892304655273	9.987175894623473
+6	V2	(v) without outside voxels near an item (whole-brain fit)	330	341	distractor	-2.922396259670919	10.534944117049724
+6	V2	(vi) without outside voxels near an item only with items in the stimulus	339	341	dS	12.250861988943276	6.933511800700589
+6	V2	(vi) without outside voxels near an item only with items in the stimulus	339	341	target	-9.416926268656528	9.946767155948882
+6	V2	(vi) without outside voxels near an item only with items in the stimulus	339	341	distractor	-3.4747178096211013	10.218219810863724
+6	V3	all voxels	301	301	dS	20.146875353867873	21.715906504999378
+6	V3	all voxels	301	301	target	-18.04830533011136	10.477279090071766
+6	V3	all voxels	301	301	distractor	-16.164041128566677	12.448349851832722
+6	V3	(i) centre inside the aperture	290	301	dS	16.862768037125587	22.57291230377523
+6	V3	(i) centre inside the aperture	290	301	target	-18.442639611578763	10.595324315162202
+6	V3	(i) centre inside the aperture	290	301	distractor	-15.708945527420651	12.609295668319554
+6	V3	(ii) centre outside the aperture	11	301	dS	90.30126387470013	26.035865115218765
+6	V3	(ii) centre outside the aperture	11	301	target	20.82471172643081	24.0382970222092
+6	V3	(ii) centre outside the aperture	11	301	distractor	-59.16552715675885	19.40526571872492
+6	V3	(iii) without small pRFs outside (FWHM < 1°)	301	301	dS	20.146875353867873	21.715906504999378
+6	V3	(iii) without small pRFs outside (FWHM < 1°)	301	301	target	-18.04830533011136	10.477279090071766
+6	V3	(iii) without small pRFs outside (FWHM < 1°)	301	301	distractor	-16.164041128566677	12.448349851832722
+6	V3	(iv) without outside voxels near an item (joint fit)	300	301	dS	18.530021363069103	21.9444609138902
+6	V3	(iv) without outside voxels near an item (joint fit)	300	301	target	-18.158373830691353	10.55940034000077
+6	V3	(iv) without outside voxels near an item (joint fit)	300	301	distractor	-16.004069720657927	12.52171963289246
+6	V3	(v) without outside voxels near an item (whole-brain fit)	298	301	dS	19.914942600028528	21.748027922371516
+6	V3	(v) without outside voxels near an item (whole-brain fit)	298	301	target	-18.221959826608412	10.492095881049753
+6	V3	(v) without outside voxels near an item (whole-brain fit)	298	301	distractor	-16.01190034076896	12.482559559813474
+6	V3	(vi) without outside voxels near an item only with items in the stimulus	300	301	dS	20.03821661689362	21.75788568329166
+6	V3	(vi) without outside voxels near an item only with items in the stimulus	300	301	target	-18.141766956664828	10.473553186899396
+6	V3	(vi) without outside voxels near an item only with items in the stimulus	300	301	distractor	-16.095155659973553	12.462198158958552
+7	V1	all voxels	472	472	dS	11.036871214909581	4.204983706594419
+7	V1	all voxels	472	472	target	-53.43636479666035	11.72289976510625
+7	V1	all voxels	472	472	distractor	4.038493565508594	15.716775012349496
+7	V1	(i) centre inside the aperture	396	472	dS	11.532722443371716	5.204903079495171
+7	V1	(i) centre inside the aperture	396	472	target	-95.63007949083956	29.940896645479132
+7	V1	(i) centre inside the aperture	396	472	distractor	6.396691693588731	37.18056556060336
+7	V1	(ii) centre outside the aperture	76	472	dS	9.516717928189019	4.2925150578839055
+7	V1	(ii) centre outside the aperture	76	472	target	-38.32586297112026	11.390660980548398
+7	V1	(ii) centre outside the aperture	76	472	distractor	5.788505345172763	11.388775883867957
+7	V1	(iii) without small pRFs outside (FWHM < 1°)	471	472	dS	11.03929975578879	4.206628835127768
+7	V1	(iii) without small pRFs outside (FWHM < 1°)	471	472	target	-53.43777085541068	11.722640489615804
+7	V1	(iii) without small pRFs outside (FWHM < 1°)	471	472	distractor	4.033873319992473	15.718860622570368
+7	V1	(iv) without outside voxels near an item (joint fit)	429	472	dS	11.53729778003474	4.556966699327457
+7	V1	(iv) without outside voxels near an item (joint fit)	429	472	target	-60.0820130736163	20.575458404066655
+7	V1	(iv) without outside voxels near an item (joint fit)	429	472	distractor	17.097344361540163	22.379840971940183
+7	V1	(v) without outside voxels near an item (whole-brain fit)	442	472	dS	11.239160269392794	4.4489852162978165
+7	V1	(v) without outside voxels near an item (whole-brain fit)	442	472	target	-59.86590056459402	17.90115965907668
+7	V1	(v) without outside voxels near an item (whole-brain fit)	442	472	distractor	9.248177619289153	20.71394195269749
+7	V1	(vi) without outside voxels near an item only with items in the stimulus	469	472	dS	11.064712866741838	4.220418572030801
+7	V1	(vi) without outside voxels near an item only with items in the stimulus	469	472	target	-53.69133100229347	11.80543194381493
+7	V1	(vi) without outside voxels near an item only with items in the stimulus	469	472	distractor	4.120845199173552	15.780577853908213
+7	V2	all voxels	344	344	dS	23.63036473259303	6.295201066685925
+7	V2	all voxels	344	344	target	-16.662909817542708	28.777310021902856
+7	V2	all voxels	344	344	distractor	6.555467694024933	27.64261009518837
+7	V2	(i) centre inside the aperture	283	344	dS	33.05048846487153	7.766650808960899
+7	V2	(i) centre inside the aperture	283	344	target	-14.483738465043889	37.457608538559576
+7	V2	(i) centre inside the aperture	283	344	distractor	-0.9603680285393417	34.05264960389652
+7	V2	(ii) centre outside the aperture	61	344	dS	0.6439721659975841	4.160653857888915
+7	V2	(ii) centre outside the aperture	61	344	target	-17.01101396218146	13.067257748286028
+7	V2	(ii) centre outside the aperture	61	344	distractor	24.94529163290181	13.271193225874864
+7	V2	(iii) without small pRFs outside (FWHM < 1°)	344	344	dS	23.63036473259303	6.295201066685925
+7	V2	(iii) without small pRFs outside (FWHM < 1°)	344	344	target	-16.662909817542708	28.777310021902856
+7	V2	(iii) without small pRFs outside (FWHM < 1°)	344	344	distractor	6.555467694024933	27.64261009518837
+7	V2	(iv) without outside voxels near an item (joint fit)	324	344	dS	25.836112257691823	6.737845300663575
+7	V2	(iv) without outside voxels near an item (joint fit)	324	344	target	-17.30006158065534	28.945647203199577
+7	V2	(iv) without outside voxels near an item (joint fit)	324	344	distractor	5.810425345166046	28.16679714109098
+7	V2	(v) without outside voxels near an item (whole-brain fit)	319	344	dS	25.4242383711607	6.680685238777794
+7	V2	(v) without outside voxels near an item (whole-brain fit)	319	344	target	-15.856223647496853	33.24557170642239
+7	V2	(v) without outside voxels near an item (whole-brain fit)	319	344	distractor	2.2010290073973806	30.693873066833543
+7	V2	(vi) without outside voxels near an item only with items in the stimulus	340	344	dS	24.083632692532237	6.334519627108101
+7	V2	(vi) without outside voxels near an item only with items in the stimulus	340	344	target	-16.384576470201313	29.283242620639584
+7	V2	(vi) without outside voxels near an item only with items in the stimulus	340	344	distractor	5.926599031746252	27.914790737420773
+7	V3	all voxels	457	457	dS	7.261854491326101	22.407951962633373
+7	V3	all voxels	457	457	target	43.196204375709044	11.295632056118539
+7	V3	all voxels	457	457	distractor	-9.329218793462209	15.905601283077253
+7	V3	(i) centre inside the aperture	442	457	dS	10.113254677132215	30.486724391274024
+7	V3	(i) centre inside the aperture	442	457	target	46.28514573066283	12.164710947003298
+7	V3	(i) centre inside the aperture	442	457	distractor	-12.548001224860695	16.468303677749134
+7	V3	(ii) centre outside the aperture	15	457	dS	-3.4216103904722712	11.076630228887112
+7	V3	(ii) centre outside the aperture	15	457	target	14.505711546198832	22.296456498977612
+7	V3	(ii) centre outside the aperture	15	457	distractor	19.10648773414201	24.60140675743361
+7	V3	(iii) without small pRFs outside (FWHM < 1°)	457	457	dS	7.261854491326101	22.407951962633373
+7	V3	(iii) without small pRFs outside (FWHM < 1°)	457	457	target	43.196204375709044	11.295632056118539
+7	V3	(iii) without small pRFs outside (FWHM < 1°)	457	457	distractor	-9.329218793462209	15.905601283077253
+7	V3	(iv) without outside voxels near an item (joint fit)	447	457	dS	9.735317464967354	29.710795910154093
+7	V3	(iv) without outside voxels near an item (joint fit)	447	457	target	46.160094167050055	12.166080194386703
+7	V3	(iv) without outside voxels near an item (joint fit)	447	457	distractor	-12.418087971902422	16.430630335481755
+7	V3	(v) without outside voxels near an item (whole-brain fit)	454	457	dS	7.4778323222868055	22.62320350812132
+7	V3	(v) without outside voxels near an item (whole-brain fit)	454	457	target	43.23348097192433	11.297828573120611
+7	V3	(v) without outside voxels near an item (whole-brain fit)	454	457	distractor	-9.368976730793436	15.925641878275915
+7	V3	(vi) without outside voxels near an item only with items in the stimulus	454	457	dS	7.4778323222868055	22.62320350812132
+7	V3	(vi) without outside voxels near an item only with items in the stimulus	454	457	target	43.23348097192433	11.297828573120611
+7	V3	(vi) without outside voxels near an item only with items in the stimulus	454	457	distractor	-9.368976730793436	15.925641878275915
+8	V1	all voxels	469	469	dS	8.785688583892245	9.785341355999979
+8	V1	all voxels	469	469	target	12.065744323399434	15.576032149048395
+8	V1	all voxels	469	469	distractor	-9.573113845076513	16.190381388311593
+8	V1	(i) centre inside the aperture	403	469	dS	-3.6491872426750045	20.063753912816768
+8	V1	(i) centre inside the aperture	403	469	target	9.625291279525493	17.191467343758767
+8	V1	(i) centre inside the aperture	403	469	distractor	-6.093855675858259	17.697674312046622
+8	V1	(ii) centre outside the aperture	66	469	dS	16.935898474744633	7.972249829476782
+8	V1	(ii) centre outside the aperture	66	469	target	20.372215645000693	17.918627442990413
+8	V1	(ii) centre outside the aperture	66	469	distractor	-22.1892627073522	16.65536677652607
+8	V1	(iii) without small pRFs outside (FWHM < 1°)	468	469	dS	8.787619709169329	9.785861977151065
+8	V1	(iii) without small pRFs outside (FWHM < 1°)	468	469	target	12.07252924634337	15.587415252124934
+8	V1	(iii) without small pRFs outside (FWHM < 1°)	468	469	distractor	-9.581788349417616	16.202962150515084
+8	V1	(iv) without outside voxels near an item (joint fit)	431	469	dS	-5.293748129736428	13.573676070832747
+8	V1	(iv) without outside voxels near an item (joint fit)	431	469	target	9.795968791205508	16.581819213174125
+8	V1	(iv) without outside voxels near an item (joint fit)	431	469	distractor	-6.565364363226321	17.209034079898995
+8	V1	(v) without outside voxels near an item (whole-brain fit)	447	469	dS	8.56801362612714	12.571421081801018
+8	V1	(v) without outside voxels near an item (whole-brain fit)	447	469	target	11.488601165551703	16.083673883862126
+8	V1	(v) without outside voxels near an item (whole-brain fit)	447	469	distractor	-9.002277204939988	16.720025535844798
+8	V1	(vi) without outside voxels near an item only with items in the stimulus	457	469	dS	5.391611733755711	9.97290789008759
+8	V1	(vi) without outside voxels near an item only with items in the stimulus	457	469	target	11.531782939236482	15.897271653547545
+8	V1	(vi) without outside voxels near an item only with items in the stimulus	457	469	distractor	-9.109124030068381	16.515791700835972
+8	V2	all voxels	374	374	dS	-12.700586026912594	7.429422069162149
+8	V2	all voxels	374	374	target	-12.818468453512827	18.194998829061714
+8	V2	all voxels	374	374	distractor	-4.980340048841173	16.126577491462943
+8	V2	(i) centre inside the aperture	304	374	dS	-14.473892394827068	9.288372230455066
+8	V2	(i) centre inside the aperture	304	374	target	-24.56979666149301	40.99720099402661
+8	V2	(i) centre inside the aperture	304	374	distractor	-15.328944253409679	37.14942544778431
+8	V2	(ii) centre outside the aperture	70	374	dS	-8.688685817708398	4.914429802553248
+8	V2	(ii) centre outside the aperture	70	374	target	-5.181583364594991	9.734105573208927
+8	V2	(ii) centre outside the aperture	70	374	distractor	0.6682747910361408	10.835217770401679
+8	V2	(iii) without small pRFs outside (FWHM < 1°)	374	374	dS	-12.700586026912594	7.429422069162149
+8	V2	(iii) without small pRFs outside (FWHM < 1°)	374	374	target	-12.818468453512827	18.194998829061714
+8	V2	(iii) without small pRFs outside (FWHM < 1°)	374	374	distractor	-4.980340048841173	16.126577491462943
+8	V2	(iv) without outside voxels near an item (joint fit)	341	374	dS	-14.031931569876452	7.938039316806611
+8	V2	(iv) without outside voxels near an item (joint fit)	341	374	target	-14.182676391397187	23.533133026451683
+8	V2	(iv) without outside voxels near an item (joint fit)	341	374	distractor	-9.433259212735761	20.53596694708218
+8	V2	(v) without outside voxels near an item (whole-brain fit)	357	374	dS	-13.618681868567931	7.664355189773314
+8	V2	(v) without outside voxels near an item (whole-brain fit)	357	374	target	-15.169602023525727	22.172201376344198
+8	V2	(v) without outside voxels near an item (whole-brain fit)	357	374	distractor	-6.695881250173863	19.38858060851855
+8	V2	(vi) without outside voxels near an item only with items in the stimulus	367	374	dS	-12.743063374195026	7.500073760409391
+8	V2	(vi) without outside voxels near an item only with items in the stimulus	367	374	target	-12.802031935916801	19.089611210760047
+8	V2	(vi) without outside voxels near an item only with items in the stimulus	367	374	distractor	-5.773580816690142	17.314392574496974
+8	V3	all voxels	432	432	dS	-4.900161851685501	6.565784963632303
+8	V3	all voxels	432	432	target	75.86102155591405	18.861089350452158
+8	V3	all voxels	432	432	distractor	34.99116809992399	19.649058341786386
+8	V3	(i) centre inside the aperture	376	432	dS	-6.421103312835898	11.39478174975759
+8	V3	(i) centre inside the aperture	376	432	target	-45.86210655761191	212.45911072386025
+8	V3	(i) centre inside the aperture	376	432	distractor	-50.36224757120888	159.52228987924107
+8	V3	(ii) centre outside the aperture	56	432	dS	-2.728740062646672	3.2825758468744937
+8	V3	(ii) centre outside the aperture	56	432	target	78.29719108996233	16.986138399445835
+8	V3	(ii) centre outside the aperture	56	432	distractor	34.87142533410676	20.620704221158302
+8	V3	(iii) without small pRFs outside (FWHM < 1°)	432	432	dS	-4.900161851685501	6.565784963632303
+8	V3	(iii) without small pRFs outside (FWHM < 1°)	432	432	target	75.86102155591405	18.861089350452158
+8	V3	(iii) without small pRFs outside (FWHM < 1°)	432	432	distractor	34.99116809992399	19.649058341786386
+8	V3	(iv) without outside voxels near an item (joint fit)	415	432	dS	-5.111064982371601	7.8018124051884215
+8	V3	(iv) without outside voxels near an item (joint fit)	415	432	target	77.80995884247382	18.091925507241548
+8	V3	(iv) without outside voxels near an item (joint fit)	415	432	distractor	20.00892552852351	19.0040012983153
+8	V3	(v) without outside voxels near an item (whole-brain fit)	406	432	dS	-5.479727085205973	8.129666965256934
+8	V3	(v) without outside voxels near an item (whole-brain fit)	406	432	target	68.32797221306362	28.125596888141214
+8	V3	(v) without outside voxels near an item (whole-brain fit)	406	432	distractor	29.148309475849842	24.269298051619813
+8	V3	(vi) without outside voxels near an item only with items in the stimulus	420	432	dS	-4.848311946485263	7.157627242277087
+8	V3	(vi) without outside voxels near an item only with items in the stimulus	420	432	target	75.24546000733326	20.607693145138327
+8	V3	(vi) without outside voxels near an item only with items in the stimulus	420	432	distractor	36.34016950374315	20.019585492732546
+9	V1	all voxels	494	494	dS	16.79257372341443	9.579264935914072
+9	V1	all voxels	494	494	target	2.115913292701347	11.494419644722917
+9	V1	all voxels	494	494	distractor	-10.722820916288764	14.206244527649261
+9	V1	(i) centre inside the aperture	413	494	dS	14.218261890279194	11.695166222092494
+9	V1	(i) centre inside the aperture	413	494	target	1.5748977632578833	12.53559706837832
+9	V1	(i) centre inside the aperture	413	494	distractor	-9.280636355109625	15.368196792464206
+9	V1	(ii) centre outside the aperture	81	494	dS	25.136016077383296	11.98506480730826
+9	V1	(ii) centre outside the aperture	81	494	target	3.9221299302378396	9.869597130423722
+9	V1	(ii) centre outside the aperture	81	494	distractor	-17.755230562548736	11.737495273473309
+9	V1	(iii) without small pRFs outside (FWHM < 1°)	494	494	dS	16.79257372341443	9.579264935914072
+9	V1	(iii) without small pRFs outside (FWHM < 1°)	494	494	target	2.115913292701347	11.494419644722917
+9	V1	(iii) without small pRFs outside (FWHM < 1°)	494	494	distractor	-10.722820916288764	14.206244527649261
+9	V1	(iv) without outside voxels near an item (joint fit)	450	494	dS	15.314187170859025	10.465488709859779
+9	V1	(iv) without outside voxels near an item (joint fit)	450	494	target	0.6770734682363564	12.315893701161805
+9	V1	(iv) without outside voxels near an item (joint fit)	450	494	distractor	-8.622357023703756	14.840170536336702
+9	V1	(v) without outside voxels near an item (whole-brain fit)	458	494	dS	15.351531869425477	10.513298699711417
+9	V1	(v) without outside voxels near an item (whole-brain fit)	458	494	target	0.9049368038126205	12.389027626395032
+9	V1	(v) without outside voxels near an item (whole-brain fit)	458	494	distractor	-8.84216728847515	14.946427984815402
+9	V1	(vi) without outside voxels near an item only with items in the stimulus	489	494	dS	16.97802445024746	9.670560549108123
+9	V1	(vi) without outside voxels near an item only with items in the stimulus	489	494	target	2.121112654252209	11.55360127680594
+9	V1	(vi) without outside voxels near an item only with items in the stimulus	489	494	distractor	-10.734310547857632	14.287222850020974
+9	V2	all voxels	500	500	dS	16.854214591210376	16.425572260198955
+9	V2	all voxels	500	500	target	-14.137024848338994	15.825863644268445
+9	V2	all voxels	500	500	distractor	-22.905790472856314	21.857065952367876
+9	V2	(i) centre inside the aperture	409	500	dS	12.199023570683597	18.205535700232122
+9	V2	(i) centre inside the aperture	409	500	target	-17.050057457020998	18.98330395983591
+9	V2	(i) centre inside the aperture	409	500	distractor	-21.70213153013851	25.986748807390782
+9	V2	(ii) centre outside the aperture	91	500	dS	27.854259952842895	12.186895051369763
+9	V2	(ii) centre outside the aperture	91	500	target	-4.884857975329336	9.545693925042933
+9	V2	(ii) centre outside the aperture	91	500	distractor	-20.881480821424432	10.493270146771671
+9	V2	(iii) without small pRFs outside (FWHM < 1°)	500	500	dS	16.854214591210376	16.425572260198955
+9	V2	(iii) without small pRFs outside (FWHM < 1°)	500	500	target	-14.137024848338994	15.825863644268445
+9	V2	(iii) without small pRFs outside (FWHM < 1°)	500	500	distractor	-22.905790472856314	21.857065952367876
+9	V2	(iv) without outside voxels near an item (joint fit)	441	500	dS	12.667752520240464	17.575250997278854
+9	V2	(iv) without outside voxels near an item (joint fit)	441	500	target	-17.0567444906874	17.89437274467653
+9	V2	(iv) without outside voxels near an item (joint fit)	441	500	distractor	-20.91277878092511	24.83317593997461
+9	V2	(v) without outside voxels near an item (whole-brain fit)	438	500	dS	14.015900479673707	17.508317252790302
+9	V2	(v) without outside voxels near an item (whole-brain fit)	438	500	target	-17.206408245227184	18.273811361493543
+9	V2	(v) without outside voxels near an item (whole-brain fit)	438	500	distractor	-20.776283420329708	25.383784544823946
+9	V2	(vi) without outside voxels near an item only with items in the stimulus	496	500	dS	16.724207885296934	16.488398023117316
+9	V2	(vi) without outside voxels near an item only with items in the stimulus	496	500	target	-14.213393024858952	15.993112336717896
+9	V2	(vi) without outside voxels near an item only with items in the stimulus	496	500	distractor	-22.986482779782534	22.056186462485137
+9	V3	all voxels	500	500	dS	5.36417858707022	4.22301011726047
+9	V3	all voxels	500	500	target	-17.64992149212432	14.815032907222287
+9	V3	all voxels	500	500	distractor	-6.853289557930318	16.47579549596512
+9	V3	(i) centre inside the aperture	427	500	dS	6.261780704535183	6.723533179763093
+9	V3	(i) centre inside the aperture	427	500	target	-17.708880114497028	16.294965380166055
+9	V3	(i) centre inside the aperture	427	500	distractor	-7.057586104202914	18.406454625821905
+9	V3	(ii) centre outside the aperture	73	500	dS	3.9889670566848263	2.879884633098821
+9	V3	(ii) centre outside the aperture	73	500	target	-17.105479147920207	11.667852249280527
+9	V3	(ii) centre outside the aperture	73	500	distractor	-5.483832678021418	10.760323750688476
+9	V3	(iii) without small pRFs outside (FWHM < 1°)	500	500	dS	5.36417858707022	4.22301011726047
+9	V3	(iii) without small pRFs outside (FWHM < 1°)	500	500	target	-17.64992149212432	14.815032907222287
+9	V3	(iii) without small pRFs outside (FWHM < 1°)	500	500	distractor	-6.853289557930318	16.47579549596512
+9	V3	(iv) without outside voxels near an item (joint fit)	455	500	dS	6.571136375669272	5.958223126854565
+9	V3	(iv) without outside voxels near an item (joint fit)	455	500	target	-17.917047672757228	15.976628888386232
+9	V3	(iv) without outside voxels near an item (joint fit)	455	500	distractor	-6.944307136762425	17.802959159630856
+9	V3	(v) without outside voxels near an item (whole-brain fit)	448	500	dS	4.888610746281401	6.027491431678257
+9	V3	(v) without outside voxels near an item (whole-brain fit)	448	500	target	-17.981099924918837	15.7594179353377
+9	V3	(v) without outside voxels near an item (whole-brain fit)	448	500	distractor	-6.277819577163675	17.938422515979983
+9	V3	(vi) without outside voxels near an item only with items in the stimulus	486	500	dS	5.359975865731585	4.528510186943236
+9	V3	(vi) without outside voxels near an item only with items in the stimulus	486	500	target	-17.738823026967637	15.02171387869533
+9	V3	(vi) without outside voxels near an item only with items in the stimulus	486	500	distractor	-6.703738931970972	16.832716256921028
+10	V1	all voxels	482	482	dS	1.9710585399055125	4.428573287573119
+10	V1	all voxels	482	482	target	-8.514088321293588	5.514260914212707
+10	V1	all voxels	482	482	distractor	-4.963117305539664	8.887382820793535
+10	V1	(i) centre inside the aperture	433	482	dS	2.9287358508658636	4.786814971528034
+10	V1	(i) centre inside the aperture	433	482	target	-9.388225423327556	9.407021024546323
+10	V1	(i) centre inside the aperture	433	482	distractor	-11.397945254153594	15.793658012625473
+10	V1	(ii) centre outside the aperture	49	482	dS	-1.446563914982858	3.8978712770638966
+10	V1	(ii) centre outside the aperture	49	482	target	-6.534473396020364	8.334560996652177
+10	V1	(ii) centre outside the aperture	49	482	distractor	4.2321665508087785	6.0381431086031325
+10	V1	(iii) without small pRFs outside (FWHM < 1°)	475	482	dS	1.9352429647881129	4.445393186570228
+10	V1	(iii) without small pRFs outside (FWHM < 1°)	475	482	target	-8.286246827510926	5.44607060893345
+10	V1	(iii) without small pRFs outside (FWHM < 1°)	475	482	distractor	-5.069072387032426	8.782084816832313
+10	V1	(iv) without outside voxels near an item (joint fit)	464	482	dS	2.2042160807104794	4.538992487516951
+10	V1	(iv) without outside voxels near an item (joint fit)	464	482	target	-8.9177091771376	6.269540962652593
+10	V1	(iv) without outside voxels near an item (joint fit)	464	482	distractor	-6.488785321948742	10.872194080160739
+10	V1	(v) without outside voxels near an item (whole-brain fit)	476	482	dS	2.068021333743068	4.523883766853089
+10	V1	(v) without outside voxels near an item (whole-brain fit)	476	482	target	-8.759701163706568	6.142424126514577
+10	V1	(v) without outside voxels near an item (whole-brain fit)	476	482	distractor	-6.377814018980793	10.79221462307274
+10	V1	(vi) without outside voxels near an item only with items in the stimulus	480	482	dS	1.947740678275572	4.460419898108239
+10	V1	(vi) without outside voxels near an item only with items in the stimulus	480	482	target	-8.376603982145655	5.610897088212581
+10	V1	(vi) without outside voxels near an item only with items in the stimulus	480	482	distractor	-5.337928928167933	9.156209386215188
+10	V2	all voxels	469	469	dS	-16.51237755157108	12.641425192652967
+10	V2	all voxels	469	469	target	10.4800777301412	11.027815010815134
+10	V2	all voxels	469	469	distractor	-2.60229140365982	9.27203758778521
+10	V2	(i) centre inside the aperture	403	469	dS	-19.74119197393231	14.69589443414114
+10	V2	(i) centre inside the aperture	403	469	target	11.811488349365753	11.85349702774268
+10	V2	(i) centre inside the aperture	403	469	distractor	-3.175739648640622	10.066445637169801
+10	V2	(ii) centre outside the aperture	66	469	dS	-3.087657019554396	5.346448303114131
+10	V2	(ii) centre outside the aperture	66	469	target	-3.9694731520056337	5.605404060101416
+10	V2	(ii) centre outside the aperture	66	469	distractor	-4.6411469577240805	6.249319222861011
+10	V2	(iii) without small pRFs outside (FWHM < 1°)	469	469	dS	-16.51237755157108	12.641425192652967
+10	V2	(iii) without small pRFs outside (FWHM < 1°)	469	469	target	10.4800777301412	11.027815010815134
+10	V2	(iii) without small pRFs outside (FWHM < 1°)	469	469	distractor	-2.60229140365982	9.27203758778521
+10	V2	(iv) without outside voxels near an item (joint fit)	432	469	dS	-17.622659386273014	14.124245685302942
+10	V2	(iv) without outside voxels near an item (joint fit)	432	469	target	11.143221478103673	11.534992931860257
+10	V2	(iv) without outside voxels near an item (joint fit)	432	469	distractor	-2.868670064168934	9.752949663854512
+10	V2	(v) without outside voxels near an item (whole-brain fit)	448	469	dS	-17.1218797615781	13.268096211689636
+10	V2	(v) without outside voxels near an item (whole-brain fit)	448	469	target	10.852363807547196	11.276917072806349
+10	V2	(v) without outside voxels near an item (whole-brain fit)	448	469	distractor	-2.7049693572927387	9.521775556603075
+10	V2	(vi) without outside voxels near an item only with items in the stimulus	464	469	dS	-16.914496197345716	12.736988595951123
+10	V2	(vi) without outside voxels near an item only with items in the stimulus	464	469	target	10.696518785965345	11.164552481605194
+10	V2	(vi) without outside voxels near an item only with items in the stimulus	464	469	distractor	-2.744135234954478	9.392690739446685
+10	V3	all voxels	415	415	dS	-21.56724681040157	9.419974985749747
+10	V3	all voxels	415	415	target	70.49811942002665	11.612794262228263
+10	V3	all voxels	415	415	distractor	55.8755942218474	12.145126280424865
+10	V3	(i) centre inside the aperture	342	415	dS	-32.93954166454394	14.867544330507753
+10	V3	(i) centre inside the aperture	342	415	target	117.93660020047405	40.732338404816275
+10	V3	(i) centre inside the aperture	342	415	distractor	12.111867218392685	54.47412579778944
+10	V3	(ii) centre outside the aperture	73	415	dS	-2.011574289488849	1.803130328668402
+10	V3	(ii) centre outside the aperture	73	415	target	62.468446433479755	9.027991179540866
+10	V3	(ii) centre outside the aperture	73	415	distractor	43.75648298622179	10.362104942722706
+10	V3	(iii) without small pRFs outside (FWHM < 1°)	413	415	dS	-21.5829460740202	9.421188082325113
+10	V3	(iii) without small pRFs outside (FWHM < 1°)	413	415	target	70.4983544301317	11.610903179291562
+10	V3	(iii) without small pRFs outside (FWHM < 1°)	413	415	distractor	55.90155045272558	12.152483431797483
+10	V3	(iv) without outside voxels near an item (joint fit)	378	415	dS	-26.734273369791378	11.389934164887935
+10	V3	(iv) without outside voxels near an item (joint fit)	378	415	target	88.19732059552645	13.702559232020125
+10	V3	(iv) without outside voxels near an item (joint fit)	378	415	distractor	62.68438689467022	15.20208916933958
+10	V3	(v) without outside voxels near an item (whole-brain fit)	384	415	dS	-26.740450406857285	11.67299172714315
+10	V3	(v) without outside voxels near an item (whole-brain fit)	384	415	target	100.24866636006426	20.146415071444228
+10	V3	(v) without outside voxels near an item (whole-brain fit)	384	415	distractor	50.36683312280496	21.819732421126353
+10	V3	(vi) without outside voxels near an item only with items in the stimulus	405	415	dS	-23.19295271406713	10.129112719883421
+10	V3	(vi) without outside voxels near an item only with items in the stimulus	405	415	target	69.97848144954702	12.090929440783595
+10	V3	(vi) without outside voxels near an item only with items in the stimulus	405	415	distractor	55.712959651296515	12.60556920441803
+11	V1	all voxels	375	375	dS	-11.366023723116204	16.299502359107795
+11	V1	all voxels	375	375	target	0.8687022686827288	10.249370996601645
+11	V1	all voxels	375	375	distractor	-10.740229435793772	5.826903803252693
+11	V1	(i) centre inside the aperture	326	375	dS	-15.399862551445917	19.33648754674585
+11	V1	(i) centre inside the aperture	326	375	target	-1.3715095378777928	10.521793530305999
+11	V1	(i) centre inside the aperture	326	375	distractor	-7.458347813291807	5.905412798194712
+11	V1	(ii) centre outside the aperture	49	375	dS	12.878992794901864	12.020771177169209
+11	V1	(ii) centre outside the aperture	49	375	target	21.08793879468112	10.92884432479698
+11	V1	(ii) centre outside the aperture	49	375	distractor	-42.29340806815412	11.263818963479416
+11	V1	(iii) without small pRFs outside (FWHM < 1°)	368	375	dS	-11.375368392055481	16.49300042576349
+11	V1	(iii) without small pRFs outside (FWHM < 1°)	368	375	target	0.7767807543493754	10.267883796636616
+11	V1	(iii) without small pRFs outside (FWHM < 1°)	368	375	distractor	-10.55082465290659	5.812060299462442
+11	V1	(iv) without outside voxels near an item (joint fit)	351	375	dS	-13.920490556247838	18.153778416692123
+11	V1	(iv) without outside voxels near an item (joint fit)	351	375	target	0.05667058180973657	10.41041794478668
+11	V1	(iv) without outside voxels near an item (joint fit)	351	375	distractor	-9.379509966814426	6.064053155329527
+11	V1	(v) without outside voxels near an item (whole-brain fit)	364	375	dS	-12.024564310392838	16.52025442768205
+11	V1	(v) without outside voxels near an item (whole-brain fit)	364	375	target	0.7252807500270844	10.430220284888149
+11	V1	(v) without outside voxels near an item (whole-brain fit)	364	375	distractor	-10.2877485935539	5.956982115715126
+11	V1	(vi) without outside voxels near an item only with items in the stimulus	374	375	dS	-11.386444938389769	16.337555392367236
+11	V1	(vi) without outside voxels near an item only with items in the stimulus	374	375	target	0.8578840196419515	10.245436576984364
+11	V1	(vi) without outside voxels near an item only with items in the stimulus	374	375	distractor	-10.720908975400786	5.81848350677866
+11	V2	all voxels	295	295	dS	16.593965956671568	8.746216653370537
+11	V2	all voxels	295	295	target	10.032947751958233	11.661977750649648
+11	V2	all voxels	295	295	distractor	-13.7914132426768	4.583033965355244
+11	V2	(i) centre inside the aperture	265	295	dS	18.763784967743167	10.688842201120185
+11	V2	(i) centre inside the aperture	265	295	target	10.345275975838355	12.447239010957894
+11	V2	(i) centre inside the aperture	265	295	distractor	-13.439069031242884	5.051521303910195
+11	V2	(ii) centre outside the aperture	30	295	dS	5.0664143883529515	3.5909985984176105
+11	V2	(ii) centre outside the aperture	30	295	target	2.504869385443956	6.568761379931992
+11	V2	(ii) centre outside the aperture	30	295	distractor	-22.513233718055	6.479931638086206
+11	V2	(iii) without small pRFs outside (FWHM < 1°)	294	295	dS	16.41695020666202	8.804689376922255
+11	V2	(iii) without small pRFs outside (FWHM < 1°)	294	295	target	9.998297629244085	11.674326571119613
+11	V2	(iii) without small pRFs outside (FWHM < 1°)	294	295	distractor	-13.765374937756908	4.578305481106069
+11	V2	(iv) without outside voxels near an item (joint fit)	280	295	dS	16.86818969211865	9.708070109362957
+11	V2	(iv) without outside voxels near an item (joint fit)	280	295	target	10.261690618992391	12.159636670707041
+11	V2	(iv) without outside voxels near an item (joint fit)	280	295	distractor	-13.61282164229441	4.88646026199292
+11	V2	(v) without outside voxels near an item (whole-brain fit)	283	295	dS	17.123886128297613	9.656745476176336
+11	V2	(v) without outside voxels near an item (whole-brain fit)	283	295	target	10.15876373385015	12.16132903798712
+11	V2	(v) without outside voxels near an item (whole-brain fit)	283	295	distractor	-13.532963729154876	4.746190418291314
+11	V2	(vi) without outside voxels near an item only with items in the stimulus	291	295	dS	17.071978667271313	8.922516319846126
+11	V2	(vi) without outside voxels near an item only with items in the stimulus	291	295	target	10.291575411825434	11.854974052466286
+11	V2	(vi) without outside voxels near an item only with items in the stimulus	291	295	distractor	-13.989839110178712	4.570180075365333
+11	V3	all voxels	319	319	dS	-17.290195392522996	12.716448828115976
+11	V3	all voxels	319	319	target	28.400996377760933	21.609723850865905
+11	V3	all voxels	319	319	distractor	-23.266350225220634	21.969705948881955
+11	V3	(i) centre inside the aperture	285	319	dS	-20.840693180758084	14.385634191392793
+11	V3	(i) centre inside the aperture	285	319	target	26.967675583220114	24.003563478024155
+11	V3	(i) centre inside the aperture	285	319	distractor	-22.308781860035374	24.236684988819267
+11	V3	(ii) centre outside the aperture	34	319	dS	13.862724677800726	6.7074311949901695
+11	V3	(ii) centre outside the aperture	34	319	target	41.8157156326857	11.842891629406688
+11	V3	(ii) centre outside the aperture	34	319	distractor	-30.50608672794385	11.422670976947973
+11	V3	(iii) without small pRFs outside (FWHM < 1°)	318	319	dS	-17.280366818742085	12.734912136125226
+11	V3	(iii) without small pRFs outside (FWHM < 1°)	318	319	target	28.357874575297508	21.63602051272506
+11	V3	(iii) without small pRFs outside (FWHM < 1°)	318	319	distractor	-23.2238185274525	22.006539283414472
+11	V3	(iv) without outside voxels near an item (joint fit)	301	319	dS	-18.891025387323836	13.48058463348994
+11	V3	(iv) without outside voxels near an item (joint fit)	301	319	target	27.872293170350105	22.79331472725174
+11	V3	(iv) without outside voxels near an item (joint fit)	301	319	distractor	-23.10818827215429	23.15053510706841
+11	V3	(v) without outside voxels near an item (whole-brain fit)	305	319	dS	-19.82695730985013	13.733644360771372
+11	V3	(v) without outside voxels near an item (whole-brain fit)	305	319	target	27.256233049977364	22.933707646562628
+11	V3	(v) without outside voxels near an item (whole-brain fit)	305	319	distractor	-22.613161064532953	23.20406439983895
+11	V3	(vi) without outside voxels near an item only with items in the stimulus	318	319	dS	-17.341201105580666	12.72326882988812
+11	V3	(vi) without outside voxels near an item only with items in the stimulus	318	319	target	28.314832683792414	21.645577503737027
+11	V3	(vi) without outside voxels near an item only with items in the stimulus	318	319	distractor	-23.19504529954215	21.998888363227053
+12	V1	all voxels	350	350	dS	-8.253785443237831	5.125911605279289
+12	V1	all voxels	350	350	target	8.644173731065283	10.918565815588616
+12	V1	all voxels	350	350	distractor	34.003848548304674	9.803719548206448
+12	V1	(i) centre inside the aperture	295	350	dS	-13.864923070050668	11.636068601052509
+12	V1	(i) centre inside the aperture	295	350	target	6.336759196191677	12.982671048158872
+12	V1	(i) centre inside the aperture	295	350	distractor	38.09955777755592	12.67978560159911
+12	V1	(ii) centre outside the aperture	55	350	dS	-2.977278622181812	3.034705778560306
+12	V1	(ii) centre outside the aperture	55	350	target	9.26287390724807	7.613850243028897
+12	V1	(ii) centre outside the aperture	55	350	distractor	21.706158767280172	11.017690399212004
+12	V1	(iii) without small pRFs outside (FWHM < 1°)	345	350	dS	-8.217842116155696	5.152733993767427
+12	V1	(iii) without small pRFs outside (FWHM < 1°)	345	350	target	8.625070379492827	10.952164236825695
+12	V1	(iii) without small pRFs outside (FWHM < 1°)	345	350	distractor	34.054422680245004	9.79869198919309
+12	V1	(iv) without outside voxels near an item (joint fit)	330	350	dS	-11.433656987005932	7.608119287701806
+12	V1	(iv) without outside voxels near an item (joint fit)	330	350	target	8.471018915840608	11.805633424329239
+12	V1	(iv) without outside voxels near an item (joint fit)	330	350	distractor	34.57539889288629	10.665367411085366
+12	V1	(v) without outside voxels near an item (whole-brain fit)	333	350	dS	-9.390600080026388	6.081526298880675
+12	V1	(v) without outside voxels near an item (whole-brain fit)	333	350	target	8.37518343376868	11.413533659733986
+12	V1	(v) without outside voxels near an item (whole-brain fit)	333	350	distractor	35.104231683855325	10.352362970707548
+12	V1	(vi) without outside voxels near an item only with items in the stimulus	337	350	dS	-8.821202751744673	5.88982386914305
+12	V1	(vi) without outside voxels near an item only with items in the stimulus	337	350	target	8.665389363760244	11.296367477265841
+12	V1	(vi) without outside voxels near an item only with items in the stimulus	337	350	distractor	34.68486177040704	10.32463637544482
+12	V2	all voxels	394	394	dS	12.448839359475881	7.892992445755069
+12	V2	all voxels	394	394	target	-2.201329977284677	14.550765860573941
+12	V2	all voxels	394	394	distractor	17.795750874034503	10.003891330277172
+12	V2	(i) centre inside the aperture	295	394	dS	15.992112298610223	10.20709916257925
+12	V2	(i) centre inside the aperture	295	394	target	-2.510169830792403	15.222077744888496
+12	V2	(i) centre inside the aperture	295	394	distractor	18.679135231986287	10.819150450849163
+12	V2	(ii) centre outside the aperture	99	394	dS	-1.066400254345446	4.766425388887412
+12	V2	(ii) centre outside the aperture	99	394	target	-3.171261504073187	14.190182831910384
+12	V2	(ii) centre outside the aperture	99	394	distractor	10.995455716455222	9.861605923921102
+12	V2	(iii) without small pRFs outside (FWHM < 1°)	394	394	dS	12.448839359475881	7.892992445755069
+12	V2	(iii) without small pRFs outside (FWHM < 1°)	394	394	target	-2.201329977284677	14.550765860573941
+12	V2	(iii) without small pRFs outside (FWHM < 1°)	394	394	distractor	17.795750874034503	10.003891330277172
+12	V2	(iv) without outside voxels near an item (joint fit)	361	394	dS	14.033852474539154	8.936556188662124
+12	V2	(iv) without outside voxels near an item (joint fit)	361	394	target	-3.197053971678933	14.545551022986764
+12	V2	(iv) without outside voxels near an item (joint fit)	361	394	distractor	19.00582783598653	10.171427328096355
+12	V2	(v) without outside voxels near an item (whole-brain fit)	356	394	dS	13.567125239854056	8.599759927235652
+12	V2	(v) without outside voxels near an item (whole-brain fit)	356	394	target	-2.0432553160168543	15.03110816872694
+12	V2	(v) without outside voxels near an item (whole-brain fit)	356	394	distractor	17.936660587325072	10.369759104613948
+12	V2	(vi) without outside voxels near an item only with items in the stimulus	382	394	dS	12.658113835026787	8.094477377792197
+12	V2	(vi) without outside voxels near an item only with items in the stimulus	382	394	target	-1.9425003848390119	14.703738910836202
+12	V2	(vi) without outside voxels near an item only with items in the stimulus	382	394	distractor	17.619742902051332	10.139014330504322
+12	V3	all voxels	451	451	dS	5.608977406757108	7.287671459663159
+12	V3	all voxels	451	451	target	12.711792055192058	11.670947756842365
+12	V3	all voxels	451	451	distractor	20.933102955460715	12.65729836962352
+12	V3	(i) centre inside the aperture	391	451	dS	7.172890770211827	8.819246437706015
+12	V3	(i) centre inside the aperture	391	451	target	11.361403195164174	12.964528356990842
+12	V3	(i) centre inside the aperture	391	451	distractor	22.866010057597776	13.739500616303996
+12	V3	(ii) centre outside the aperture	60	451	dS	-2.198388502196901	2.7539531999163347
+12	V3	(ii) centre outside the aperture	60	451	target	14.369163357392386	7.596881614926003
+12	V3	(ii) centre outside the aperture	60	451	distractor	11.78141697590736	7.886028678219718
+12	V3	(iii) without small pRFs outside (FWHM < 1°)	451	451	dS	5.608977406757108	7.287671459663159
+12	V3	(iii) without small pRFs outside (FWHM < 1°)	451	451	target	12.711792055192058	11.670947756842365
+12	V3	(iii) without small pRFs outside (FWHM < 1°)	451	451	distractor	20.933102955460715	12.65729836962352
+12	V3	(iv) without outside voxels near an item (joint fit)	422	451	dS	6.437526933862026	8.196538400145188
+12	V3	(iv) without outside voxels near an item (joint fit)	422	451	target	12.245957092080893	12.432696586862505
+12	V3	(iv) without outside voxels near an item (joint fit)	422	451	distractor	21.79577611453748	13.214011530793021
+12	V3	(v) without outside voxels near an item (whole-brain fit)	430	451	dS	6.554754044939449	7.898559784500027
+12	V3	(v) without outside voxels near an item (whole-brain fit)	430	451	target	11.698766322857724	12.357950830847072
+12	V3	(v) without outside voxels near an item (whole-brain fit)	430	451	distractor	22.256842793739676	13.116965298283759
+12	V3	(vi) without outside voxels near an item only with items in the stimulus	445	451	dS	6.255797863508242	7.667276932199653
+12	V3	(vi) without outside voxels near an item only with items in the stimulus	445	451	target	11.404377901032724	11.983584121075321
+12	V3	(vi) without outside voxels near an item only with items in the stimulus	445	451	distractor	22.309131857642008	12.870403073032582
+13	V1	all voxels	396	396	dS	-2.948397154383147	4.624581910148132
+13	V1	all voxels	396	396	target	-28.821864880798664	17.468069177252275
+13	V1	all voxels	396	396	distractor	-1.390424204986217	16.447648166271758
+13	V1	(i) centre inside the aperture	338	396	dS	-1.173618507115611	5.058757767080834
+13	V1	(i) centre inside the aperture	338	396	target	-29.21685737335597	19.519046174528523
+13	V1	(i) centre inside the aperture	338	396	distractor	-4.080561891533907	16.125630185964148
+13	V1	(ii) centre outside the aperture	58	396	dS	-9.237884304852017	7.366027976752567
+13	V1	(ii) centre outside the aperture	58	396	target	-27.411049545085632	20.05083455851084
+13	V1	(ii) centre outside the aperture	58	396	distractor	7.203260472225391	23.90247487449878
+13	V1	(iii) without small pRFs outside (FWHM < 1°)	392	396	dS	-3.02783420191182	4.6337637829800045
+13	V1	(iii) without small pRFs outside (FWHM < 1°)	392	396	target	-28.849649529704628	17.576778291976584
+13	V1	(iii) without small pRFs outside (FWHM < 1°)	392	396	distractor	-1.530580502905489	16.63690959723044
+13	V1	(iv) without outside voxels near an item (joint fit)	359	396	dS	0.5843060656782895	4.898568174253256
+13	V1	(iv) without outside voxels near an item (joint fit)	359	396	target	-27.418316495772178	19.247777303197722
+13	V1	(iv) without outside voxels near an item (joint fit)	359	396	distractor	-3.6918065113489154	16.474470565027232
+13	V1	(v) without outside voxels near an item (whole-brain fit)	376	396	dS	-3.09110601695669	4.795097345392436
+13	V1	(v) without outside voxels near an item (whole-brain fit)	376	396	target	-29.83886480907066	18.628775762166153
+13	V1	(v) without outside voxels near an item (whole-brain fit)	376	396	distractor	-1.081305196339879	17.592092577444397
+13	V1	(vi) without outside voxels near an item only with items in the stimulus	387	396	dS	-2.916221660108119	4.693973800600779
+13	V1	(vi) without outside voxels near an item only with items in the stimulus	387	396	target	-29.41020142776444	17.994655247415057
+13	V1	(vi) without outside voxels near an item only with items in the stimulus	387	396	distractor	-0.9400467414692794	16.728905933790074
+13	V2	all voxels	409	409	dS	-13.263873525361245	14.903239106776006
+13	V2	all voxels	409	409	target	-11.617494816286616	13.20153018712896
+13	V2	all voxels	409	409	distractor	-11.13057897276132	11.78076929583071
+13	V2	(i) centre inside the aperture	309	409	dS	-10.425383884411337	21.986746517435293
+13	V2	(i) centre inside the aperture	309	409	target	-10.153291423751602	18.995156735441423
+13	V2	(i) centre inside the aperture	309	409	distractor	-13.49046330291329	16.777569106440403
+13	V2	(ii) centre outside the aperture	100	409	dS	-17.299380713793145	10.53305098134807
+13	V2	(ii) centre outside the aperture	100	409	target	-12.374547727823607	6.019045816700608
+13	V2	(ii) centre outside the aperture	100	409	distractor	-8.315341940148855	6.427463731807355
+13	V2	(iii) without small pRFs outside (FWHM < 1°)	407	409	dS	-13.265499316959916	14.954102795838493
+13	V2	(iii) without small pRFs outside (FWHM < 1°)	407	409	target	-11.596888076598475	13.217004844538604
+13	V2	(iii) without small pRFs outside (FWHM < 1°)	407	409	distractor	-11.108625994246633	11.834892423026155
+13	V2	(iv) without outside voxels near an item (joint fit)	361	409	dS	-9.485113977709835	16.337708458949795
+13	V2	(iv) without outside voxels near an item (joint fit)	361	409	target	-13.419223886142728	15.467975271333515
+13	V2	(iv) without outside voxels near an item (joint fit)	361	409	distractor	-10.333093716571769	12.64865167638774
+13	V2	(v) without outside voxels near an item (whole-brain fit)	371	409	dS	-10.442982412942383	17.194712880333814
+13	V2	(v) without outside voxels near an item (whole-brain fit)	371	409	target	-12.364970703666387	16.11716739243418
+13	V2	(v) without outside voxels near an item (whole-brain fit)	371	409	distractor	-11.88185094153897	13.495196732776451
+13	V2	(vi) without outside voxels near an item only with items in the stimulus	386	409	dS	-14.80077267039589	16.518540442254313
+13	V2	(vi) without outside voxels near an item only with items in the stimulus	386	409	target	-10.541344836217899	14.408289200762598
+13	V2	(vi) without outside voxels near an item only with items in the stimulus	386	409	distractor	-12.178913926004643	12.7411258602856
+13	V3	all voxels	391	391	dS	-29.225721090846097	7.292016879798558
+13	V3	all voxels	391	391	target	-21.645440822695296	7.837135084305757
+13	V3	all voxels	391	391	distractor	15.303143052369084	7.214732646207532
+13	V3	(i) centre inside the aperture	332	391	dS	-15.522266794063672	12.56238097791495
+13	V3	(i) centre inside the aperture	332	391	target	-20.961796599369745	7.471326527876093
+13	V3	(i) centre inside the aperture	332	391	distractor	15.345230450823072	8.42509338411606
+13	V3	(ii) centre outside the aperture	59	391	dS	-34.60946428352247	8.887145681269521
+13	V3	(ii) centre outside the aperture	59	391	target	-25.338337070031454	15.089611656476324
+13	V3	(ii) centre outside the aperture	59	391	distractor	14.887614189773139	10.601129793053572
+13	V3	(iii) without small pRFs outside (FWHM < 1°)	391	391	dS	-29.225721090846097	7.292016879798558
+13	V3	(iii) without small pRFs outside (FWHM < 1°)	391	391	target	-21.645440822695296	7.837135084305757
+13	V3	(iii) without small pRFs outside (FWHM < 1°)	391	391	distractor	15.303143052369084	7.214732646207532
+13	V3	(iv) without outside voxels near an item (joint fit)	379	391	dS	-17.731637315054627	7.271737190226814
+13	V3	(iv) without outside voxels near an item (joint fit)	379	391	target	-20.38566704064057	7.574818136793867
+13	V3	(iv) without outside voxels near an item (joint fit)	379	391	distractor	14.29933100668219	7.935889739255801
+13	V3	(v) without outside voxels near an item (whole-brain fit)	363	391	dS	-19.560501924815195	10.21124454451001
+13	V3	(v) without outside voxels near an item (whole-brain fit)	363	391	target	-20.557670406122213	7.609924940301218
+13	V3	(v) without outside voxels near an item (whole-brain fit)	363	391	distractor	14.729495089841738	8.257936515082763
+13	V3	(vi) without outside voxels near an item only with items in the stimulus	381	391	dS	-29.964152347409584	7.529580136889447
+13	V3	(vi) without outside voxels near an item only with items in the stimulus	381	391	target	-21.695682930507225	7.848332598655267
+13	V3	(vi) without outside voxels near an item only with items in the stimulus	381	391	distractor	15.47427154183383	7.281816005596696
+14	V1	all voxels	389	389	dS	13.325805770770572	13.633152404514448
+14	V1	all voxels	389	389	target	-25.01982581256219	25.2964904923
+14	V1	all voxels	389	389	distractor	-40.757331908521785	39.624797840366064
+14	V1	(i) centre inside the aperture	376	389	dS	13.390790916655341	13.96393702053862
+14	V1	(i) centre inside the aperture	376	389	target	-25.990286957810802	27.07353833680013
+14	V1	(i) centre inside the aperture	376	389	distractor	-41.72468209884647	42.14361403042192
+14	V1	(ii) centre outside the aperture	13	389	dS	10.465747475691733	4.9383849791170595
+14	V1	(ii) centre outside the aperture	13	389	target	-6.86639718286151	5.162675988200512
+14	V1	(ii) centre outside the aperture	13	389	distractor	-18.493372520438097	8.20523836159431
+14	V1	(iii) without small pRFs outside (FWHM < 1°)	388	389	dS	13.35199144787477	13.652213088144322
+14	V1	(iii) without small pRFs outside (FWHM < 1°)	388	389	target	-24.967439141319005	25.323605186423663
+14	V1	(iii) without small pRFs outside (FWHM < 1°)	388	389	distractor	-40.800972743171826	39.654610121808794
+14	V1	(iv) without outside voxels near an item (joint fit)	384	389	dS	13.48400160800888	13.87019410963396
+14	V1	(iv) without outside voxels near an item (joint fit)	384	389	target	-25.77027988695245	26.476587479329496
+14	V1	(iv) without outside voxels near an item (joint fit)	384	389	distractor	-41.578291701436854	41.44157573749249
+14	V1	(v) without outside voxels near an item (whole-brain fit)	386	389	dS	13.428326074321198	13.830180821546225
+14	V1	(v) without outside voxels near an item (whole-brain fit)	386	389	target	-25.860729628207853	26.377763560826732
+14	V1	(v) without outside voxels near an item (whole-brain fit)	386	389	distractor	-41.19622346786234	41.0870953257305
+14	V1	(vi) without outside voxels near an item only with items in the stimulus	388	389	dS	13.403002773011178	13.716029996838452
+14	V1	(vi) without outside voxels near an item only with items in the stimulus	388	389	target	-25.23305289034597	25.606638726704006
+14	V1	(vi) without outside voxels near an item only with items in the stimulus	388	389	distractor	-41.02510982150867	40.05944773929731
+14	V2	all voxels	485	485	dS	-19.853347532345282	34.232845733618014
+14	V2	all voxels	485	485	target	3.7009626611913213	16.169945783649393
+14	V2	all voxels	485	485	distractor	-14.092162272416143	16.570104460674486
+14	V2	(i) centre inside the aperture	435	485	dS	-20.419186764040727	38.86100916701606
+14	V2	(i) centre inside the aperture	435	485	target	5.887853118100299	18.988425954615735
+14	V2	(i) centre inside the aperture	435	485	distractor	-17.23637000030265	19.269498725445196
+14	V2	(ii) centre outside the aperture	50	485	dS	-15.726651798101262	8.176054385744363
+14	V2	(ii) centre outside the aperture	50	485	target	1.881940909790399	6.0958848142980475
+14	V2	(ii) centre outside the aperture	50	485	distractor	1.5328549932829376	8.402222484944424
+14	V2	(iii) without small pRFs outside (FWHM < 1°)	485	485	dS	-19.853347532345282	34.232845733618014
+14	V2	(iii) without small pRFs outside (FWHM < 1°)	485	485	target	3.7009626611913213	16.169945783649393
+14	V2	(iii) without small pRFs outside (FWHM < 1°)	485	485	distractor	-14.092162272416143	16.570104460674486
+14	V2	(iv) without outside voxels near an item (joint fit)	453	485	dS	-19.569053015167142	37.615409594752954
+14	V2	(iv) without outside voxels near an item (joint fit)	453	485	target	6.010269216965436	18.407709848665156
+14	V2	(iv) without outside voxels near an item (joint fit)	453	485	distractor	-17.091171486531355	18.85822777340239
+14	V2	(v) without outside voxels near an item (whole-brain fit)	459	485	dS	-20.578619781913474	35.910387208306034
+14	V2	(v) without outside voxels near an item (whole-brain fit)	459	485	target	3.52106695952199	17.237277664028873
+14	V2	(v) without outside voxels near an item (whole-brain fit)	459	485	distractor	-14.021815442355651	17.50745659172602
+14	V2	(vi) without outside voxels near an item only with items in the stimulus	481	485	dS	-20.11289267257107	34.39807508420542
+14	V2	(vi) without outside voxels near an item only with items in the stimulus	481	485	target	3.688431633442753	16.347370070999407
+14	V2	(vi) without outside voxels near an item only with items in the stimulus	481	485	distractor	-14.085455744712547	16.739364311586655
+14	V3	all voxels	350	350	dS	-5.628532151812572	3.7906121874402823
+14	V3	all voxels	350	350	target	-10.08434684114346	10.424834767982277
+14	V3	all voxels	350	350	distractor	-15.167939828498245	11.013052563180565
+14	V3	(i) centre inside the aperture	308	350	dS	-8.48825907553898	8.343641804663045
+14	V3	(i) centre inside the aperture	308	350	target	-9.990538847552138	12.578247686752453
+14	V3	(i) centre inside the aperture	308	350	distractor	-15.26965043030794	13.401757721940626
+14	V3	(ii) centre outside the aperture	42	350	dS	-3.0693318253839106	1.3311852691687251
+14	V3	(ii) centre outside the aperture	42	350	target	-10.737261109658123	6.584736402320727
+14	V3	(ii) centre outside the aperture	42	350	distractor	-14.381896875528069	7.637809169749174
+14	V3	(iii) without small pRFs outside (FWHM < 1°)	350	350	dS	-5.628532151812572	3.7906121874402823
+14	V3	(iii) without small pRFs outside (FWHM < 1°)	350	350	target	-10.08434684114346	10.424834767982277
+14	V3	(iii) without small pRFs outside (FWHM < 1°)	350	350	distractor	-15.167939828498245	11.013052563180565
+14	V3	(iv) without outside voxels near an item (joint fit)	318	350	dS	-8.172865622736447	7.284470183476634
+14	V3	(iv) without outside voxels near an item (joint fit)	318	350	target	-10.245565697928129	12.122133496091674
+14	V3	(iv) without outside voxels near an item (joint fit)	318	350	distractor	-15.106151432821488	12.895423368172446
+14	V3	(v) without outside voxels near an item (whole-brain fit)	328	350	dS	-7.0198545210099645	5.992631958252806
+14	V3	(v) without outside voxels near an item (whole-brain fit)	328	350	target	-10.311694772720143	11.923128621544963
+14	V3	(v) without outside voxels near an item (whole-brain fit)	328	350	distractor	-14.94017798512248	12.736567739388278
+14	V3	(vi) without outside voxels near an item only with items in the stimulus	336	350	dS	-6.440136684980251	5.6077852968637
+14	V3	(vi) without outside voxels near an item only with items in the stimulus	336	350	target	-10.630982460223205	11.498338039235954
+14	V3	(vi) without outside voxels near an item only with items in the stimulus	336	350	distractor	-14.606793480445734	12.287492602561445
+15	V1	all voxels	401	401	dS	25.384204576128027	24.588562801795096
+15	V1	all voxels	401	401	target	-37.80430437884547	15.399079018867376
+15	V1	all voxels	401	401	distractor	14.201033688706206	18.36084988619497
+15	V1	(i) centre inside the aperture	341	401	dS	25.70649525942146	27.9143854118817
+15	V1	(i) centre inside the aperture	341	401	target	-40.48675741323401	16.50575329785128
+15	V1	(i) centre inside the aperture	341	401	distractor	17.04229955693638	19.1353824455038
+15	V1	(ii) centre outside the aperture	60	401	dS	23.29416261127849	14.69497875645268
+15	V1	(ii) centre outside the aperture	60	401	target	-19.439121512496968	12.60324911856203
+15	V1	(ii) centre outside the aperture	60	401	distractor	-3.7986206823988464	15.439138578387219
+15	V1	(iii) without small pRFs outside (FWHM < 1°)	400	401	dS	25.408283201125524	24.59755484637541
+15	V1	(iii) without small pRFs outside (FWHM < 1°)	400	401	target	-37.81961955971389	15.399669903760854
+15	V1	(iii) without small pRFs outside (FWHM < 1°)	400	401	distractor	14.2249411060653	18.363560791655946
+15	V1	(iv) without outside voxels near an item (joint fit)	366	401	dS	25.87652558975834	26.315413098214563
+15	V1	(iv) without outside voxels near an item (joint fit)	366	401	target	-39.28085360680076	15.769620195538469
+15	V1	(iv) without outside voxels near an item (joint fit)	366	401	distractor	15.627563420002332	18.612753389374774
+15	V1	(v) without outside voxels near an item (whole-brain fit)	383	401	dS	25.054700434538297	25.552724613785298
+15	V1	(v) without outside voxels near an item (whole-brain fit)	383	401	target	-38.44999503804458	15.784185980889212
+15	V1	(v) without outside voxels near an item (whole-brain fit)	383	401	distractor	14.661660356667314	18.776039092168347
+15	V1	(vi) without outside voxels near an item only with items in the stimulus	397	401	dS	25.21478446292507	25.05644981154167
+15	V1	(vi) without outside voxels near an item only with items in the stimulus	397	401	target	-37.8337502570301	15.57317862140003
+15	V1	(vi) without outside voxels near an item only with items in the stimulus	397	401	distractor	14.163686007312522	18.516838078619312
+15	V2	all voxels	408	408	dS	-27.44835122891287	11.264741238355894
+15	V2	all voxels	408	408	target	-1.5937224257306097	10.621618405340705
+15	V2	all voxels	408	408	distractor	-4.035887356465452	12.312366156493518
+15	V2	(i) centre inside the aperture	356	408	dS	-32.353807547648074	14.295759207112274
+15	V2	(i) centre inside the aperture	356	408	target	-1.4044051873751002	10.756249575325203
+15	V2	(i) centre inside the aperture	356	408	distractor	-4.118605110416216	12.541081425362647
+15	V2	(ii) centre outside the aperture	52	408	dS	-5.3118109648570195	2.919912535992155
+15	V2	(ii) centre outside the aperture	52	408	target	-7.194255398996119	10.024462237016712
+15	V2	(ii) centre outside the aperture	52	408	distractor	-3.287566216256806	11.070285658343519
+15	V2	(iii) without small pRFs outside (FWHM < 1°)	408	408	dS	-27.44835122891287	11.264741238355894
+15	V2	(iii) without small pRFs outside (FWHM < 1°)	408	408	target	-1.5937224257306097	10.621618405340705
+15	V2	(iii) without small pRFs outside (FWHM < 1°)	408	408	distractor	-4.035887356465452	12.312366156493518
+15	V2	(iv) without outside voxels near an item (joint fit)	386	408	dS	-28.84903907838426	12.244318658148947
+15	V2	(iv) without outside voxels near an item (joint fit)	386	408	target	-1.5360240627373138	10.69567498228948
+15	V2	(iv) without outside voxels near an item (joint fit)	386	408	distractor	-4.042422198639446	12.38731589429672
+15	V2	(v) without outside voxels near an item (whole-brain fit)	376	408	dS	-30.521348950051706	12.975156757768733
+15	V2	(v) without outside voxels near an item (whole-brain fit)	376	408	target	-1.483332817876226	10.690331851427235
+15	V2	(v) without outside voxels near an item (whole-brain fit)	376	408	distractor	-4.083268825849671	12.413047425013973
+15	V2	(vi) without outside voxels near an item only with items in the stimulus	401	408	dS	-28.67741757392586	11.889459167231012
+15	V2	(vi) without outside voxels near an item only with items in the stimulus	401	408	target	-1.5104382631435087	10.645811656475848
+15	V2	(vi) without outside voxels near an item only with items in the stimulus	401	408	distractor	-4.130211133468131	12.371012329336194
+15	V3	all voxels	395	395	dS	-4.788559166521007	5.657328137740845
+15	V3	all voxels	395	395	target	120.20283163775305	20.503103024262234
+15	V3	all voxels	395	395	distractor	45.98277600100736	19.132567393117853
+15	V3	(i) centre inside the aperture	322	395	dS	-9.160561682979083	8.249081804446586
+15	V3	(i) centre inside the aperture	322	395	target	124.15138291018854	37.404776144530906
+15	V3	(i) centre inside the aperture	322	395	distractor	-17.982645687692276	60.931284751327475
+15	V3	(ii) centre outside the aperture	73	395	dS	-1.1974495212858678	4.934928808345276
+15	V3	(ii) centre outside the aperture	73	395	target	119.46926583359226	21.257674781110538
+15	V3	(ii) centre outside the aperture	73	395	distractor	42.205367040609225	21.688664658555123
+15	V3	(iii) without small pRFs outside (FWHM < 1°)	395	395	dS	-4.788559166521007	5.657328137740845
+15	V3	(iii) without small pRFs outside (FWHM < 1°)	395	395	target	120.20283163775305	20.503103024262234
+15	V3	(iii) without small pRFs outside (FWHM < 1°)	395	395	distractor	45.98277600100736	19.132567393117853
+15	V3	(iv) without outside voxels near an item (joint fit)	374	395	dS	-4.452689748566198	6.18982065422859
+15	V3	(iv) without outside voxels near an item (joint fit)	374	395	target	131.31066708808606	28.33866198275644
+15	V3	(iv) without outside voxels near an item (joint fit)	374	395	distractor	46.798561550129705	26.15670663027555
+15	V3	(v) without outside voxels near an item (whole-brain fit)	357	395	dS	-7.256917526517183	6.845099394166554
+15	V3	(v) without outside voxels near an item (whole-brain fit)	357	395	target	127.43043238443667	17.294911401852303
+15	V3	(v) without outside voxels near an item (whole-brain fit)	357	395	distractor	-5.306115698246109	26.536773421460147
+15	V3	(vi) without outside voxels near an item only with items in the stimulus	378	395	dS	-6.126623233779889	6.07975670653487
+15	V3	(vi) without outside voxels near an item only with items in the stimulus	378	395	target	118.44613846498741	15.474377780598411
+15	V3	(vi) without outside voxels near an item only with items in the stimulus	378	395	distractor	17.62011237827007	16.20555901281312
+16	V1	all voxels	352	352	dS	-12.811332440274564	5.059528369775596
+16	V1	all voxels	352	352	target	1.9850659570024975	17.255645290977657
+16	V1	all voxels	352	352	distractor	-11.684519339022666	14.384336629097888
+16	V1	(i) centre inside the aperture	290	352	dS	-19.498376482255125	9.958108838940031
+16	V1	(i) centre inside the aperture	290	352	target	7.5106054005428	23.790135378429948
+16	V1	(i) centre inside the aperture	290	352	distractor	-17.548331094556772	18.450462339088823
+16	V1	(ii) centre outside the aperture	62	352	dS	-6.968783394344637	4.6857319753204605
+16	V1	(ii) centre outside the aperture	62	352	target	-4.594613299251329	10.028890817527962
+16	V1	(ii) centre outside the aperture	62	352	distractor	-4.931922000411383	12.467040421618455
+16	V1	(iii) without small pRFs outside (FWHM < 1°)	349	352	dS	-12.752503118338353	5.061504515191583
+16	V1	(iii) without small pRFs outside (FWHM < 1°)	349	352	target	1.9978183361747621	17.266551791986632
+16	V1	(iii) without small pRFs outside (FWHM < 1°)	349	352	distractor	-11.691709596625516	14.381182459846656
+16	V1	(iv) without outside voxels near an item (joint fit)	323	352	dS	-16.829153907575428	7.298311618081215
+16	V1	(iv) without outside voxels near an item (joint fit)	323	352	target	3.891381312738363	19.66117136169247
+16	V1	(iv) without outside voxels near an item (joint fit)	323	352	distractor	-13.631631066881386	16.671240766899125
+16	V1	(v) without outside voxels near an item (whole-brain fit)	330	352	dS	-17.946212863730373	7.0766929465337345
+16	V1	(v) without outside voxels near an item (whole-brain fit)	330	352	target	2.7577325058985553	18.7326614271561
+16	V1	(v) without outside voxels near an item (whole-brain fit)	330	352	distractor	-12.884627864280093	15.591993566832535
+16	V1	(vi) without outside voxels near an item only with items in the stimulus	345	352	dS	-14.39967893244534	5.722551326700072
+16	V1	(vi) without outside voxels near an item only with items in the stimulus	345	352	target	1.20024615450004	17.67942789369574
+16	V1	(vi) without outside voxels near an item only with items in the stimulus	345	352	distractor	-11.248283654378964	14.432496616950486
+16	V2	all voxels	401	401	dS	-11.44492256920051	12.854607199074
+16	V2	all voxels	401	401	target	19.179587457494822	30.708019180062497
+16	V2	all voxels	401	401	distractor	24.683784035371833	29.490179837814996
+16	V2	(i) centre inside the aperture	385	401	dS	-12.308846758452026	14.608386466899114
+16	V2	(i) centre inside the aperture	385	401	target	20.603216711244293	36.81102999830863
+16	V2	(i) centre inside the aperture	385	401	distractor	28.341491474009857	34.891068711899266
+16	V2	(ii) centre outside the aperture	16	401	dS	-3.8176728562329885	1.32434397484703
+16	V2	(ii) centre outside the aperture	16	401	target	7.650814260236183	3.939624821867507
+16	V2	(ii) centre outside the aperture	16	401	distractor	4.161228265471248	4.449233270607936
+16	V2	(iii) without small pRFs outside (FWHM < 1°)	401	401	dS	-11.44492256920051	12.854607199074
+16	V2	(iii) without small pRFs outside (FWHM < 1°)	401	401	target	19.179587457494822	30.708019180062497
+16	V2	(iii) without small pRFs outside (FWHM < 1°)	401	401	distractor	24.683784035371833	29.490179837814996
+16	V2	(iv) without outside voxels near an item (joint fit)	396	401	dS	-12.057597297005287	13.966644825664629
+16	V2	(iv) without outside voxels near an item (joint fit)	396	401	target	20.15441505696239	34.402679985546705
+16	V2	(iv) without outside voxels near an item (joint fit)	396	401	distractor	27.249293144474297	32.44357282796843
+16	V2	(v) without outside voxels near an item (whole-brain fit)	393	401	dS	-11.737267017819333	13.43135936377352
+16	V2	(v) without outside voxels near an item (whole-brain fit)	393	401	target	19.75567054236123	32.30409518486027
+16	V2	(v) without outside voxels near an item (whole-brain fit)	393	401	distractor	25.310773280829274	31.315710046531464
+16	V2	(vi) without outside voxels near an item only with items in the stimulus	399	401	dS	-11.383937044506723	12.92396490494788
+16	V2	(vi) without outside voxels near an item only with items in the stimulus	399	401	target	19.153051482853638	30.853922101397046
+16	V2	(vi) without outside voxels near an item only with items in the stimulus	399	401	distractor	24.661675898384907	29.733638855792567
+16	V3	all voxels	270	270	dS	-64.34055021868514	10.431525277315519
+16	V3	all voxels	270	270	target	49.80150741550821	23.997987041054223
+16	V3	all voxels	270	270	distractor	49.602209439086245	22.191098938908453
+16	V3	(i) centre inside the aperture	263	270	dS	-73.5802792418913	12.426162065512736
+16	V3	(i) centre inside the aperture	263	270	target	54.40649783206195	26.515150462746256
+16	V3	(i) centre inside the aperture	263	270	distractor	53.593715479703704	25.006867898249652
+16	V3	(ii) centre outside the aperture	7	270	dS	4.044273335998965	7.347486355520282
+16	V3	(ii) centre outside the aperture	7	270	target	13.991188128415608	12.944378378188803
+16	V3	(ii) centre outside the aperture	7	270	distractor	17.272004687057603	15.411212594556686
+16	V3	(iii) without small pRFs outside (FWHM < 1°)	270	270	dS	-64.34055021868514	10.431525277315519
+16	V3	(iii) without small pRFs outside (FWHM < 1°)	270	270	target	49.80150741550821	23.997987041054223
+16	V3	(iii) without small pRFs outside (FWHM < 1°)	270	270	distractor	49.602209439086245	22.191098938908453
+16	V3	(iv) without outside voxels near an item (joint fit)	268	270	dS	-69.08675714750952	11.5526862068322
+16	V3	(iv) without outside voxels near an item (joint fit)	268	270	target	53.08441823047225	25.413729745461062
+16	V3	(iv) without outside voxels near an item (joint fit)	268	270	distractor	50.886727436468995	24.22951607311076
+16	V3	(v) without outside voxels near an item (whole-brain fit)	269	270	dS	-64.28947562042801	10.422573795663762
+16	V3	(v) without outside voxels near an item (whole-brain fit)	269	270	target	49.79624445145037	24.04147637238104
+16	V3	(v) without outside voxels near an item (whole-brain fit)	269	270	distractor	49.286594783416646	22.40228278346084
+16	V3	(vi) without outside voxels near an item only with items in the stimulus	270	270	dS	-64.34055021868514	10.431525277315519
+16	V3	(vi) without outside voxels near an item only with items in the stimulus	270	270	target	49.80150741550821	23.997987041054223
+16	V3	(vi) without outside voxels near an item only with items in the stimulus	270	270	distractor	49.602209439086245	22.191098938908453
+17	V1	all voxels	426	426	dS	-7.935068166509963	4.180241031826775
+17	V1	all voxels	426	426	target	-3.5610545186816562	7.247761354203304
+17	V1	all voxels	426	426	distractor	-4.914331631330821	9.584854195742611
+17	V1	(i) centre inside the aperture	333	426	dS	-10.024533200734098	6.69185725022108
+17	V1	(i) centre inside the aperture	333	426	target	0.20729084099199943	8.129512296070153
+17	V1	(i) centre inside the aperture	333	426	distractor	-8.24673677629049	10.715392910779045
+17	V1	(ii) centre outside the aperture	93	426	dS	-5.061374077108989	4.016215393383204
+17	V1	(ii) centre outside the aperture	93	426	target	-15.110512312190439	7.334059496522554
+17	V1	(ii) centre outside the aperture	93	426	distractor	4.041184616383223	8.121485253303664
+17	V1	(iii) without small pRFs outside (FWHM < 1°)	419	426	dS	-7.803606102584164	4.31756145746651
+17	V1	(iii) without small pRFs outside (FWHM < 1°)	419	426	target	-3.293777273475061	7.267373006848017
+17	V1	(iii) without small pRFs outside (FWHM < 1°)	419	426	distractor	-5.190426353557607	9.6196015855016
+17	V1	(iv) without outside voxels near an item (joint fit)	377	426	dS	-9.405197628098943	5.638304975285798
+17	V1	(iv) without outside voxels near an item (joint fit)	377	426	target	-1.0018724426289625	7.988938387615517
+17	V1	(iv) without outside voxels near an item (joint fit)	377	426	distractor	-7.058794560859033	10.502304460611867
+17	V1	(v) without outside voxels near an item (whole-brain fit)	389	426	dS	-9.348295702248125	5.646029558830539
+17	V1	(v) without outside voxels near an item (whole-brain fit)	389	426	target	-1.456806821324589	7.9489367725668325
+17	V1	(v) without outside voxels near an item (whole-brain fit)	389	426	distractor	-6.753972742577301	10.443272559492232
+17	V1	(vi) without outside voxels near an item only with items in the stimulus	422	426	dS	-7.638461695467852	4.205922955461788
+17	V1	(vi) without outside voxels near an item only with items in the stimulus	422	426	target	-3.581184689549027	7.265009870224895
+17	V1	(vi) without outside voxels near an item only with items in the stimulus	422	426	distractor	-4.883790008681718	9.582972944248574
+17	V2	all voxels	435	435	dS	-10.645162611467411	8.10152726016816
+17	V2	all voxels	435	435	target	10.413518523035728	11.626448330500175
+17	V2	all voxels	435	435	distractor	-15.11383849991075	9.335443240636966
+17	V2	(i) centre inside the aperture	365	435	dS	-15.801148701560189	12.389379247229593
+17	V2	(i) centre inside the aperture	365	435	target	11.909614819508663	13.370741967145078
+17	V2	(i) centre inside the aperture	365	435	distractor	-15.628528287387834	10.631610619711012
+17	V2	(ii) centre outside the aperture	70	435	dS	-0.7947150855550289	1.083678863125866
+17	V2	(ii) centre outside the aperture	70	435	target	0.15878264698088607	6.680171502550728
+17	V2	(ii) centre outside the aperture	70	435	distractor	-14.023014099797578	6.727928055750314
+17	V2	(iii) without small pRFs outside (FWHM < 1°)	434	435	dS	-10.666495708349746	8.104776433562904
+17	V2	(iii) without small pRFs outside (FWHM < 1°)	434	435	target	10.406692725792114	11.629237791808015
+17	V2	(iii) without small pRFs outside (FWHM < 1°)	434	435	distractor	-15.106495410886394	9.334496200258853
+17	V2	(iv) without outside voxels near an item (joint fit)	399	435	dS	-14.235519287727838	11.08946090216459
+17	V2	(iv) without outside voxels near an item (joint fit)	399	435	target	11.660504933376671	12.859797768807704
+17	V2	(iv) without outside voxels near an item (joint fit)	399	435	distractor	-15.806261070661659	10.189655584034812
+17	V2	(v) without outside voxels near an item (whole-brain fit)	395	435	dS	-14.528409500106248	11.370997336273911
+17	V2	(v) without outside voxels near an item (whole-brain fit)	395	435	target	11.660513049083837	12.892051078112749
+17	V2	(v) without outside voxels near an item (whole-brain fit)	395	435	distractor	-15.88104468241125	10.15234763279618
+17	V2	(vi) without outside voxels near an item only with items in the stimulus	421	435	dS	-11.047713748598923	8.553602441197997
+17	V2	(vi) without outside voxels near an item only with items in the stimulus	421	435	target	10.490598155521111	11.882209088895534
+17	V2	(vi) without outside voxels near an item only with items in the stimulus	421	435	distractor	-15.018590687217978	9.523519689237885
+17	V3	all voxels	419	419	dS	-21.76588888369554	5.432451119070262
+17	V3	all voxels	419	419	target	48.3229286766037	14.690985728134823
+17	V3	all voxels	419	419	distractor	69.6950706336351	14.87084399786413
+17	V3	(i) centre inside the aperture	369	419	dS	-24.997302608340807	6.643464879417962
+17	V3	(i) centre inside the aperture	369	419	target	53.391298549736874	24.112333561342233
+17	V3	(i) centre inside the aperture	369	419	distractor	91.2277610942813	22.950520506210307
+17	V3	(ii) centre outside the aperture	50	419	dS	-5.376733601753259	2.253623522159584
+17	V3	(ii) centre outside the aperture	50	419	target	41.08492055403898	5.992112856095467
+17	V3	(ii) centre outside the aperture	50	419	distractor	27.98009697593176	5.621337763025686
+17	V3	(iii) without small pRFs outside (FWHM < 1°)	416	419	dS	-21.816488706540703	5.440181011871117
+17	V3	(iii) without small pRFs outside (FWHM < 1°)	416	419	target	48.399231877169306	14.755103396022767
+17	V3	(iii) without small pRFs outside (FWHM < 1°)	416	419	distractor	69.97049686309299	14.976119685940834
+17	V3	(iv) without outside voxels near an item (joint fit)	399	419	dS	-22.750623912986	5.954090986423792
+17	V3	(iv) without outside voxels near an item (joint fit)	399	419	target	53.987900786062795	20.17811947176618
+17	V3	(iv) without outside voxels near an item (joint fit)	399	419	distractor	80.12761916206598	18.798449843174637
+17	V3	(v) without outside voxels near an item (whole-brain fit)	387	419	dS	-24.474533668152016	6.494605547270129
+17	V3	(v) without outside voxels near an item (whole-brain fit)	387	419	target	52.4794379353821	22.581892567953528
+17	V3	(v) without outside voxels near an item (whole-brain fit)	387	419	distractor	87.53089830460398	21.57187812815472
+17	V3	(vi) without outside voxels near an item only with items in the stimulus	402	419	dS	-23.340190055431044	5.926757962147202
+17	V3	(vi) without outside voxels near an item only with items in the stimulus	402	419	target	48.14694704297535	15.945128270507977
+17	V3	(vi) without outside voxels near an item only with items in the stimulus	402	419	distractor	74.83048098719357	16.482515075607346
+18	V1	all voxels	297	297	dS	2.6561579978442147	9.006210214705265
+18	V1	all voxels	297	297	target	-26.26713571494483	8.95802163437079
+18	V1	all voxels	297	297	distractor	15.381602028305	9.937097459535948
+18	V1	(i) centre inside the aperture	244	297	dS	6.680695824235687	10.024180731158216
+18	V1	(i) centre inside the aperture	244	297	target	-29.113327835834163	9.4347556729067
+18	V1	(i) centre inside the aperture	244	297	distractor	19.864871001950444	10.626503682658619
+18	V1	(ii) centre outside the aperture	53	297	dS	-8.022471961005701	7.889122801313181
+18	V1	(ii) centre outside the aperture	53	297	target	-15.278073030827164	10.895024362109815
+18	V1	(ii) centre outside the aperture	53	297	distractor	-2.683089851215093	11.544514540101835
+18	V1	(iii) without small pRFs outside (FWHM < 1°)	296	297	dS	2.5179127793734057	9.031645088860357
+18	V1	(iii) without small pRFs outside (FWHM < 1°)	296	297	target	-26.29496496557371	8.940155901927932
+18	V1	(iii) without small pRFs outside (FWHM < 1°)	296	297	distractor	15.425928569953218	9.933397292038038
+18	V1	(iv) without outside voxels near an item (joint fit)	272	297	dS	1.4219800346837863	9.3787024054316
+18	V1	(iv) without outside voxels near an item (joint fit)	272	297	target	-27.336854803952487	8.962514952240431
+18	V1	(iv) without outside voxels near an item (joint fit)	272	297	distractor	16.976422589962876	10.22836304045461
+18	V1	(v) without outside voxels near an item (whole-brain fit)	295	297	dS	3.29249792292281	9.277505701043252
+18	V1	(v) without outside voxels near an item (whole-brain fit)	295	297	target	-26.476520843983803	8.911127442460485
+18	V1	(v) without outside voxels near an item (whole-brain fit)	295	297	distractor	15.618379559616654	9.884469162920754
+18	V1	(vi) without outside voxels near an item only with items in the stimulus	297	297	dS	2.6561579978442147	9.006210214705265
+18	V1	(vi) without outside voxels near an item only with items in the stimulus	297	297	target	-26.26713571494483	8.95802163437079
+18	V1	(vi) without outside voxels near an item only with items in the stimulus	297	297	distractor	15.381602028305	9.937097459535948
+18	V2	all voxels	281	281	dS	-12.40452196067902	4.680619519018362
+18	V2	all voxels	281	281	target	-9.747778613937072	9.302769915572323
+18	V2	all voxels	281	281	distractor	13.18478497683203	8.938271623099233
+18	V2	(i) centre inside the aperture	241	281	dS	-22.852308453784893	9.716165835652676
+18	V2	(i) centre inside the aperture	241	281	target	-10.824109182210186	10.72149731926119
+18	V2	(i) centre inside the aperture	241	281	distractor	17.191679557862884	9.9938265803222
+18	V2	(ii) centre outside the aperture	40	281	dS	-4.100351632374782	5.334386102657333
+18	V2	(ii) centre outside the aperture	40	281	target	-6.58832585415179	11.64115746520881
+18	V2	(ii) centre outside the aperture	40	281	distractor	-10.909458895988209	12.742520892719252
+18	V2	(iii) without small pRFs outside (FWHM < 1°)	281	281	dS	-12.40452196067902	4.680619519018362
+18	V2	(iii) without small pRFs outside (FWHM < 1°)	281	281	target	-9.747778613937072	9.302769915572323
+18	V2	(iii) without small pRFs outside (FWHM < 1°)	281	281	distractor	13.18478497683203	8.938271623099233
+18	V2	(iv) without outside voxels near an item (joint fit)	259	281	dS	-18.630718152599798	6.765626314431705
+18	V2	(iv) without outside voxels near an item (joint fit)	259	281	target	-10.638551518720938	9.93763214331592
+18	V2	(iv) without outside voxels near an item (joint fit)	259	281	distractor	15.23465445813591	9.351805634596513
+18	V2	(v) without outside voxels near an item (whole-brain fit)	266	281	dS	-18.41276550616411	6.757945787205529
+18	V2	(v) without outside voxels near an item (whole-brain fit)	266	281	target	-10.204962260908543	9.875067097135618
+18	V2	(v) without outside voxels near an item (whole-brain fit)	266	281	distractor	14.935971696878598	9.167626073003893
+18	V2	(vi) without outside voxels near an item only with items in the stimulus	280	281	dS	-12.659812570323151	4.750297173404835
+18	V2	(vi) without outside voxels near an item only with items in the stimulus	280	281	target	-9.913490935594718	9.34459898972414
+18	V2	(vi) without outside voxels near an item only with items in the stimulus	280	281	distractor	13.404450124760528	8.962574395707893
+18	V3	all voxels	264	264	dS	-30.00621522522724	10.126124968803481
+18	V3	all voxels	264	264	target	94.40366932765427	24.6183659464589
+18	V3	all voxels	264	264	distractor	83.63368778278648	29.047233861447495
+18	V3	(i) centre inside the aperture	247	264	dS	-48.792779369553315	18.009907233379256
+18	V3	(i) centre inside the aperture	247	264	target	64.62676821996425	155.5657608036515
+18	V3	(i) centre inside the aperture	247	264	distractor	100.04306685614002	139.43755500366228
+18	V3	(ii) centre outside the aperture	17	264	dS	-16.806554400096278	6.596189988580346
+18	V3	(ii) centre outside the aperture	17	264	target	97.74309657719769	7.700583564349754
+18	V3	(ii) centre outside the aperture	17	264	distractor	71.72052310488645	18.774613904688874
+18	V3	(iii) without small pRFs outside (FWHM < 1°)	264	264	dS	-30.00621522522724	10.126124968803481
+18	V3	(iii) without small pRFs outside (FWHM < 1°)	264	264	target	94.40366932765427	24.6183659464589
+18	V3	(iii) without small pRFs outside (FWHM < 1°)	264	264	distractor	83.63368778278648	29.047233861447495
+18	V3	(iv) without outside voxels near an item (joint fit)	255	264	dS	-37.461156855550115	11.187697678314061
+18	V3	(iv) without outside voxels near an item (joint fit)	255	264	target	103.53298336220784	45.356681429919966
+18	V3	(iv) without outside voxels near an item (joint fit)	255	264	distractor	88.66043730477526	42.533316295634556
+18	V3	(v) without outside voxels near an item (whole-brain fit)	256	264	dS	-40.39548425890374	14.746330692209437
+18	V3	(v) without outside voxels near an item (whole-brain fit)	256	264	target	86.15172749785114	80.36341774745924
+18	V3	(v) without outside voxels near an item (whole-brain fit)	256	264	distractor	102.39627612889804	73.73103001828348
+18	V3	(vi) without outside voxels near an item only with items in the stimulus	261	264	dS	-30.796112235899248	12.785453605268405
+18	V3	(vi) without outside voxels near an item only with items in the stimulus	261	264	target	87.2081171029825	33.55285915130845
+18	V3	(vi) without outside voxels near an item only with items in the stimulus	261	264	distractor	87.08439472201451	39.037908132749685
+19	V1	all voxels	186	186	dS	-27.251357599340725	21.889053969988833
+19	V1	all voxels	186	186	target	21.864752920217267	52.61646333241827
+19	V1	all voxels	186	186	distractor	107.69450966690053	63.58239184395086
+19	V1	(i) centre inside the aperture	172	186	dS	-27.533466275892792	24.584285398054107
+19	V1	(i) centre inside the aperture	172	186	target	-20.91721651329769	82.4072522867352
+19	V1	(i) centre inside the aperture	172	186	distractor	194.0874582580841	93.47873985928365
+19	V1	(ii) centre outside the aperture	14	186	dS	-15.596632087181836	12.925133209968084
+19	V1	(ii) centre outside the aperture	14	186	target	58.05583348772261	18.906296758441552
+19	V1	(ii) centre outside the aperture	14	186	distractor	-17.780948905953224	25.466563930637783
+19	V1	(iii) without small pRFs outside (FWHM < 1°)	184	186	dS	-27.71820157644412	22.36325438150488
+19	V1	(iii) without small pRFs outside (FWHM < 1°)	184	186	target	21.23338257142671	52.56702353496349
+19	V1	(iii) without small pRFs outside (FWHM < 1°)	184	186	distractor	107.85563829770301	63.11636614563194
+19	V1	(iv) without outside voxels near an item (joint fit)	178	186	dS	-27.9488172802351	23.693259799754127
+19	V1	(iv) without outside voxels near an item (joint fit)	178	186	target	4.638249574415044	65.37676731623424
+19	V1	(iv) without outside voxels near an item (joint fit)	178	186	distractor	136.48296818259317	73.41829341481493
+19	V1	(v) without outside voxels near an item (whole-brain fit)	182	186	dS	-27.293573105180847	22.72007531858618
+19	V1	(v) without outside voxels near an item (whole-brain fit)	182	186	target	9.52518778586497	64.12232260890495
+19	V1	(v) without outside voxels near an item (whole-brain fit)	182	186	distractor	131.98334765032118	74.45959396602777
+19	V1	(vi) without outside voxels near an item only with items in the stimulus	186	186	dS	-27.251357599340725	21.889053969988833
+19	V1	(vi) without outside voxels near an item only with items in the stimulus	186	186	target	21.864752920217267	52.61646333241827
+19	V1	(vi) without outside voxels near an item only with items in the stimulus	186	186	distractor	107.69450966690053	63.58239184395086
+19	V2	all voxels	377	377	dS	-7.408696562928502	3.2346387276744046
+19	V2	all voxels	377	377	target	66.34897373250614	5.290614871753832
+19	V2	all voxels	377	377	distractor	52.86581457258145	9.415849003409898
+19	V2	(i) centre inside the aperture	315	377	dS	-9.35673858401619	7.3925024420645125
+19	V2	(i) centre inside the aperture	315	377	target	87.12725400575646	18.80042662849806
+19	V2	(i) centre inside the aperture	315	377	distractor	72.32772118932573	20.65509945779255
+19	V2	(ii) centre outside the aperture	62	377	dS	-6.2647630521604425	2.2091182031227055
+19	V2	(ii) centre outside the aperture	62	377	target	63.85744852796411	5.397562345306409
+19	V2	(ii) centre outside the aperture	62	377	distractor	49.42256863318414	9.955297733332493
+19	V2	(iii) without small pRFs outside (FWHM < 1°)	377	377	dS	-7.408696562928502	3.2346387276744046
+19	V2	(iii) without small pRFs outside (FWHM < 1°)	377	377	target	66.34897373250614	5.290614871753832
+19	V2	(iii) without small pRFs outside (FWHM < 1°)	377	377	distractor	52.86581457258145	9.415849003409898
+19	V2	(iv) without outside voxels near an item (joint fit)	332	377	dS	-9.617091168681473	6.4953353854408755
+19	V2	(iv) without outside voxels near an item (joint fit)	332	377	target	82.03787597641184	13.00501930115753
+19	V2	(iv) without outside voxels near an item (joint fit)	332	377	distractor	71.1532443801896	13.717117728015719
+19	V2	(v) without outside voxels near an item (whole-brain fit)	333	377	dS	-9.501651226090418	6.689312620206113
+19	V2	(v) without outside voxels near an item (whole-brain fit)	333	377	target	80.89544330285257	13.615450718974817
+19	V2	(v) without outside voxels near an item (whole-brain fit)	333	377	distractor	70.76517144163176	14.290027591084476
+19	V2	(vi) without outside voxels near an item only with items in the stimulus	370	377	dS	-7.641428108557373	3.2718255301551933
+19	V2	(vi) without outside voxels near an item only with items in the stimulus	370	377	target	66.30440031680723	5.801554401267986
+19	V2	(vi) without outside voxels near an item only with items in the stimulus	370	377	distractor	56.06964996822818	9.378468807453924
+19	V3	all voxels	230	230	dS	-10.212130950383019	5.673083144993677
+19	V3	all voxels	230	230	target	120.93019667485379	13.62554435475523
+19	V3	all voxels	230	230	distractor	66.16838950463097	17.610638357144214
+19	V3	(i) centre inside the aperture	207	230	dS	-15.201390370260553	10.360122016114728
+19	V3	(i) centre inside the aperture	207	230	target	132.76811582174608	20.77221984334021
+19	V3	(i) centre inside the aperture	207	230	distractor	64.66751307946849	25.652789721673486
+19	V3	(ii) centre outside the aperture	23	230	dS	-6.864951931738631	3.4912092587072383
+19	V3	(ii) centre outside the aperture	23	230	target	117.85634236915405	12.670347227481034
+19	V3	(ii) centre outside the aperture	23	230	distractor	63.471628261601765	17.346502621438383
+19	V3	(iii) without small pRFs outside (FWHM < 1°)	230	230	dS	-10.212130950383019	5.673083144993677
+19	V3	(iii) without small pRFs outside (FWHM < 1°)	230	230	target	120.93019667485379	13.62554435475523
+19	V3	(iii) without small pRFs outside (FWHM < 1°)	230	230	distractor	66.16838950463097	17.610638357144214
+19	V3	(iv) without outside voxels near an item (joint fit)	223	230	dS	-10.349868977921803	6.88229797990416
+19	V3	(iv) without outside voxels near an item (joint fit)	223	230	target	122.2001227978264	17.772418017294513
+19	V3	(iv) without outside voxels near an item (joint fit)	223	230	distractor	65.72778766763254	19.31767053740531
+19	V3	(v) without outside voxels near an item (whole-brain fit)	216	230	dS	-14.344767421970058	9.160409098283363
+19	V3	(v) without outside voxels near an item (whole-brain fit)	216	230	target	119.99436598995705	18.45122263802056
+19	V3	(v) without outside voxels near an item (whole-brain fit)	216	230	distractor	74.79881322708245	23.857342206654707
+19	V3	(vi) without outside voxels near an item only with items in the stimulus	226	230	dS	-11.392674110108905	6.116920010348024
+19	V3	(vi) without outside voxels near an item only with items in the stimulus	226	230	target	120.38981968313651	14.066371219839061
+19	V3	(vi) without outside voxels near an item only with items in the stimulus	226	230	distractor	70.98846251832288	18.615739274229156
+20	V1	all voxels	232	232	dS	-104.29786317820087	48.61684430128427
+20	V1	all voxels	232	232	target	351.4470890302863	120.18246560166426
+20	V1	all voxels	232	232	distractor	138.65904302644446	135.16786094794867
+20	V1	(i) centre inside the aperture	216	232	dS	-108.3126686110331	50.17833726576787
+20	V1	(i) centre inside the aperture	216	232	target	368.1507771163852	125.1933994879001
+20	V1	(i) centre inside the aperture	216	232	distractor	147.72092463597707	140.37182127300002
+20	V1	(ii) centre outside the aperture	16	232	dS	-69.42578317966897	51.51644144032548
+20	V1	(ii) centre outside the aperture	16	232	target	215.26638947039842	106.37904722044065
+20	V1	(ii) centre outside the aperture	16	232	distractor	60.04918413869802	117.90926807504891
+20	V1	(iii) without small pRFs outside (FWHM < 1°)	232	232	dS	-104.29786317820087	48.61684430128427
+20	V1	(iii) without small pRFs outside (FWHM < 1°)	232	232	target	351.4470890302863	120.18246560166426
+20	V1	(iii) without small pRFs outside (FWHM < 1°)	232	232	distractor	138.65904302644446	135.16786094794867
+20	V1	(iv) without outside voxels near an item (joint fit)	230	232	dS	-104.13584588102232	48.52674642490441
+20	V1	(iv) without outside voxels near an item (joint fit)	230	232	target	350.99639475553215	120.0183080430873
+20	V1	(iv) without outside voxels near an item (joint fit)	230	232	distractor	139.18648979509896	134.89269386979515
+20	V1	(v) without outside voxels near an item (whole-brain fit)	231	232	dS	-104.23532398213571	48.58315286549303
+20	V1	(v) without outside voxels near an item (whole-brain fit)	231	232	target	351.37358570991336	120.14796419863723
+20	V1	(v) without outside voxels near an item (whole-brain fit)	231	232	distractor	138.6150074349606	135.13118860549088
+20	V1	(vi) without outside voxels near an item only with items in the stimulus	232	232	dS	-104.29786317820087	48.61684430128427
+20	V1	(vi) without outside voxels near an item only with items in the stimulus	232	232	target	351.4470890302863	120.18246560166426
+20	V1	(vi) without outside voxels near an item only with items in the stimulus	232	232	distractor	138.65904302644446	135.16786094794867
+20	V2	all voxels	166	166	dS	12.80124801848618	7.664696492992849
+20	V2	all voxels	166	166	target	2.554659024011716	17.878427027561386
+20	V2	all voxels	166	166	distractor	-19.48015621112882	16.330164971703375
+20	V2	(i) centre inside the aperture	159	166	dS	13.695364705037768	8.741462251792361
+20	V2	(i) centre inside the aperture	159	166	target	0.5971703594577924	18.29701391306749
+20	V2	(i) centre inside the aperture	159	166	distractor	-16.59692706322341	16.747234626301324
+20	V2	(ii) centre outside the aperture	7	166	dS	9.844932475961867	6.5629006948212
+20	V2	(ii) centre outside the aperture	7	166	target	13.270054187058172	18.059631050098666
+20	V2	(ii) centre outside the aperture	7	166	distractor	-39.027237836518715	14.599998183155428
+20	V2	(iii) without small pRFs outside (FWHM < 1°)	166	166	dS	12.80124801848618	7.664696492992849
+20	V2	(iii) without small pRFs outside (FWHM < 1°)	166	166	target	2.554659024011716	17.878427027561386
+20	V2	(iii) without small pRFs outside (FWHM < 1°)	166	166	distractor	-19.48015621112882	16.330164971703375
+20	V2	(iv) without outside voxels near an item (joint fit)	163	166	dS	14.03395941502411	8.626180324747956
+20	V2	(iv) without outside voxels near an item (joint fit)	163	166	target	0.43802429833869183	18.16705098921357
+20	V2	(iv) without outside voxels near an item (joint fit)	163	166	distractor	-16.513236486984738	16.5237222940148
+20	V2	(v) without outside voxels near an item (whole-brain fit)	162	166	dS	13.972317770052465	8.612203100540123
+20	V2	(v) without outside voxels near an item (whole-brain fit)	162	166	target	0.29729096042069797	18.185535877864897
+20	V2	(v) without outside voxels near an item (whole-brain fit)	162	166	distractor	-16.313537102453342	16.641630998149857
+20	V2	(vi) without outside voxels near an item only with items in the stimulus	164	166	dS	12.146444279918512	8.05082653413578
+20	V2	(vi) without outside voxels near an item only with items in the stimulus	164	166	target	0.9277047040861349	17.79854008657754
+20	V2	(vi) without outside voxels near an item only with items in the stimulus	164	166	distractor	-17.15433930151424	16.062072680479957
+20	V3	all voxels	170	170	dS	10.70199618551937	4.349388651987941
+20	V3	all voxels	170	170	target	10.885613975690974	20.884699564076705
+20	V3	all voxels	170	170	distractor	-25.332469326907926	18.582355156952875
+20	V3	(i) centre inside the aperture	170	170	dS	10.70199618551937	4.349388651987941
+20	V3	(i) centre inside the aperture	170	170	target	10.885613975690974	20.884699564076705
+20	V3	(i) centre inside the aperture	170	170	distractor	-25.332469326907926	18.582355156952875
+20	V3	(iii) without small pRFs outside (FWHM < 1°)	170	170	dS	10.70199618551937	4.349388651987941
+20	V3	(iii) without small pRFs outside (FWHM < 1°)	170	170	target	10.885613975690974	20.884699564076705
+20	V3	(iii) without small pRFs outside (FWHM < 1°)	170	170	distractor	-25.332469326907926	18.582355156952875
+20	V3	(iv) without outside voxels near an item (joint fit)	170	170	dS	10.70199618551937	4.349388651987941
+20	V3	(iv) without outside voxels near an item (joint fit)	170	170	target	10.885613975690974	20.884699564076705
+20	V3	(iv) without outside voxels near an item (joint fit)	170	170	distractor	-25.332469326907926	18.582355156952875
+20	V3	(v) without outside voxels near an item (whole-brain fit)	170	170	dS	10.70199618551937	4.349388651987941
+20	V3	(v) without outside voxels near an item (whole-brain fit)	170	170	target	10.885613975690974	20.884699564076705
+20	V3	(v) without outside voxels near an item (whole-brain fit)	170	170	distractor	-25.332469326907926	18.582355156952875
+20	V3	(vi) without outside voxels near an item only with items in the stimulus	170	170	dS	10.70199618551937	4.349388651987941
+20	V3	(vi) without outside voxels near an item only with items in the stimulus	170	170	target	10.885613975690974	20.884699564076705
+20	V3	(vi) without outside voxels near an item only with items in the stimulus	170	170	distractor	-25.332469326907926	18.582355156952875
+21	V1	all voxels	396	396	dS	-12.546338011639339	3.939317073545629
+21	V1	all voxels	396	396	target	-26.456066510348002	5.670944299423484
+21	V1	all voxels	396	396	distractor	-4.08200681916863	6.678235040744672
+21	V1	(i) centre inside the aperture	301	396	dS	-23.69417228725758	6.336733731897473
+21	V1	(i) centre inside the aperture	301	396	target	-25.913052245668737	7.66805924221822
+21	V1	(i) centre inside the aperture	301	396	distractor	-2.33830520956989	8.356090397367037
+21	V1	(ii) centre outside the aperture	95	396	dS	-2.4324116394324324	2.9184812889330405
+21	V1	(ii) centre outside the aperture	95	396	target	-27.349947803256967	7.533167501569837
+21	V1	(ii) centre outside the aperture	95	396	distractor	-8.575000739493108	9.496899139472998
+21	V1	(iii) without small pRFs outside (FWHM < 1°)	389	396	dS	-12.766354056534054	4.003459440470344
+21	V1	(iii) without small pRFs outside (FWHM < 1°)	389	396	target	-26.560592817961183	5.679311945700985
+21	V1	(iii) without small pRFs outside (FWHM < 1°)	389	396	distractor	-3.9303646485594985	6.698740980314429
+21	V1	(iv) without outside voxels near an item (joint fit)	349	396	dS	-17.22875249173311	4.9681156580729535
+21	V1	(iv) without outside voxels near an item (joint fit)	349	396	target	-24.89402503677216	6.5913107924403
+21	V1	(iv) without outside voxels near an item (joint fit)	349	396	distractor	-3.877254866488886	7.156810966620018
+21	V1	(v) without outside voxels near an item (whole-brain fit)	356	396	dS	-18.247880777216118	5.538927587075531
+21	V1	(v) without outside voxels near an item (whole-brain fit)	356	396	target	-26.769282467061593	6.460035139030168
+21	V1	(v) without outside voxels near an item (whole-brain fit)	356	396	distractor	-2.297606433942986	7.4065623940103675
+21	V1	(vi) without outside voxels near an item only with items in the stimulus	390	396	dS	-12.545286106397269	3.9645169433644387
+21	V1	(vi) without outside voxels near an item only with items in the stimulus	390	396	target	-26.52003147024569	5.690259697736061
+21	V1	(vi) without outside voxels near an item only with items in the stimulus	390	396	distractor	-4.030114035174716	6.709743629199029
+21	V2	all voxels	467	467	dS	-7.48176306327818	8.224711304431732
+21	V2	all voxels	467	467	target	-1.4546793404629037	15.161038978035277
+21	V2	all voxels	467	467	distractor	-22.927599490197075	22.091866824990593
+21	V2	(i) centre inside the aperture	361	467	dS	-13.309581088749834	12.246050166586445
+21	V2	(i) centre inside the aperture	361	467	target	-11.285171103243083	31.260514931499166
+21	V2	(i) centre inside the aperture	361	467	distractor	-24.246403046384714	41.57555415829922
+21	V2	(ii) centre outside the aperture	106	467	dS	1.1895394614715173	2.522105394537199
+21	V2	(ii) centre outside the aperture	106	467	target	6.021692338324723	4.378628467576424
+21	V2	(ii) centre outside the aperture	106	467	distractor	-23.85688909914726	6.734483596512478
+21	V2	(iii) without small pRFs outside (FWHM < 1°)	467	467	dS	-7.48176306327818	8.224711304431732
+21	V2	(iii) without small pRFs outside (FWHM < 1°)	467	467	target	-1.4546793404629037	15.161038978035277
+21	V2	(iii) without small pRFs outside (FWHM < 1°)	467	467	distractor	-22.927599490197075	22.091866824990593
+21	V2	(iv) without outside voxels near an item (joint fit)	410	467	dS	-11.615113032257876	11.073769549760492
+21	V2	(iv) without outside voxels near an item (joint fit)	410	467	target	-9.964564597813927	26.553325755448085
+21	V2	(iv) without outside voxels near an item (joint fit)	410	467	distractor	-22.558038733128168	34.93300769021756
+21	V2	(v) without outside voxels near an item (whole-brain fit)	409	467	dS	-11.231967991347137	10.789196839743068
+21	V2	(v) without outside voxels near an item (whole-brain fit)	409	467	target	-7.82808827529634	25.062535959503162
+21	V2	(v) without outside voxels near an item (whole-brain fit)	409	467	distractor	-24.344708819754484	34.77914863618943
+21	V2	(vi) without outside voxels near an item only with items in the stimulus	459	467	dS	-7.516501056400407	8.358757462859213
+21	V2	(vi) without outside voxels near an item only with items in the stimulus	459	467	target	-0.39414551511856544	15.331365734332778
+21	V2	(vi) without outside voxels near an item only with items in the stimulus	459	467	distractor	-23.80364482564676	22.720779556380393
+21	V3	all voxels	456	456	dS	-26.500533964089794	11.525009514940699
+21	V3	all voxels	456	456	target	178.0750617807074	24.6894382199039
+21	V3	all voxels	456	456	distractor	61.66928187035673	46.89567263668067
+21	V3	(i) centre inside the aperture	318	456	dS	-31.673970521639845	18.62542071331065
+21	V3	(i) centre inside the aperture	318	456	target	148.90609135175526	87.84918374899658
+21	V3	(i) centre inside the aperture	318	456	distractor	96.54521544047745	155.0759082756903
+21	V3	(ii) centre outside the aperture	138	456	dS	-18.051657568259234	7.019639267366704
+21	V3	(ii) centre outside the aperture	138	456	target	179.2092258566917	23.424299951469852
+21	V3	(ii) centre outside the aperture	138	456	distractor	46.83360076550261	33.874759914422135
+21	V3	(iii) without small pRFs outside (FWHM < 1°)	456	456	dS	-26.500533964089794	11.525009514940699
+21	V3	(iii) without small pRFs outside (FWHM < 1°)	456	456	target	178.0750617807074	24.6894382199039
+21	V3	(iii) without small pRFs outside (FWHM < 1°)	456	456	distractor	61.66928187035673	46.89567263668067
+21	V3	(iv) without outside voxels near an item (joint fit)	405	456	dS	-27.337197088066254	13.05062786623983
+21	V3	(iv) without outside voxels near an item (joint fit)	405	456	target	187.865284124525	30.14156440295913
+21	V3	(iv) without outside voxels near an item (joint fit)	405	456	distractor	62.097997380489176	53.45541161285389
+21	V3	(v) without outside voxels near an item (whole-brain fit)	404	456	dS	-28.01762710072728	12.809622937665251
+21	V3	(v) without outside voxels near an item (whole-brain fit)	404	456	target	181.8625481526473	28.046566737707995
+21	V3	(v) without outside voxels near an item (whole-brain fit)	404	456	distractor	64.67323795871643	52.526620146356194
+21	V3	(vi) without outside voxels near an item only with items in the stimulus	434	456	dS	-27.425394604902152	11.82096468329399
+21	V3	(vi) without outside voxels near an item only with items in the stimulus	434	456	target	180.21626608812954	26.12508854435832
+21	V3	(vi) without outside voxels near an item only with items in the stimulus	434	456	distractor	60.30165895275732	48.82436065663008
+22	V1	all voxels	58	58	dS	-38.180271373728466	21.580792007178967
+22	V1	all voxels	58	58	target	39.06800657210632	31.15318142436664
+22	V1	all voxels	58	58	distractor	130.74965079503517	67.16032580676836
+22	V1	(i) centre inside the aperture	49	58	dS	-43.336183998375446	25.30545147653521
+22	V1	(i) centre inside the aperture	49	58	target	21.790604157895796	48.84386588224701
+22	V1	(i) centre inside the aperture	49	58	distractor	181.64214643532864	97.74431313745247
+22	V1	(ii) centre outside the aperture	9	58	dS	-26.650362194375944	15.290449916214374
+22	V1	(ii) centre outside the aperture	9	58	target	53.84373071853069	28.207784065125995
+22	V1	(ii) centre outside the aperture	9	58	distractor	78.81830277376339	46.96444160403859
+22	V1	(iii) without small pRFs outside (FWHM < 1°)	58	58	dS	-38.180271373728466	21.580792007178967
+22	V1	(iii) without small pRFs outside (FWHM < 1°)	58	58	target	39.06800657210632	31.15318142436664
+22	V1	(iii) without small pRFs outside (FWHM < 1°)	58	58	distractor	130.74965079503517	67.16032580676836
+22	V1	(iv) without outside voxels near an item (joint fit)	53	58	dS	-41.918341432926745	22.630797068430336
+22	V1	(iv) without outside voxels near an item (joint fit)	53	58	target	33.80994627793694	36.99443537631002
+22	V1	(iv) without outside voxels near an item (joint fit)	53	58	distractor	152.45162670622025	75.13865050050163
+22	V1	(v) without outside voxels near an item (whole-brain fit)	56	58	dS	-39.30708304579883	22.41390799912994
+22	V1	(v) without outside voxels near an item (whole-brain fit)	56	58	target	28.851893905311975	37.12302510992441
+22	V1	(v) without outside voxels near an item (whole-brain fit)	56	58	distractor	153.9145946211093	74.65484054858942
+22	V1	(vi) without outside voxels near an item only with items in the stimulus	58	58	dS	-38.180271373728466	21.580792007178967
+22	V1	(vi) without outside voxels near an item only with items in the stimulus	58	58	target	39.06800657210632	31.15318142436664
+22	V1	(vi) without outside voxels near an item only with items in the stimulus	58	58	distractor	130.74965079503517	67.16032580676836
+22	V2	all voxels	63	63	dS	-41.356277304773656	13.215075401899224
+22	V2	all voxels	63	63	target	-19.807035875775018	12.049805953353516
+22	V2	all voxels	63	63	distractor	4.74074516788258	15.062953183766533
+22	V2	(i) centre inside the aperture	48	63	dS	-40.954277346514765	21.523563998572108
+22	V2	(i) centre inside the aperture	48	63	target	-22.402621359879106	16.721481180617452
+22	V2	(i) centre inside the aperture	48	63	distractor	4.430624909635789	16.678701256056115
+22	V2	(ii) centre outside the aperture	15	63	dS	-42.28746698258799	11.755610017685864
+22	V2	(ii) centre outside the aperture	15	63	target	-15.209140914849053	16.49661461907035
+22	V2	(ii) centre outside the aperture	15	63	distractor	7.47416015226732	27.26864212341656
+22	V2	(iii) without small pRFs outside (FWHM < 1°)	63	63	dS	-41.356277304773656	13.215075401899224
+22	V2	(iii) without small pRFs outside (FWHM < 1°)	63	63	target	-19.807035875775018	12.049805953353516
+22	V2	(iii) without small pRFs outside (FWHM < 1°)	63	63	distractor	4.74074516788258	15.062953183766533
+22	V2	(iv) without outside voxels near an item (joint fit)	56	63	dS	-41.31315340041187	18.468083137518114
+22	V2	(iv) without outside voxels near an item (joint fit)	56	63	target	-16.295309794311024	12.319331157027287
+22	V2	(iv) without outside voxels near an item (joint fit)	56	63	distractor	-0.05085448150079882	11.870853868796566
+22	V2	(v) without outside voxels near an item (whole-brain fit)	59	63	dS	-39.48309835212827	16.798435786169684
+22	V2	(v) without outside voxels near an item (whole-brain fit)	59	63	target	-17.42795958214328	11.983776575166209
+22	V2	(v) without outside voxels near an item (whole-brain fit)	59	63	distractor	1.6316995998030634	12.899283806848413
+22	V2	(vi) without outside voxels near an item only with items in the stimulus	63	63	dS	-41.356277304773656	13.215075401899224
+22	V2	(vi) without outside voxels near an item only with items in the stimulus	63	63	target	-19.807035875775018	12.049805953353516
+22	V2	(vi) without outside voxels near an item only with items in the stimulus	63	63	distractor	4.74074516788258	15.062953183766533
+22	V3	all voxels	83	83	dS	-13.781112625298707	12.089499379285831
+22	V3	all voxels	83	83	target	-20.470279536181245	19.545422746355264
+22	V3	all voxels	83	83	distractor	-9.234329984275332	19.377203617398735
+22	V3	(i) centre inside the aperture	65	83	dS	-20.889587151729906	17.319088683067825
+22	V3	(i) centre inside the aperture	65	83	target	-23.668836805411296	23.897299554190052
+22	V3	(i) centre inside the aperture	65	83	distractor	-5.758776224858487	24.7921232025891
+22	V3	(ii) centre outside the aperture	18	83	dS	2.2321578277333494	6.393994472548405
+22	V3	(ii) centre outside the aperture	18	83	target	-9.530695700669236	10.65495473997265
+22	V3	(ii) centre outside the aperture	18	83	distractor	-20.853950032149957	13.622418194479552
+22	V3	(iii) without small pRFs outside (FWHM < 1°)	83	83	dS	-13.781112625298707	12.089499379285831
+22	V3	(iii) without small pRFs outside (FWHM < 1°)	83	83	target	-20.470279536181245	19.545422746355264
+22	V3	(iii) without small pRFs outside (FWHM < 1°)	83	83	distractor	-9.234329984275332	19.377203617398735
+22	V3	(iv) without outside voxels near an item (joint fit)	73	83	dS	-18.670538333544588	15.441631516266616
+22	V3	(iv) without outside voxels near an item (joint fit)	73	83	target	-23.08155505549395	22.869099715659075
+22	V3	(iv) without outside voxels near an item (joint fit)	73	83	distractor	-6.653197311171892	23.266777935829584
+22	V3	(v) without outside voxels near an item (whole-brain fit)	78	83	dS	-16.59048218239696	14.70260791532729
+22	V3	(v) without outside voxels near an item (whole-brain fit)	78	83	target	-21.54903254179151	21.79418073039276
+22	V3	(v) without outside voxels near an item (whole-brain fit)	78	83	distractor	-8.462953632136184	22.51841628138361
+22	V3	(vi) without outside voxels near an item only with items in the stimulus	82	83	dS	-14.020458583495621	12.29946485027426
+22	V3	(vi) without outside voxels near an item only with items in the stimulus	82	83	target	-20.466353821246024	19.764174335386663
+22	V3	(vi) without outside voxels near an item only with items in the stimulus	82	83	distractor	-9.264900093379579	19.448670193290816
+23	V1	all voxels	359	359	dS	9.102357214094328	20.243891770359266
+23	V1	all voxels	359	359	target	-20.648346370010664	5.967373183412431
+23	V1	all voxels	359	359	distractor	14.53026882096525	9.700517540317401
+23	V1	(i) centre inside the aperture	282	359	dS	33.421534373179654	29.48132978078742
+23	V1	(i) centre inside the aperture	282	359	target	-20.346690977080126	8.237579127717067
+23	V1	(i) centre inside the aperture	282	359	distractor	16.918014029819474	11.087540074918621
+23	V1	(ii) centre outside the aperture	77	359	dS	-27.30856449263107	24.372257416592362
+23	V1	(ii) centre outside the aperture	77	359	target	-22.950377612691035	18.457582704747658
+23	V1	(ii) centre outside the aperture	77	359	distractor	2.279426386123485	16.312295838113354
+23	V1	(iii) without small pRFs outside (FWHM < 1°)	356	359	dS	9.367031237768726	20.351655880478862
+23	V1	(iii) without small pRFs outside (FWHM < 1°)	356	359	target	-20.60244480270156	5.9618146897785715
+23	V1	(iii) without small pRFs outside (FWHM < 1°)	356	359	distractor	14.492228988859873	9.71004719473944
+23	V1	(iv) without outside voxels near an item (joint fit)	325	359	dS	8.230654393139023	22.13040053739829
+23	V1	(iv) without outside voxels near an item (joint fit)	325	359	target	-19.785034725827316	6.606442481913247
+23	V1	(iv) without outside voxels near an item (joint fit)	325	359	distractor	14.482087668407559	10.698414801472083
+23	V1	(v) without outside voxels near an item (whole-brain fit)	343	359	dS	9.073024439212066	22.69977181978987
+23	V1	(v) without outside voxels near an item (whole-brain fit)	343	359	target	-20.951074459587073	6.0775033843362944
+23	V1	(v) without outside voxels near an item (whole-brain fit)	343	359	distractor	14.90371872986512	9.836550348110002
+23	V1	(vi) without outside voxels near an item only with items in the stimulus	352	359	dS	9.170317308235019	21.46151927694077
+23	V1	(vi) without outside voxels near an item only with items in the stimulus	352	359	target	-20.890260183740303	6.055266000157309
+23	V1	(vi) without outside voxels near an item only with items in the stimulus	352	359	distractor	14.8371095317193	9.793235645504595
+23	V2	all voxels	471	471	dS	-5.205881152008514	12.971298472945755
+23	V2	all voxels	471	471	target	6.246199720057266	12.675194722398182
+23	V2	all voxels	471	471	distractor	-1.393112987197775	5.523841103940496
+23	V2	(i) centre inside the aperture	412	471	dS	-4.50473167957912	14.57068601160582
+23	V2	(i) centre inside the aperture	412	471	target	6.5605096981370234	13.269326191497061
+23	V2	(i) centre inside the aperture	412	471	distractor	-1.2594149873303297	5.942867766899411
+23	V2	(ii) centre outside the aperture	59	471	dS	-9.783000522927022	4.644995846013774
+23	V2	(ii) centre outside the aperture	59	471	target	-1.2135911956821568	7.257235304495524
+23	V2	(ii) centre outside the aperture	59	471	distractor	-5.498385815736075	6.2545529275826395
+23	V2	(iii) without small pRFs outside (FWHM < 1°)	470	471	dS	-5.218994054629095	12.997240081144362
+23	V2	(iii) without small pRFs outside (FWHM < 1°)	470	471	target	6.238380147314585	12.696290944503124
+23	V2	(iii) without small pRFs outside (FWHM < 1°)	470	471	distractor	-1.3748066201181677	5.537656660364046
+23	V2	(iv) without outside voxels near an item (joint fit)	439	471	dS	-4.996421592699483	13.802100353467948
+23	V2	(iv) without outside voxels near an item (joint fit)	439	471	target	6.518367119719032	13.019846393838586
+23	V2	(iv) without outside voxels near an item (joint fit)	439	471	distractor	-1.4815277685447663	5.7814633822522685
+23	V2	(v) without outside voxels near an item (whole-brain fit)	456	471	dS	-5.1095555804149795	13.532153010074987
+23	V2	(v) without outside voxels near an item (whole-brain fit)	456	471	target	6.438976683575848	12.847216531328442
+23	V2	(v) without outside voxels near an item (whole-brain fit)	456	471	distractor	-1.4381834497320838	5.667313749325704
+23	V2	(vi) without outside voxels near an item only with items in the stimulus	467	471	dS	-5.023820833605871	13.101685926047024
+23	V2	(vi) without outside voxels near an item only with items in the stimulus	467	471	target	6.364576233799349	12.713259612227526
+23	V2	(vi) without outside voxels near an item only with items in the stimulus	467	471	distractor	-1.4929676910153598	5.551754837178063
+23	V3	all voxels	464	464	dS	-49.445363301509666	33.2225333954429
+23	V3	all voxels	464	464	target	58.88368090494034	9.941907073666803
+23	V3	all voxels	464	464	distractor	31.248988322859717	16.445704871609195
+23	V3	(i) centre inside the aperture	376	464	dS	-61.94674706457523	41.76956608936522
+23	V3	(i) centre inside the aperture	376	464	target	99.4170836581956	43.301848430669615
+23	V3	(i) centre inside the aperture	376	464	distractor	34.43465386509888	69.28868423462083
+23	V3	(ii) centre outside the aperture	88	464	dS	-1.796689901642206	8.532780983993842
+23	V3	(ii) centre outside the aperture	88	464	target	50.09205603692295	9.84362875576919
+23	V3	(ii) centre outside the aperture	88	464	distractor	12.630986408280739	15.621735457255825
+23	V3	(iii) without small pRFs outside (FWHM < 1°)	464	464	dS	-49.445363301509666	33.2225333954429
+23	V3	(iii) without small pRFs outside (FWHM < 1°)	464	464	target	58.88368090494034	9.941907073666803
+23	V3	(iii) without small pRFs outside (FWHM < 1°)	464	464	distractor	31.248988322859717	16.445704871609195
+23	V3	(iv) without outside voxels near an item (joint fit)	416	464	dS	-53.580239095086526	36.7674107568711
+23	V3	(iv) without outside voxels near an item (joint fit)	416	464	target	86.5882871886374	23.173380365864826
+23	V3	(iv) without outside voxels near an item (joint fit)	416	464	distractor	33.0675844821139	25.6283553082884
+23	V3	(v) without outside voxels near an item (whole-brain fit)	414	464	dS	-54.85620759340842	37.75566793086828
+23	V3	(v) without outside voxels near an item (whole-brain fit)	414	464	target	80.53815700674839	23.42699727685508
+23	V3	(v) without outside voxels near an item (whole-brain fit)	414	464	distractor	46.01066345084367	29.067848780477267
+23	V3	(vi) without outside voxels near an item only with items in the stimulus	435	464	dS	-52.10030629046466	35.09546209089171
+23	V3	(vi) without outside voxels near an item only with items in the stimulus	435	464	target	69.04843265918107	14.455443391198585
+23	V3	(vi) without outside voxels near an item only with items in the stimulus	435	464	distractor	35.644695096181906	20.063459869267625
+24	V1	all voxels	393	393	dS	-28.71734568310608	14.200861859300632
+24	V1	all voxels	393	393	target	1.5073158818248995	29.780805190343074
+24	V1	all voxels	393	393	distractor	33.471553637500065	29.80381054538262
+24	V1	(i) centre inside the aperture	363	393	dS	-27.7859918030351	14.605750721919517
+24	V1	(i) centre inside the aperture	363	393	target	-0.835302035043587	32.18929894778794
+24	V1	(i) centre inside the aperture	363	393	distractor	37.70220576737901	30.51959691990979
+24	V1	(ii) centre outside the aperture	30	393	dS	-45.59608548859325	21.75298629952039
+24	V1	(ii) centre outside the aperture	30	393	target	14.700901912427936	9.188546918553335
+24	V1	(ii) centre outside the aperture	30	393	distractor	-12.298708457610394	16.706796244772978
+24	V1	(iii) without small pRFs outside (FWHM < 1°)	390	393	dS	-28.75278152871175	14.242863453961267
+24	V1	(iii) without small pRFs outside (FWHM < 1°)	390	393	target	1.5126240560812614	29.812088552863415
+24	V1	(iii) without small pRFs outside (FWHM < 1°)	390	393	distractor	33.42919516027714	29.812629105125975
+24	V1	(iv) without outside voxels near an item (joint fit)	378	393	dS	-28.521441818440657	14.533014856325508
+24	V1	(iv) without outside voxels near an item (joint fit)	378	393	target	-0.08140880002440974	31.35575838234027
+24	V1	(iv) without outside voxels near an item (joint fit)	378	393	distractor	36.03841675300865	30.19490359308251
+24	V1	(v) without outside voxels near an item (whole-brain fit)	382	393	dS	-28.55657368045923	14.526440523412132
+24	V1	(v) without outside voxels near an item (whole-brain fit)	382	393	target	-0.10313494906387871	31.41671082811518
+24	V1	(v) without outside voxels near an item (whole-brain fit)	382	393	distractor	36.18228124882027	30.27678124576373
+24	V1	(vi) without outside voxels near an item only with items in the stimulus	388	393	dS	-28.818267247152736	14.244038109166551
+24	V1	(vi) without outside voxels near an item only with items in the stimulus	388	393	target	1.5577523597973502	29.962321186736645
+24	V1	(vi) without outside voxels near an item only with items in the stimulus	388	393	distractor	33.71686079404181	29.96067493929387
+24	V2	all voxels	364	364	dS	13.979786192003008	10.056290652912306
+24	V2	all voxels	364	364	target	71.74064892168242	9.610519229474383
+24	V2	all voxels	364	364	distractor	19.04017532144379	28.702590556315226
+24	V2	(i) centre inside the aperture	283	364	dS	17.97599274546162	11.902847374169147
+24	V2	(i) centre inside the aperture	283	364	target	138.9667842592082	24.520914193233644
+24	V2	(i) centre inside the aperture	283	364	distractor	25.957304498522394	68.1708009779013
+24	V2	(ii) centre outside the aperture	81	364	dS	-4.363621335760863	2.111007321013597
+24	V2	(ii) centre outside the aperture	81	364	target	42.07532596229047	7.327878282064111
+24	V2	(ii) centre outside the aperture	81	364	distractor	31.048650884488925	7.117605639344104
+24	V2	(iii) without small pRFs outside (FWHM < 1°)	364	364	dS	13.979786192003008	10.056290652912306
+24	V2	(iii) without small pRFs outside (FWHM < 1°)	364	364	target	71.74064892168242	9.610519229474383
+24	V2	(iii) without small pRFs outside (FWHM < 1°)	364	364	distractor	19.04017532144379	28.702590556315226
+24	V2	(iv) without outside voxels near an item (joint fit)	308	364	dS	16.19608256109769	11.289765409533258
+24	V2	(iv) without outside voxels near an item (joint fit)	308	364	target	118.28691980899188	19.291966299830943
+24	V2	(iv) without outside voxels near an item (joint fit)	308	364	distractor	29.148516947942355	51.364756172460666
+24	V2	(v) without outside voxels near an item (whole-brain fit)	324	364	dS	16.357561169230166	11.110574469236365
+24	V2	(v) without outside voxels near an item (whole-brain fit)	324	364	target	107.0115208024604	17.782125295825402
+24	V2	(v) without outside voxels near an item (whole-brain fit)	324	364	distractor	22.47591342971679	48.455883241796116
+24	V2	(vi) without outside voxels near an item only with items in the stimulus	354	364	dS	14.586101976901366	10.300120636150858
+24	V2	(vi) without outside voxels near an item only with items in the stimulus	354	364	target	74.5392881995774	9.729035058456393
+24	V2	(vi) without outside voxels near an item only with items in the stimulus	354	364	distractor	18.189286274059516	30.6631583203476
+24	V3	all voxels	300	300	dS	-10.1664466154361	4.511870365123463
+24	V3	all voxels	300	300	target	45.76757484458172	15.78075474690919
+24	V3	all voxels	300	300	distractor	21.806281515798556	20.181000630228343
+24	V3	(i) centre inside the aperture	271	300	dS	-12.366721738721893	5.709718151753348
+24	V3	(i) centre inside the aperture	271	300	target	61.94798953914861	28.121821522982792
+24	V3	(i) centre inside the aperture	271	300	distractor	27.604098865959752	35.97562243675305
+24	V3	(ii) centre outside the aperture	29	300	dS	-3.9240301508426145	1.501743433373094
+24	V3	(ii) centre outside the aperture	29	300	target	25.056182361290606	3.0574989536593162
+24	V3	(ii) centre outside the aperture	29	300	distractor	11.867473684361043	3.915738044423353
+24	V3	(iii) without small pRFs outside (FWHM < 1°)	300	300	dS	-10.1664466154361	4.511870365123463
+24	V3	(iii) without small pRFs outside (FWHM < 1°)	300	300	target	45.76757484458172	15.78075474690919
+24	V3	(iii) without small pRFs outside (FWHM < 1°)	300	300	distractor	21.806281515798556	20.181000630228343
+24	V3	(iv) without outside voxels near an item (joint fit)	285	300	dS	-11.609104002217014	5.310419485453495
+24	V3	(iv) without outside voxels near an item (joint fit)	285	300	target	59.241015546788944	23.73844322473234
+24	V3	(iv) without outside voxels near an item (joint fit)	285	300	distractor	25.697791331725018	29.184683694696613
+24	V3	(v) without outside voxels near an item (whole-brain fit)	282	300	dS	-11.775956966264113	5.207050346399708
+24	V3	(v) without outside voxels near an item (whole-brain fit)	282	300	target	54.29221530040118	23.511356717614305
+24	V3	(v) without outside voxels near an item (whole-brain fit)	282	300	distractor	22.739437817330977	29.829635206928923
+24	V3	(vi) without outside voxels near an item only with items in the stimulus	286	300	dS	-11.379675694375997	5.064758707373685
+24	V3	(vi) without outside voxels near an item only with items in the stimulus	286	300	target	52.15376333140592	20.641795006009232
+24	V3	(vi) without outside voxels near an item only with items in the stimulus	286	300	distractor	21.79399017700855	26.268787205833366
+25	V1	all voxels	44	44	dS	-34.86846932132702	19.458046606219472
+25	V1	all voxels	44	44	target	22.467515375458934	28.82606343120024
+25	V1	all voxels	44	44	distractor	-29.73245569717959	24.58101739552354
+25	V1	(i) centre inside the aperture	36	44	dS	-34.03003208037255	18.343046367275413
+25	V1	(i) centre inside the aperture	36	44	target	8.779956673789087	40.32408455384823
+25	V1	(i) centre inside the aperture	36	44	distractor	-38.00195307547215	23.76416516833187
+25	V1	(ii) centre outside the aperture	8	44	dS	-36.00143937597496	21.019677892692645
+25	V1	(ii) centre outside the aperture	8	44	target	37.159043647051426	24.677608685607584
+25	V1	(ii) centre outside the aperture	8	44	distractor	-19.75487130924908	28.998683794578735
+25	V1	(iii) without small pRFs outside (FWHM < 1°)	44	44	dS	-34.86846932132702	19.458046606219472
+25	V1	(iii) without small pRFs outside (FWHM < 1°)	44	44	target	22.467515375458934	28.82606343120024
+25	V1	(iii) without small pRFs outside (FWHM < 1°)	44	44	distractor	-29.73245569717959	24.58101739552354
+25	V1	(iv) without outside voxels near an item (joint fit)	43	44	dS	-33.59204386332377	19.533630952761452
+25	V1	(iv) without outside voxels near an item (joint fit)	43	44	target	23.17213606870925	28.68754513438767
+25	V1	(iv) without outside voxels near an item (joint fit)	43	44	distractor	-29.42991927977024	24.420985612543088
+25	V1	(v) without outside voxels near an item (whole-brain fit)	43	44	dS	-33.59204386332377	19.533630952761452
+25	V1	(v) without outside voxels near an item (whole-brain fit)	43	44	target	23.17213606870925	28.68754513438767
+25	V1	(v) without outside voxels near an item (whole-brain fit)	43	44	distractor	-29.42991927977024	24.420985612543088
+25	V1	(vi) without outside voxels near an item only with items in the stimulus	44	44	dS	-34.86846932132702	19.458046606219472
+25	V1	(vi) without outside voxels near an item only with items in the stimulus	44	44	target	22.467515375458934	28.82606343120024
+25	V1	(vi) without outside voxels near an item only with items in the stimulus	44	44	distractor	-29.73245569717959	24.58101739552354
+25	V2	all voxels	26	26	dS	-26.679617114291105	14.615530359694647
+25	V2	all voxels	26	26	target	11.671707492878278	14.484228748792235
+25	V2	all voxels	26	26	distractor	-11.98641491049932	15.981118481139292
+25	V2	(i) centre inside the aperture	18	26	dS	-41.77862527963027	58.32134788496156
+25	V2	(i) centre inside the aperture	18	26	target	0.31099998161496367	17.37140938893292
+25	V2	(i) centre inside the aperture	18	26	distractor	-14.070834215264089	14.061805007254268
+25	V2	(ii) centre outside the aperture	8	26	dS	-26.678760897250122	14.829758733683324
+25	V2	(ii) centre outside the aperture	8	26	target	14.321845252269414	17.659704441120596
+25	V2	(ii) centre outside the aperture	8	26	distractor	-10.520870941390955	18.509513821345333
+25	V2	(iii) without small pRFs outside (FWHM < 1°)	26	26	dS	-26.679617114291105	14.615530359694647
+25	V2	(iii) without small pRFs outside (FWHM < 1°)	26	26	target	11.671707492878278	14.484228748792235
+25	V2	(iii) without small pRFs outside (FWHM < 1°)	26	26	distractor	-11.98641491049932	15.981118481139292
+25	V2	(iv) without outside voxels near an item (joint fit)	24	26	dS	-27.111137614433655	14.722955645234123
+25	V2	(iv) without outside voxels near an item (joint fit)	24	26	target	11.290588995329166	14.522268668276766
+25	V2	(iv) without outside voxels near an item (joint fit)	24	26	distractor	-11.154074361839216	16.218441652162586
+25	V2	(v) without outside voxels near an item (whole-brain fit)	25	26	dS	-26.706469417278655	14.737673305577406
+25	V2	(v) without outside voxels near an item (whole-brain fit)	25	26	target	11.574319758251365	14.440709716707204
+25	V2	(v) without outside voxels near an item (whole-brain fit)	25	26	distractor	-11.846422049452377	16.002239356782358
+25	V2	(vi) without outside voxels near an item only with items in the stimulus	26	26	dS	-26.679617114291105	14.615530359694647
+25	V2	(vi) without outside voxels near an item only with items in the stimulus	26	26	target	11.671707492878278	14.484228748792235
+25	V2	(vi) without outside voxels near an item only with items in the stimulus	26	26	distractor	-11.98641491049932	15.981118481139292
+25	V3	all voxels	61	61	dS	-3.0879134933435006	8.016158070492896
+25	V3	all voxels	61	61	target	47.975639489694586	8.078326845781353
+25	V3	all voxels	61	61	distractor	-7.19364576004575	12.530066798620986
+25	V3	(i) centre inside the aperture	59	61	dS	-4.946063635654943	10.894791632331529
+25	V3	(i) centre inside the aperture	59	61	target	48.31267572383121	13.250034194869375
+25	V3	(i) centre inside the aperture	59	61	distractor	-18.086893452665247	12.370702090598135
+25	V3	(iii) without small pRFs outside (FWHM < 1°)	61	61	dS	-3.0879134933435006	8.016158070492896
+25	V3	(iii) without small pRFs outside (FWHM < 1°)	61	61	target	47.975639489694586	8.078326845781353
+25	V3	(iii) without small pRFs outside (FWHM < 1°)	61	61	distractor	-7.19364576004575	12.530066798620986
+25	V3	(iv) without outside voxels near an item (joint fit)	60	61	dS	-4.697936192216074	10.246221873343401
+25	V3	(iv) without outside voxels near an item (joint fit)	60	61	target	48.4493952461618	11.529787949452624
+25	V3	(iv) without outside voxels near an item (joint fit)	60	61	distractor	-15.314434293225151	11.949494455773097
+25	V3	(v) without outside voxels near an item (whole-brain fit)	60	61	dS	-4.697936192216074	10.246221873343401
+25	V3	(v) without outside voxels near an item (whole-brain fit)	60	61	target	48.4493952461618	11.529787949452624
+25	V3	(v) without outside voxels near an item (whole-brain fit)	60	61	distractor	-15.314434293225151	11.949494455773097
+25	V3	(vi) without outside voxels near an item only with items in the stimulus	60	61	dS	-4.697936192216074	10.246221873343401
+25	V3	(vi) without outside voxels near an item only with items in the stimulus	60	61	target	48.4493952461618	11.529787949452624
+25	V3	(vi) without outside voxels near an item only with items in the stimulus	60	61	distractor	-15.314434293225151	11.949494455773097
+26	V1	all voxels	405	405	dS	-15.123580281985696	13.429430566235087
+26	V1	all voxels	405	405	target	-14.172886820196695	13.289815994392296
+26	V1	all voxels	405	405	distractor	12.50395038199453	15.130608688319445
+26	V1	(i) centre inside the aperture	353	405	dS	-17.458316805122806	16.070507802251786
+26	V1	(i) centre inside the aperture	353	405	target	-15.438810764508359	13.600061289951473
+26	V1	(i) centre inside the aperture	353	405	distractor	13.833180399823563	15.441053016089116
+26	V1	(ii) centre outside the aperture	52	405	dS	-8.162819276176213	8.264169843525455
+26	V1	(ii) centre outside the aperture	52	405	target	0.2538447420147576	15.881583012785091
+26	V1	(ii) centre outside the aperture	52	405	distractor	-2.3325480249587343	17.496671606413877
+26	V1	(iii) without small pRFs outside (FWHM < 1°)	405	405	dS	-15.123580281985696	13.429430566235087
+26	V1	(iii) without small pRFs outside (FWHM < 1°)	405	405	target	-14.172886820196695	13.289815994392296
+26	V1	(iii) without small pRFs outside (FWHM < 1°)	405	405	distractor	12.50395038199453	15.130608688319445
+26	V1	(iv) without outside voxels near an item (joint fit)	382	405	dS	-16.493342135938644	15.218554749913132
+26	V1	(iv) without outside voxels near an item (joint fit)	382	405	target	-14.833022362376308	13.564998468594974
+26	V1	(iv) without outside voxels near an item (joint fit)	382	405	distractor	13.277621762227316	15.415065280661372
+26	V1	(v) without outside voxels near an item (whole-brain fit)	393	405	dS	-16.315815444193692	14.877213371362469
+26	V1	(v) without outside voxels near an item (whole-brain fit)	393	405	target	-14.44880070936544	13.365243186609282
+26	V1	(v) without outside voxels near an item (whole-brain fit)	393	405	distractor	12.815254061687705	15.164600522424978
+26	V1	(vi) without outside voxels near an item only with items in the stimulus	403	405	dS	-15.343933715882862	13.633599559736856
+26	V1	(vi) without outside voxels near an item only with items in the stimulus	403	405	target	-14.303207605027982	13.327128520611254
+26	V1	(vi) without outside voxels near an item only with items in the stimulus	403	405	distractor	12.650314806983667	15.17163069601841
+26	V2	all voxels	322	322	dS	-25.06318997120513	10.559217428225386
+26	V2	all voxels	322	322	target	126.01335183004734	19.546045089709647
+26	V2	all voxels	322	322	distractor	80.61653748959972	22.778024647648923
+26	V2	(i) centre inside the aperture	301	322	dS	-27.009893436682997	11.251913868103507
+26	V2	(i) centre inside the aperture	301	322	target	139.6411452942371	23.688594952571147
+26	V2	(i) centre inside the aperture	301	322	distractor	92.47370712370213	25.146582372679376
+26	V2	(ii) centre outside the aperture	21	322	dS	-0.7399817736499799	10.234712284383939
+26	V2	(ii) centre outside the aperture	21	322	target	92.53560302961529	17.24256695130967
+26	V2	(ii) centre outside the aperture	21	322	distractor	40.46640659889198	22.904104169654378
+26	V2	(iii) without small pRFs outside (FWHM < 1°)	320	322	dS	-25.090790831010917	10.564110485684818
+26	V2	(iii) without small pRFs outside (FWHM < 1°)	320	322	target	126.24306568996084	19.55411721291948
+26	V2	(iii) without small pRFs outside (FWHM < 1°)	320	322	distractor	80.69047859749506	22.800052062017713
+26	V2	(iv) without outside voxels near an item (joint fit)	313	322	dS	-26.237164332005992	11.068058402996481
+26	V2	(iv) without outside voxels near an item (joint fit)	313	322	target	138.18806339372205	22.687607837611523
+26	V2	(iv) without outside voxels near an item (joint fit)	313	322	distractor	89.78133564265215	25.903305939551235
+26	V2	(v) without outside voxels near an item (whole-brain fit)	312	322	dS	-26.22916084115782	11.069615236591808
+26	V2	(v) without outside voxels near an item (whole-brain fit)	312	322	target	138.30642561040466	22.855151676672573
+26	V2	(v) without outside voxels near an item (whole-brain fit)	312	322	distractor	90.25012696468109	25.925001741767733
+26	V2	(vi) without outside voxels near an item only with items in the stimulus	322	322	dS	-25.06318997120513	10.559217428225386
+26	V2	(vi) without outside voxels near an item only with items in the stimulus	322	322	target	126.01335183004734	19.546045089709647
+26	V2	(vi) without outside voxels near an item only with items in the stimulus	322	322	distractor	80.61653748959972	22.778024647648923
+26	V3	all voxels	238	238	dS	-16.27339458680443	11.74921234207716
+26	V3	all voxels	238	238	target	160.290931494845	31.04572623993988
+26	V3	all voxels	238	238	distractor	60.38686790690457	32.070724723367015
+26	V3	(i) centre inside the aperture	203	238	dS	-16.694706074394176	8.726511634584064
+26	V3	(i) centre inside the aperture	203	238	target	187.73760490128225	52.50324725126602
+26	V3	(i) centre inside the aperture	203	238	distractor	13.164679726435377	74.49406388304013
+26	V3	(ii) centre outside the aperture	35	238	dS	-16.018351576610716	14.426974351747985
+26	V3	(ii) centre outside the aperture	35	238	target	158.3463239518608	31.908996601180682
+26	V3	(ii) centre outside the aperture	35	238	distractor	63.73668955633072	31.03040217607186
+26	V3	(iii) without small pRFs outside (FWHM < 1°)	238	238	dS	-16.27339458680443	11.74921234207716
+26	V3	(iii) without small pRFs outside (FWHM < 1°)	238	238	target	160.290931494845	31.04572623993988
+26	V3	(iii) without small pRFs outside (FWHM < 1°)	238	238	distractor	60.38686790690457	32.070724723367015
+26	V3	(iv) without outside voxels near an item (joint fit)	223	238	dS	-18.45372421098814	12.668192387703616
+26	V3	(iv) without outside voxels near an item (joint fit)	223	238	target	169.07163203899282	34.22410886297612
+26	V3	(iv) without outside voxels near an item (joint fit)	223	238	distractor	59.79628483752498	40.19708707479602
+26	V3	(v) without outside voxels near an item (whole-brain fit)	218	238	dS	-13.617129181818791	7.0863886577354265
+26	V3	(v) without outside voxels near an item (whole-brain fit)	218	238	target	178.0770339028557	30.319664532940223
+26	V3	(v) without outside voxels near an item (whole-brain fit)	218	238	distractor	36.523309463499324	42.66885760390011
+26	V3	(vi) without outside voxels near an item only with items in the stimulus	231	238	dS	-14.775792883767537	7.073014971040931
+26	V3	(vi) without outside voxels near an item only with items in the stimulus	231	238	target	152.86682027374013	28.606741307863025
+26	V3	(vi) without outside voxels near an item only with items in the stimulus	231	238	distractor	55.5571892226282	27.83733632808467
+27	V1	all voxels	424	424	dS	-18.532700866282966	7.278942858655076
+27	V1	all voxels	424	424	target	11.243906699231552	13.970885657221002
+27	V1	all voxels	424	424	distractor	27.787511740188105	14.242191449429175
+27	V1	(i) centre inside the aperture	401	424	dS	-18.6237011157539	7.625887726914033
+27	V1	(i) centre inside the aperture	401	424	target	10.404086211262499	14.245544623959528
+27	V1	(i) centre inside the aperture	401	424	distractor	28.82859987629619	14.349128680770281
+27	V1	(ii) centre outside the aperture	23	424	dS	-14.533012377792826	4.559448898675757
+27	V1	(ii) centre outside the aperture	23	424	target	33.77624348484066	12.013263828710414
+27	V1	(ii) centre outside the aperture	23	424	distractor	-5.298796782290421	18.731756243672702
+27	V1	(iii) without small pRFs outside (FWHM < 1°)	422	424	dS	-18.521516003586026	7.282395337889152
+27	V1	(iii) without small pRFs outside (FWHM < 1°)	422	424	target	11.240203095485734	13.971019504678258
+27	V1	(iii) without small pRFs outside (FWHM < 1°)	422	424	distractor	27.800328399873507	14.25271409253008
+27	V1	(iv) without outside voxels near an item (joint fit)	417	424	dS	-18.805383895060952	7.5109109834902945
+27	V1	(iv) without outside voxels near an item (joint fit)	417	424	target	10.916161307253915	14.086945876518131
+27	V1	(iv) without outside voxels near an item (joint fit)	417	424	distractor	28.25004413876282	14.310206553491604
+27	V1	(v) without outside voxels near an item (whole-brain fit)	421	424	dS	-18.799174882372117	7.462288067336777
+27	V1	(v) without outside voxels near an item (whole-brain fit)	421	424	target	10.988249006033959	14.052869712178973
+27	V1	(v) without outside voxels near an item (whole-brain fit)	421	424	distractor	28.177107756909503	14.281176810987972
+27	V1	(vi) without outside voxels near an item only with items in the stimulus	424	424	dS	-18.532700866282966	7.278942858655076
+27	V1	(vi) without outside voxels near an item only with items in the stimulus	424	424	target	11.243906699231552	13.970885657221002
+27	V1	(vi) without outside voxels near an item only with items in the stimulus	424	424	distractor	27.787511740188105	14.242191449429175
+27	V2	all voxels	317	317	dS	3.354040676950296	7.810229310288712
+27	V2	all voxels	317	317	target	44.89093030147809	22.302720754268258
+27	V2	all voxels	317	317	distractor	18.577859883705425	15.392381808876168
+27	V2	(i) centre inside the aperture	306	317	dS	4.110399291067487	8.073088097489546
+27	V2	(i) centre inside the aperture	306	317	target	45.89756862265441	24.959527560215164
+27	V2	(i) centre inside the aperture	306	317	distractor	20.007275023595188	16.476512943947107
+27	V2	(ii) centre outside the aperture	11	317	dS	-3.341591261151978	6.7038417682770985
+27	V2	(ii) centre outside the aperture	11	317	target	28.43795735403799	8.34170382952017
+27	V2	(ii) centre outside the aperture	11	317	distractor	-0.8036790857825389	9.745721333031705
+27	V2	(iii) without small pRFs outside (FWHM < 1°)	317	317	dS	3.354040676950296	7.810229310288712
+27	V2	(iii) without small pRFs outside (FWHM < 1°)	317	317	target	44.89093030147809	22.302720754268258
+27	V2	(iii) without small pRFs outside (FWHM < 1°)	317	317	distractor	18.577859883705425	15.392381808876168
+27	V2	(iv) without outside voxels near an item (joint fit)	311	317	dS	3.8494824680116273	7.984986906367367
+27	V2	(iv) without outside voxels near an item (joint fit)	311	317	target	46.03104597454055	24.09668528624428
+27	V2	(iv) without outside voxels near an item (joint fit)	311	317	distractor	18.686382973635922	16.142355177804124
+27	V2	(v) without outside voxels near an item (whole-brain fit)	311	317	dS	3.8524922676171705	8.026321310604114
+27	V2	(v) without outside voxels near an item (whole-brain fit)	311	317	target	46.38698022512351	24.342439281337143
+27	V2	(v) without outside voxels near an item (whole-brain fit)	311	317	distractor	18.78501991126587	16.151892378240166
+27	V2	(vi) without outside voxels near an item only with items in the stimulus	317	317	dS	3.354040676950296	7.810229310288712
+27	V2	(vi) without outside voxels near an item only with items in the stimulus	317	317	target	44.89093030147809	22.302720754268258
+27	V2	(vi) without outside voxels near an item only with items in the stimulus	317	317	distractor	18.577859883705425	15.392381808876168
+27	V3	all voxels	282	282	dS	17.305649844007196	6.759623500232971
+27	V3	all voxels	282	282	target	40.32114961124359	25.921984106741363
+27	V3	all voxels	282	282	distractor	0.9927132198492706	29.281826414222074
+27	V3	(i) centre inside the aperture	270	282	dS	19.88399879924704	7.0832191421385495
+27	V3	(i) centre inside the aperture	270	282	target	46.60948567237343	32.38232218322439
+27	V3	(i) centre inside the aperture	270	282	distractor	0.34813543403876895	33.659267332178615
+27	V3	(ii) centre outside the aperture	12	282	dS	-1.4684718258035274	6.398271490534649
+27	V3	(ii) centre outside the aperture	12	282	target	16.16694398727696	7.299917559205274
+27	V3	(ii) centre outside the aperture	12	282	distractor	-7.862274980510876	7.464680005560035
+27	V3	(iii) without small pRFs outside (FWHM < 1°)	282	282	dS	17.305649844007196	6.759623500232971
+27	V3	(iii) without small pRFs outside (FWHM < 1°)	282	282	target	40.32114961124359	25.921984106741363
+27	V3	(iii) without small pRFs outside (FWHM < 1°)	282	282	distractor	0.9927132198492706	29.281826414222074
+27	V3	(iv) without outside voxels near an item (joint fit)	276	282	dS	18.693241638654097	6.943731266723188
+27	V3	(iv) without outside voxels near an item (joint fit)	276	282	target	46.16129197843106	30.956945589069573
+27	V3	(iv) without outside voxels near an item (joint fit)	276	282	distractor	-0.3437958556507384	32.31176808309334
+27	V3	(v) without outside voxels near an item (whole-brain fit)	281	282	dS	17.777082064511262	6.886076071982473
+27	V3	(v) without outside voxels near an item (whole-brain fit)	281	282	target	40.58494054182633	26.401689667065682
+27	V3	(v) without outside voxels near an item (whole-brain fit)	281	282	distractor	0.8983874290440402	29.773522017789176
+27	V3	(vi) without outside voxels near an item only with items in the stimulus	282	282	dS	17.305649844007196	6.759623500232971
+27	V3	(vi) without outside voxels near an item only with items in the stimulus	282	282	target	40.32114961124359	25.921984106741363
+27	V3	(vi) without outside voxels near an item only with items in the stimulus	282	282	distractor	0.9927132198492706	29.281826414222074
+28	V1	all voxels	158	158	dS	9.646212052845875	16.906816934608198
+28	V1	all voxels	158	158	target	-8.016250184377144	21.355329184651072
+28	V1	all voxels	158	158	distractor	-13.781509310345577	25.975018732765754
+28	V1	(i) centre inside the aperture	116	158	dS	17.80690432808862	25.3074353248617
+28	V1	(i) centre inside the aperture	116	158	target	-8.534242105489183	56.18636406580708
+28	V1	(i) centre inside the aperture	116	158	distractor	-24.334289955876805	68.02813926956262
+28	V1	(ii) centre outside the aperture	42	158	dS	-3.450290049733483	12.265051638957868
+28	V1	(ii) centre outside the aperture	42	158	target	-6.93312610257188	14.152545424534289
+28	V1	(ii) centre outside the aperture	42	158	distractor	-8.735286162840959	14.544592725657267
+28	V1	(iii) without small pRFs outside (FWHM < 1°)	158	158	dS	9.646212052845875	16.906816934608198
+28	V1	(iii) without small pRFs outside (FWHM < 1°)	158	158	target	-8.016250184377144	21.355329184651072
+28	V1	(iii) without small pRFs outside (FWHM < 1°)	158	158	distractor	-13.781509310345577	25.975018732765754
+28	V1	(iv) without outside voxels near an item (joint fit)	145	158	dS	10.740214380829068	17.953435785616044
+28	V1	(iv) without outside voxels near an item (joint fit)	145	158	target	-6.871216686651057	25.3385542115332
+28	V1	(iv) without outside voxels near an item (joint fit)	145	158	distractor	-15.920216210741478	32.08998305310952
+28	V1	(v) without outside voxels near an item (whole-brain fit)	141	158	dS	10.439329717227977	18.84734280530193
+28	V1	(v) without outside voxels near an item (whole-brain fit)	141	158	target	-13.420418664700382	35.83866776025816
+28	V1	(v) without outside voxels near an item (whole-brain fit)	141	158	distractor	-15.147483112412912	42.1771404919533
+28	V1	(vi) without outside voxels near an item only with items in the stimulus	148	158	dS	8.708025805497742	18.061210176266105
+28	V1	(vi) without outside voxels near an item only with items in the stimulus	148	158	target	-11.869719020526208	26.63754409465133
+28	V1	(vi) without outside voxels near an item only with items in the stimulus	148	158	distractor	-12.69408018537012	31.11829002900978
+28	V2	all voxels	235	235	dS	-16.680038036770867	25.204758320169475
+28	V2	all voxels	235	235	target	106.00737137792082	43.463994013451575
+28	V2	all voxels	235	235	distractor	70.25656164633044	41.33179098459716
+28	V2	(i) centre inside the aperture	119	235	dS	29.38576889483015	44.20319461714492
+28	V2	(i) centre inside the aperture	119	235	target	-61.863424486830546	68.88055144576923
+28	V2	(i) centre inside the aperture	119	235	distractor	164.19623258418946	80.27473808251341
+28	V2	(ii) centre outside the aperture	116	235	dS	-30.40024105175711	28.0011973090344
+28	V2	(ii) centre outside the aperture	116	235	target	109.54735153284103	43.72389289993613
+28	V2	(ii) centre outside the aperture	116	235	distractor	77.17637839584735	41.30601824585702
+28	V2	(iii) without small pRFs outside (FWHM < 1°)	235	235	dS	-16.680038036770867	25.204758320169475
+28	V2	(iii) without small pRFs outside (FWHM < 1°)	235	235	target	106.00737137792082	43.463994013451575
+28	V2	(iii) without small pRFs outside (FWHM < 1°)	235	235	distractor	70.25656164633044	41.33179098459716
+28	V2	(iv) without outside voxels near an item (joint fit)	199	235	dS	-15.55708643134718	25.783187889135657
+28	V2	(iv) without outside voxels near an item (joint fit)	199	235	target	111.00923501206256	46.953883874451165
+28	V2	(iv) without outside voxels near an item (joint fit)	199	235	distractor	74.85397611710233	44.658815405807175
+28	V2	(v) without outside voxels near an item (whole-brain fit)	181	235	dS	-1.1506371140728329	25.03601209505838
+28	V2	(v) without outside voxels near an item (whole-brain fit)	181	235	target	73.94347593992777	25.851182851096937
+28	V2	(v) without outside voxels near an item (whole-brain fit)	181	235	distractor	74.68576490174922	39.62847131758805
+28	V2	(vi) without outside voxels near an item only with items in the stimulus	214	235	dS	-15.106858082224212	27.24838712261397
+28	V2	(vi) without outside voxels near an item only with items in the stimulus	214	235	target	87.5803555498416	45.014725191779235
+28	V2	(vi) without outside voxels near an item only with items in the stimulus	214	235	distractor	83.74812540138375	45.84756547915744
+28	V3	all voxels	68	68	dS	31.882202438701952	15.275172901104686
+28	V3	all voxels	68	68	target	64.95957316873661	31.202162686801334
+28	V3	all voxels	68	68	distractor	-0.5288105997130832	28.36737764519998
+28	V3	(i) centre inside the aperture	36	68	dS	346.8130174946692	167.99494350605508
+28	V3	(i) centre inside the aperture	36	68	target	-80.17711458003683	200.99089832948906
+28	V3	(i) centre inside the aperture	36	68	distractor	-241.34333300312701	373.84997462807195
+28	V3	(ii) centre outside the aperture	32	68	dS	30.574375290131606	15.381237397039246
+28	V3	(ii) centre outside the aperture	32	68	target	66.05100277598451	30.978497494758994
+28	V3	(ii) centre outside the aperture	32	68	distractor	1.1524188339853798	28.217113249746873
+28	V3	(iii) without small pRFs outside (FWHM < 1°)	68	68	dS	31.882202438701952	15.275172901104686
+28	V3	(iii) without small pRFs outside (FWHM < 1°)	68	68	target	64.95957316873661	31.202162686801334
+28	V3	(iii) without small pRFs outside (FWHM < 1°)	68	68	distractor	-0.5288105997130832	28.36737764519998
+28	V3	(iv) without outside voxels near an item (joint fit)	64	68	dS	50.09825196255589	18.977317273936293
+28	V3	(iv) without outside voxels near an item (joint fit)	64	68	target	62.590778444265126	33.007470667124956
+28	V3	(iv) without outside voxels near an item (joint fit)	64	68	distractor	-8.806633813314653	28.743008903574456
+28	V3	(v) without outside voxels near an item (whole-brain fit)	52	68	dS	33.23597592441857	24.0514225581014
+28	V3	(v) without outside voxels near an item (whole-brain fit)	52	68	target	57.00882735297304	35.460243533935206
+28	V3	(v) without outside voxels near an item (whole-brain fit)	52	68	distractor	4.456550757107684	39.72718319771326
+28	V3	(vi) without outside voxels near an item only with items in the stimulus	57	68	dS	19.222875415764356	11.86416530432582
+28	V3	(vi) without outside voxels near an item only with items in the stimulus	57	68	target	65.74489976015435	32.35157428785765
+28	V3	(vi) without outside voxels near an item only with items in the stimulus	57	68	distractor	7.68346309022947	31.652349070231413
+29	V1	all voxels	259	259	dS	-2.074356284840072	4.707292555346331
+29	V1	all voxels	259	259	target	-6.96191186961047	9.321451503906664
+29	V1	all voxels	259	259	distractor	-6.300428964880172	8.17380448653575
+29	V1	(i) centre inside the aperture	208	259	dS	-0.914910506254901	5.512655395881786
+29	V1	(i) centre inside the aperture	208	259	target	-7.1024212826194795	10.63867547376931
+29	V1	(i) centre inside the aperture	208	259	distractor	-4.80030222234024	9.361456545862216
+29	V1	(ii) centre outside the aperture	51	259	dS	-6.139965465425364	6.056943695704593
+29	V1	(ii) centre outside the aperture	51	259	target	-7.270331496582169	8.61601172078061
+29	V1	(ii) centre outside the aperture	51	259	distractor	-14.044598480996317	8.670390588209745
+29	V1	(iii) without small pRFs outside (FWHM < 1°)	258	259	dS	-2.049606932484612	4.69920804068263
+29	V1	(iii) without small pRFs outside (FWHM < 1°)	258	259	target	-6.968161651312291	9.31749761868857
+29	V1	(iii) without small pRFs outside (FWHM < 1°)	258	259	distractor	-6.2910327340655785	8.163394306046493
+29	V1	(iv) without outside voxels near an item (joint fit)	233	259	dS	-1.571198414503527	4.936330669595904
+29	V1	(iv) without outside voxels near an item (joint fit)	233	259	target	-7.197555481287399	10.108037096129602
+29	V1	(iv) without outside voxels near an item (joint fit)	233	259	distractor	-5.537775997007345	8.87696969116121
+29	V1	(v) without outside voxels near an item (whole-brain fit)	248	259	dS	-1.9254900385131895	4.848129670016674
+29	V1	(v) without outside voxels near an item (whole-brain fit)	248	259	target	-7.276713612861142	9.504856503426447
+29	V1	(v) without outside voxels near an item (whole-brain fit)	248	259	distractor	-5.676436375973708	8.33072048680795
+29	V1	(vi) without outside voxels near an item only with items in the stimulus	254	259	dS	-2.031326895808426	4.773417261446067
+29	V1	(vi) without outside voxels near an item only with items in the stimulus	254	259	target	-7.187477055309293	9.397219236830297
+29	V1	(vi) without outside voxels near an item only with items in the stimulus	254	259	distractor	-5.87394112792248	8.193290295901571
+29	V2	all voxels	356	356	dS	-8.250907575000795	5.564698486020212
+29	V2	all voxels	356	356	target	-7.684636652055926	9.611058137281889
+29	V2	all voxels	356	356	distractor	-7.890677744872608	8.469522777978417
+29	V2	(i) centre inside the aperture	251	356	dS	-12.16544853130667	9.605921564613539
+29	V2	(i) centre inside the aperture	251	356	target	-10.065865035505757	11.144199803362378
+29	V2	(i) centre inside the aperture	251	356	distractor	-3.090976057261339	10.043374514951283
+29	V2	(ii) centre outside the aperture	105	356	dS	-2.4672644914494017	4.908531651544588
+29	V2	(ii) centre outside the aperture	105	356	target	3.493671683766421	5.169350893204149
+29	V2	(ii) centre outside the aperture	105	356	distractor	-35.29960181408188	7.18173757936032
+29	V2	(iii) without small pRFs outside (FWHM < 1°)	356	356	dS	-8.250907575000795	5.564698486020212
+29	V2	(iii) without small pRFs outside (FWHM < 1°)	356	356	target	-7.684636652055926	9.611058137281889
+29	V2	(iii) without small pRFs outside (FWHM < 1°)	356	356	distractor	-7.890677744872608	8.469522777978417
+29	V2	(iv) without outside voxels near an item (joint fit)	293	356	dS	-10.93381371500339	8.22488810412329
+29	V2	(iv) without outside voxels near an item (joint fit)	293	356	target	-9.577751154098252	10.555818529038206
+29	V2	(iv) without outside voxels near an item (joint fit)	293	356	distractor	-4.298815123144024	9.450735546034094
+29	V2	(v) without outside voxels near an item (whole-brain fit)	302	356	dS	-11.101289957537906	8.177114608484077
+29	V2	(v) without outside voxels near an item (whole-brain fit)	302	356	target	-8.553229612753348	10.39866026199535
+29	V2	(v) without outside voxels near an item (whole-brain fit)	302	356	distractor	-5.590660924946486	9.407800919048292
+29	V2	(vi) without outside voxels near an item only with items in the stimulus	345	356	dS	-8.475903694389284	5.671797173791948
+29	V2	(vi) without outside voxels near an item only with items in the stimulus	345	356	target	-7.43530961123839	9.750332263818784
+29	V2	(vi) without outside voxels near an item only with items in the stimulus	345	356	distractor	-8.030302981362523	8.660031100950485
+29	V3	all voxels	327	327	dS	-17.7910040432836	7.889260875660935
+29	V3	all voxels	327	327	target	7.768503023094206	13.660309025686635
+29	V3	all voxels	327	327	distractor	-25.745901808116695	11.45828944663354
+29	V3	(i) centre inside the aperture	287	327	dS	-22.901608076809012	9.874827449773623
+29	V3	(i) centre inside the aperture	287	327	target	7.342331739224124	16.740002448783876
+29	V3	(i) centre inside the aperture	287	327	distractor	-25.857815645043047	12.806796855057003
+29	V3	(ii) centre outside the aperture	40	327	dS	-0.396733118105586	1.7359839690933556
+29	V3	(ii) centre outside the aperture	40	327	target	10.196976809360613	6.520245316265267
+29	V3	(ii) centre outside the aperture	40	327	distractor	-29.485078293492727	8.548672963702801
+29	V3	(iii) without small pRFs outside (FWHM < 1°)	327	327	dS	-17.7910040432836	7.889260875660935
+29	V3	(iii) without small pRFs outside (FWHM < 1°)	327	327	target	7.768503023094206	13.660309025686635
+29	V3	(iii) without small pRFs outside (FWHM < 1°)	327	327	distractor	-25.745901808116695	11.45828944663354
+29	V3	(iv) without outside voxels near an item (joint fit)	311	327	dS	-20.418624749960472	8.695489650521342
+29	V3	(iv) without outside voxels near an item (joint fit)	311	327	target	8.12154599781978	15.156671356728745
+29	V3	(iv) without outside voxels near an item (joint fit)	311	327	distractor	-26.864846812587324	11.494273244526891
+29	V3	(v) without outside voxels near an item (whole-brain fit)	315	327	dS	-19.597143363245134	8.42341885149518
+29	V3	(v) without outside voxels near an item (whole-brain fit)	315	327	target	7.404914151993959	14.914863007405877
+29	V3	(v) without outside voxels near an item (whole-brain fit)	315	327	distractor	-25.80005332905567	11.858170677193655
+29	V3	(vi) without outside voxels near an item only with items in the stimulus	325	327	dS	-17.979378634848175	7.936364610635256
+29	V3	(vi) without outside voxels near an item only with items in the stimulus	325	327	target	7.750720076634413	13.665093040727147
+29	V3	(vi) without outside voxels near an item only with items in the stimulus	325	327	distractor	-25.67747124362631	11.497045706617023
+30	V1	all voxels	400	400	dS	-11.581875694474158	15.604659636048918
+30	V1	all voxels	400	400	target	-9.933595252421815	7.62562722275755
+30	V1	all voxels	400	400	distractor	-2.95406683856092	7.4088360101667
+30	V1	(i) centre inside the aperture	345	400	dS	2.9981143979079765	15.470417754363563
+30	V1	(i) centre inside the aperture	345	400	target	-9.41313952253509	7.464139394994719
+30	V1	(i) centre inside the aperture	345	400	distractor	-3.480545616465754	8.627784408496385
+30	V1	(ii) centre outside the aperture	55	400	dS	-40.62965982276487	40.02248645619567
+30	V1	(ii) centre outside the aperture	55	400	target	-11.957673689319671	16.24835682758915
+30	V1	(ii) centre outside the aperture	55	400	distractor	-0.9939063591735636	12.055584134499492
+30	V1	(iii) without small pRFs outside (FWHM < 1°)	391	400	dS	-11.71717748540057	15.681812798982051
+30	V1	(iii) without small pRFs outside (FWHM < 1°)	391	400	target	-9.949365817072229	7.6752414869063905
+30	V1	(iii) without small pRFs outside (FWHM < 1°)	391	400	distractor	-2.9346542948788152	7.470021438981846
+30	V1	(iv) without outside voxels near an item (joint fit)	368	400	dS	2.165080050799616	14.446837060632042
+30	V1	(iv) without outside voxels near an item (joint fit)	368	400	target	-9.392058623038736	7.430881212804631
+30	V1	(iv) without outside voxels near an item (joint fit)	368	400	distractor	-3.5709062044909574	8.54882003053341
+30	V1	(v) without outside voxels near an item (whole-brain fit)	380	400	dS	4.729825808677906	15.00575853761964
+30	V1	(v) without outside voxels near an item (whole-brain fit)	380	400	target	-9.540563257077771	7.440374751216837
+30	V1	(v) without outside voxels near an item (whole-brain fit)	380	400	distractor	-3.431619149925423	8.716077386753897
+30	V1	(vi) without outside voxels near an item only with items in the stimulus	394	400	dS	-10.84923952501132	16.02963507460826
+30	V1	(vi) without outside voxels near an item only with items in the stimulus	394	400	target	-9.793366063028994	7.760152454721296
+30	V1	(vi) without outside voxels near an item only with items in the stimulus	394	400	distractor	-3.3176841690545293	7.642754036197534
+30	V2	all voxels	427	427	dS	-5.562650403654406	5.0604394804743125
+30	V2	all voxels	427	427	target	-10.008219629344527	9.064927187854957
+30	V2	all voxels	427	427	distractor	-2.61294164480388	6.523753544987924
+30	V2	(i) centre inside the aperture	359	427	dS	-7.841293250162226	9.02680982373492
+30	V2	(i) centre inside the aperture	359	427	target	-9.581444163763814	9.328633328082823
+30	V2	(i) centre inside the aperture	359	427	distractor	-1.800448792802789	6.876429874557361
+30	V2	(ii) centre outside the aperture	68	427	dS	-3.0250307537354866	3.655549372038917
+30	V2	(ii) centre outside the aperture	68	427	target	-16.543113593396708	9.850571011530244
+30	V2	(ii) centre outside the aperture	68	427	distractor	-11.560978224804098	9.938557755762906
+30	V2	(iii) without small pRFs outside (FWHM < 1°)	427	427	dS	-5.562650403654406	5.0604394804743125
+30	V2	(iii) without small pRFs outside (FWHM < 1°)	427	427	target	-10.008219629344527	9.064927187854957
+30	V2	(iii) without small pRFs outside (FWHM < 1°)	427	427	distractor	-2.61294164480388	6.523753544987924
+30	V2	(iv) without outside voxels near an item (joint fit)	385	427	dS	-9.343562715982126	7.8717382127645426
+30	V2	(iv) without outside voxels near an item (joint fit)	385	427	target	-9.210730187059168	9.14886821970806
+30	V2	(iv) without outside voxels near an item (joint fit)	385	427	distractor	-2.761057609115736	6.7172888596387565
+30	V2	(v) without outside voxels near an item (whole-brain fit)	390	427	dS	-9.602907793394198	7.56949528547014
+30	V2	(v) without outside voxels near an item (whole-brain fit)	390	427	target	-9.357958944511187	9.188349296425013
+30	V2	(v) without outside voxels near an item (whole-brain fit)	390	427	distractor	-2.7512454731789564	6.693039376244084
+30	V2	(vi) without outside voxels near an item only with items in the stimulus	418	427	dS	-6.254454953401818	5.4584103785242855
+30	V2	(vi) without outside voxels near an item only with items in the stimulus	418	427	target	-9.980355732396436	9.14454055012284
+30	V2	(vi) without outside voxels near an item only with items in the stimulus	418	427	distractor	-2.5796922759124405	6.588886993451477
+30	V3	all voxels	377	377	dS	17.6401811776809	43.533576256509804
+30	V3	all voxels	377	377	target	-17.761336491814898	12.488933256874175
+30	V3	all voxels	377	377	distractor	-13.588887912194917	9.049234003673671
+30	V3	(i) centre inside the aperture	312	377	dS	21.055494803201302	50.803026550248184
+30	V3	(i) centre inside the aperture	312	377	target	-18.3150206118333	13.590976543309546
+30	V3	(i) centre inside the aperture	312	377	distractor	-12.743595299377084	9.662151698609781
+30	V3	(ii) centre outside the aperture	65	377	dS	-2.314657640756566	9.349922344034042
+30	V3	(ii) centre outside the aperture	65	377	target	-12.575586418939736	8.536233368679875
+30	V3	(ii) centre outside the aperture	65	377	distractor	-22.51300400302631	9.985062529384319
+30	V3	(iii) without small pRFs outside (FWHM < 1°)	376	377	dS	17.63615443672689	43.60031383900893
+30	V3	(iii) without small pRFs outside (FWHM < 1°)	376	377	target	-17.797201607755664	12.50679343620827
+30	V3	(iii) without small pRFs outside (FWHM < 1°)	376	377	distractor	-13.544060936728808	9.060068924011079
+30	V3	(iv) without outside voxels near an item (joint fit)	346	377	dS	19.659096457615423	46.81987996383626
+30	V3	(iv) without outside voxels near an item (joint fit)	346	377	target	-18.00795604470839	12.955422958554802
+30	V3	(iv) without outside voxels near an item (joint fit)	346	377	distractor	-13.117454909827936	9.363569774964024
+30	V3	(v) without outside voxels near an item (whole-brain fit)	352	377	dS	18.515255164905692	46.14108443610767
+30	V3	(v) without outside voxels near an item (whole-brain fit)	352	377	target	-18.053025145223643	12.956163071045578
+30	V3	(v) without outside voxels near an item (whole-brain fit)	352	377	distractor	-13.212165284917294	9.310683226450974
+30	V3	(vi) without outside voxels near an item only with items in the stimulus	367	377	dS	17.832103095623275	44.72611888075209
+30	V3	(vi) without outside voxels near an item only with items in the stimulus	367	377	target	-18.00126942405831	12.711498403792106
+30	V3	(vi) without outside voxels near an item only with items in the stimulus	367	377	distractor	-13.308381305120998	9.134939363575247

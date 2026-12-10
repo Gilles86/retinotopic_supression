@@ -35,6 +35,7 @@ TABLES = {'cover': COVER_TSV, 'sigma': SIGMA_TSV}   # --final-prfs: the final jo
 MAP_DIR = Path('notes/figures/fig1_r2low')
 ANGLE_PALETTE = 'hsv'   # 'hsv_even': the same hues, re-spaced to even colour steps per quadrant (render with the same)
 SUBJECT = 23
+R2_RAMP = None          # (lo, hi) of the renders, if not the default .05-.20
 LEGEND = """
 **Figure 2. The pRF fits.** a, Visual areas (neuropythy atlas), polar angle and eccentricity of the pRF fit on the flattened
 cortex of one subject (sub-23; left hemisphere on the left; colour fades in from R² = .05 to .20). Left: the inflated
@@ -368,6 +369,9 @@ def main(cv_table, hrf_table, name='fig2_prf_fits', nearest_dir=NEAREST_DIR, fin
         LEGEND = LEGEND.rstrip() + (' b, c: pRFs of the mean fit over all runs (DoG with a flexible HRF per voxel, '
                                     'model 4), voxels with R² ≥ .1 inside the bar aperture.') + '\n'
     LEGEND = LEGEND.replace('(sub-23;', f'(sub-{SUBJECT:02d};')
+    if R2_RAMP:
+        LEGEND = LEGEND.replace('colour fades in from R² = .05 to .20',
+                                f'colour fades in from R² = {R2_RAMP[0]:.2f} to {R2_RAMP[1]:.2f}, shown only above R² = {R2_RAMP[0]:.2f}'.replace('0.', '.'))
     if ANGLE_PALETTE == 'neuropythy':
         LEGEND = LEGEND.replace('Polar-angle key: the visual\nfield, coloured as mapped on the contralateral hemisphere.',
                                 'Polar-angle key: the visual\nfield, coloured as mapped on the contralateral hemisphere (the symmetric '
@@ -419,9 +423,11 @@ if __name__ == '__main__':
     ap.add_argument('--nearest-dir', default='notes/data/event_deconv_nearest_final2_2026-11',
                     help='deconvolved search-onset responses by pRF distance from the nearest item (e)')
     ap.add_argument('--map-dir', default=str(MAP_DIR), help='flat-map renders (render_fig3_flat.py), e.g. notes/figures/fig1_r2low_palA')
+    ap.add_argument('--r2-ramp', type=float, nargs=2, default=None, help='legend only: the R² fade of the renders')
     ap.add_argument('--subject', type=int, default=23, help='participant of the maps in a')
     ap.add_argument('--angle-palette', choices=['hsv', 'hsv_even', 'neuropythy'], default='hsv', help='polar-angle key; match the renders')
     a = ap.parse_args()
     MAP_DIR = Path(a.map_dir)
     SUBJECT, ANGLE_PALETTE = a.subject, a.angle_palette
+    R2_RAMP = a.r2_ramp
     main(a.cv_table, a.hrf_table, a.name, a.nearest_dir, a.final_prfs)

@@ -1,0 +1,414 @@
+Numbers of updates 18 and 19 meant for the main text, with their source (repository branch paper-plan-2026-11).
+All n = 28. Values are as stored; round as in the manuscript. "P" = posterior probability of the sign.
+dS in percentage points of gain; target and distractor gains in %.
+
+Widths of the sustained field
+=============================
+Group width from the summed training-error profile (the 4.7 deg): 4.71 deg [3.96, 5.60] (bootstrap over participants)
+    file: notes/data/field_width_stats_u18_2026-12-09/group_profile_width.tsv
+    column/rows: field=sustained, unit=all areas; group_fwhm, boot_lo_fwhm, boot_hi_fwhm
+Median over all 241 fits: 4.5 deg [4.0, 4.9] (bootstrap 95% CI)
+    file: notes/data/field_width_stats_u18_2026-12-09/widths_by_area.tsv
+    column/rows: field=sustained, unit=all cells; median_fwhm, ci_lo_fwhm, ci_hi_fwhm
+Median of the participants' own widths: 4.5 deg [3.5, 5.2] (bootstrap 95% CI)
+    file: notes/data/field_width_stats_u18_2026-12-09/widths_by_area.tsv
+    column/rows: field=sustained, unit=participant medians (over areas); median_fwhm, ci_lo_fwhm, ci_hi_fwhm
+Sustained fits on a bound: 31 at 0.5 deg, 45 at 8 deg sigma (31.5%)
+    file: notes/data/field_width_stats_u18_2026-12-09/widths_by_area.tsv
+    column/rows: field=sustained, unit=all cells; n_low_bound, n_high_bound, pct_at_bound
+Hierarchical FWHM, (a) all fits, jackknife SE (update 18), all areas: 4.74 deg [4.13, 5.41]; share of peak at 5.7 deg 2.1% [0.3, 4.3]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=all areas; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Hierarchical FWHM, (a) all fits, jackknife SE (update 18), early: 5.42 deg [4.31, 6.56]; share of peak at 5.7 deg 5.3% [0.3, 11.8]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=early; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Hierarchical FWHM, (a) all fits, jackknife SE (update 18), dorsal: 4.37 deg [3.26, 5.74]; share of peak at 5.7 deg 1.5% [0.0, 5.4]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=dorsal; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Hierarchical FWHM, (a) all fits, jackknife SE (update 18), occipitotemporal: 4.50 deg [3.62, 5.40]; share of peak at 5.7 deg 1.6% [0.0, 4.2]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=occipitotemporal; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Hierarchical FWHM, (b) without the fits on a bound, all areas: 4.29 deg [3.89, 4.69]; share of peak at 5.7 deg 0.9% [0.2, 1.6]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=all areas; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Hierarchical FWHM, (b) without the fits on a bound, early: 4.24 deg [3.73, 4.81]; share of peak at 5.7 deg 0.8% [0.1, 1.9]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=early; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Hierarchical FWHM, (b) without the fits on a bound, dorsal: 4.65 deg [3.75, 5.51]; share of peak at 5.7 deg 2.0% [0.1, 4.9]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=dorsal; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Hierarchical FWHM, (b) without the fits on a bound, occipitotemporal: 4.18 deg [3.56, 4.75]; share of peak at 5.7 deg 0.7% [0.1, 1.8]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=occipitotemporal; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Hierarchical FWHM, (c) fits on a bound with SE = whole grid (4 log2 units), all areas: 4.35 deg [3.96, 4.74]; share of peak at 5.7 deg 1.0% [0.3, 1.8]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=all areas; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Hierarchical FWHM, (c) fits on a bound with SE = whole grid (4 log2 units), early: 4.34 deg [3.81, 4.89]; share of peak at 5.7 deg 1.0% [0.1, 2.2]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=early; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Hierarchical FWHM, (c) fits on a bound with SE = whole grid (4 log2 units), dorsal: 4.72 deg [3.84, 5.64]; share of peak at 5.7 deg 2.2% [0.1, 5.4]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=dorsal; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Hierarchical FWHM, (c) fits on a bound with SE = whole grid (4 log2 units), occipitotemporal: 4.19 deg [3.63, 4.77]; share of peak at 5.7 deg 0.8% [0.1, 1.8]
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_fwhm_bound_treatments.tsv
+    column/rows: variant, unit=occipitotemporal; fwhm_mean, fwhm_hdi_lo, fwhm_hdi_hi, share_of_peak_at_5p7_mean/_hdi_lo/_hdi_hi
+Pathway contrast (log2 FWHM), (a) all fits, jackknife SE (update 18), early - dorsal: +0.32 [-0.20, +0.82], P = 0.888
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_contrasts_bound_treatments.tsv
+    column/rows: level=contrast; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+Pathway contrast (log2 FWHM), (a) all fits, jackknife SE (update 18), early - occipitotemporal: +0.27 [-0.14, +0.67], P = 0.903
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_contrasts_bound_treatments.tsv
+    column/rows: level=contrast; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+Pathway contrast (log2 FWHM), (a) all fits, jackknife SE (update 18), dorsal - occipitotemporal: -0.05 [-0.53, +0.45], P = 0.575
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_contrasts_bound_treatments.tsv
+    column/rows: level=contrast; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+Pathway contrast (log2 FWHM), (b) without the fits on a bound, early - dorsal: -0.13 [-0.44, +0.20], P = 0.785
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_contrasts_bound_treatments.tsv
+    column/rows: level=contrast; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+Pathway contrast (log2 FWHM), (b) without the fits on a bound, early - occipitotemporal: +0.02 [-0.24, +0.30], P = 0.567
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_contrasts_bound_treatments.tsv
+    column/rows: level=contrast; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+Pathway contrast (log2 FWHM), (b) without the fits on a bound, dorsal - occipitotemporal: +0.15 [-0.17, +0.49], P = 0.820
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_contrasts_bound_treatments.tsv
+    column/rows: level=contrast; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+Pathway contrast (log2 FWHM), (c) fits on a bound with SE = whole grid (4 log2 units), early - dorsal: -0.12 [-0.44, +0.19], P = 0.766
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_contrasts_bound_treatments.tsv
+    column/rows: level=contrast; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+Pathway contrast (log2 FWHM), (c) fits on a bound with SE = whole grid (4 log2 units), early - occipitotemporal: +0.05 [-0.20, +0.32], P = 0.645
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_contrasts_bound_treatments.tsv
+    column/rows: level=contrast; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+Pathway contrast (log2 FWHM), (c) fits on a bound with SE = whole grid (4 log2 units), dorsal - occipitotemporal: +0.17 [-0.17, +0.49], P = 0.844
+    file: notes/data/field_width_stats_u18_2026-12-09/sustained_contrasts_bound_treatments.tsv
+    column/rows: level=contrast; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+Area-level posterior sustained FWHM used in Fig. 5a version B, V3: 5.1 deg [3.8, 6.7]
+    file: notes/data/field_width_stats_u18_2026-12-09/table_widths_u18.tsv
+    column/rows: field=sustained, unit=V3; post_fwhm, post_lo, post_hi
+Area-level posterior sustained FWHM used in Fig. 5a version B, V3AB: 4.0 deg [2.9, 5.8]
+    file: notes/data/field_width_stats_u18_2026-12-09/table_widths_u18.tsv
+    column/rows: field=sustained, unit=V3AB; post_fwhm, post_lo, post_hi
+Area-level posterior sustained FWHM used in Fig. 5a version B, hV4: 4.9 deg [3.5, 6.7]
+    file: notes/data/field_width_stats_u18_2026-12-09/table_widths_u18.tsv
+    column/rows: field=sustained, unit=hV4; post_fwhm, post_lo, post_hi
+
+Target and distractor gain go together (Fig. 5d)
+================================================
+DOG: across areas (nine area-level posterior means), Pearson r: +0.90 [+0.58, +0.98] (Fisher z 95% CI)
+    file: notes/data/target_vs_distractor_u18_2026-12-09/correlations.tsv
+    column/rows: family=dog, level, estimate; value, lo, hi, p, k_areas_positive
+DOG: across areas (nine area-level posterior means), Spearman rho: +0.73, p = 0.025
+    file: notes/data/target_vs_distractor_u18_2026-12-09/correlations.tsv
+    column/rows: family=dog, level, estimate; value, lo, hi, p, k_areas_positive
+DOG: across areas, posterior of Pearson r (draws paired), Pearson r: +0.69 [+0.39, +0.94] (95% HDI)
+    file: notes/data/target_vs_distractor_u18_2026-12-09/correlations.tsv
+    column/rows: family=dog, level, estimate; value, lo, hi, p, k_areas_positive
+DOG: within area, across participants: same fit, mean Spearman rho (Fisher z) over nine areas: +0.62 [+0.49, +0.73] (participant bootstrap 95% CI), positive in 9 of 9 areas
+    file: notes/data/target_vs_distractor_u18_2026-12-09/correlations.tsv
+    column/rows: family=dog, level, estimate; value, lo, hi, p, k_areas_positive
+DOG: within area, across participants: split half (target odd / distractor even and vice versa), mean Spearman rho (Fisher z) over nine areas: +0.47 [+0.37, +0.58] (participant bootstrap 95% CI), positive in 9 of 9 areas
+    file: notes/data/target_vs_distractor_u18_2026-12-09/correlations.tsv
+    column/rows: family=dog, level, estimate; value, lo, hi, p, k_areas_positive
+DN: across areas (nine area-level posterior means), Pearson r: +0.67 [+0.01, +0.92] (Fisher z 95% CI)
+    file: notes/data/target_vs_distractor_u18_2026-12-09/correlations.tsv
+    column/rows: family=dn, level, estimate; value, lo, hi, p, k_areas_positive
+DN: across areas (nine area-level posterior means), Spearman rho: +0.63, p = 0.067
+    file: notes/data/target_vs_distractor_u18_2026-12-09/correlations.tsv
+    column/rows: family=dn, level, estimate; value, lo, hi, p, k_areas_positive
+DN: across areas, posterior of Pearson r (draws paired), Pearson r: +0.39 [-0.17, +0.87] (95% HDI)
+    file: notes/data/target_vs_distractor_u18_2026-12-09/correlations.tsv
+    column/rows: family=dn, level, estimate; value, lo, hi, p, k_areas_positive
+DN: within area, across participants: same fit, mean Spearman rho (Fisher z) over nine areas: +0.44 [+0.31, +0.59] (participant bootstrap 95% CI), positive in 9 of 9 areas
+    file: notes/data/target_vs_distractor_u18_2026-12-09/correlations.tsv
+    column/rows: family=dn, level, estimate; value, lo, hi, p, k_areas_positive
+DN: within area, across participants: split half (target odd / distractor even and vice versa), mean Spearman rho (Fisher z) over nine areas: +0.34 [+0.20, +0.47] (participant bootstrap 95% CI), positive in 9 of 9 areas
+    file: notes/data/target_vs_distractor_u18_2026-12-09/correlations.tsv
+    column/rows: family=dn, level, estimate; value, lo, hi, p, k_areas_positive
+
+Gains inside and outside the aperture, V1-V3 (three-area hierarchical model; pathway "early")
+=============================================================================================
+(i) centre inside the aperture, dS: -6.7 [-12.0, -1.4], P = 0.991
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(i) centre inside the aperture, distractor: +1.8 [-4.8, +8.5], P = 0.693
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(i) centre inside the aperture, target: +1.6 [-6.9, +10.5], P = 0.623
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(ii) centre outside the aperture, dS: -2.4 [-4.4, -0.3], P = 0.987
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(ii) centre outside the aperture, distractor: -1.2 [-7.6, +4.8], P = 0.647
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(ii) centre outside the aperture, target: +12.3 [+1.1, +23.1], P = 0.989
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(iii) without small pRFs outside (FWHM < 1°), dS: -5.3 [-9.6, -1.1], P = 0.992
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(iii) without small pRFs outside (FWHM < 1°), distractor: +4.8 [-2.3, +11.6], P = 0.914
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(iii) without small pRFs outside (FWHM < 1°), target: +13.1 [+3.3, +23.3], P = 0.995
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(iv) without outside voxels near an item (joint fit), dS: -6.1 [-10.6, -1.3], P = 0.994
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(iv) without outside voxels near an item (joint fit), distractor: +3.5 [-3.3, +10.9], P = 0.845
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(iv) without outside voxels near an item (joint fit), target: +10.4 [-1.3, +22.4], P = 0.961
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(v) without outside voxels near an item (whole-brain fit), dS: -6.1 [-10.7, -1.6], P = 0.994
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(v) without outside voxels near an item (whole-brain fit), distractor: +3.0 [-3.8, +9.9], P = 0.816
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(v) without outside voxels near an item (whole-brain fit), target: +6.3 [-3.7, +16.3], P = 0.898
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(vi) without outside voxels near an item only with items in the stimulus, dS: -5.6 [-9.8, -1.4], P = 0.994
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(vi) without outside voxels near an item only with items in the stimulus, distractor: +4.3 [-2.8, +11.4], P = 0.886
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+(vi) without outside voxels near an item only with items in the stimulus, target: +13.3 [+3.6, +24.4], P = 0.994
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+all voxels, dS: -5.3 [-9.8, -1.4], P = 0.992
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+all voxels, distractor: +4.7 [-2.4, +11.3], P = 0.913
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+all voxels, target: +13.1 [+3.0, +22.9], P = 0.995
+    file: notes/data/aperture_checks_u19_2026-12-09/bayes_gains_by_subset.tsv
+    column/rows: level=group, unit=early, subset, question; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+Share of voxels, V1, inside aperture (< 3.17°): 85.8% (pooled); median R2 0.34; median FWHM 1.6 deg
+    file: notes/data/aperture_checks_u19_2026-12-09/eccentricity_bins.tsv
+    column/rows: roi, bin; share_pooled, median_r2, median_fwhm
+Share of voxels, V1, near the item ring (3.17-5°): 13.0% (pooled); median R2 0.24; median FWHM 1.9 deg
+    file: notes/data/aperture_checks_u19_2026-12-09/eccentricity_bins.tsv
+    column/rows: roi, bin; share_pooled, median_r2, median_fwhm
+Share of voxels, V1, beyond (≥ 5°): 1.2% (pooled); median R2 0.17; median FWHM 4.4 deg
+    file: notes/data/aperture_checks_u19_2026-12-09/eccentricity_bins.tsv
+    column/rows: roi, bin; share_pooled, median_r2, median_fwhm
+Share of voxels, V2, inside aperture (< 3.17°): 83.8% (pooled); median R2 0.31; median FWHM 1.6 deg
+    file: notes/data/aperture_checks_u19_2026-12-09/eccentricity_bins.tsv
+    column/rows: roi, bin; share_pooled, median_r2, median_fwhm
+Share of voxels, V2, near the item ring (3.17-5°): 13.8% (pooled); median R2 0.21; median FWHM 2.5 deg
+    file: notes/data/aperture_checks_u19_2026-12-09/eccentricity_bins.tsv
+    column/rows: roi, bin; share_pooled, median_r2, median_fwhm
+Share of voxels, V2, beyond (≥ 5°): 2.4% (pooled); median R2 0.17; median FWHM 5.2 deg
+    file: notes/data/aperture_checks_u19_2026-12-09/eccentricity_bins.tsv
+    column/rows: roi, bin; share_pooled, median_r2, median_fwhm
+Share of voxels, V3, inside aperture (< 3.17°): 86.3% (pooled); median R2 0.28; median FWHM 1.7 deg
+    file: notes/data/aperture_checks_u19_2026-12-09/eccentricity_bins.tsv
+    column/rows: roi, bin; share_pooled, median_r2, median_fwhm
+Share of voxels, V3, near the item ring (3.17-5°): 11.4% (pooled); median R2 0.20; median FWHM 3.4 deg
+    file: notes/data/aperture_checks_u19_2026-12-09/eccentricity_bins.tsv
+    column/rows: roi, bin; share_pooled, median_r2, median_fwhm
+Share of voxels, V3, beyond (≥ 5°): 2.3% (pooled); median R2 0.19; median FWHM 5.4 deg
+    file: notes/data/aperture_checks_u19_2026-12-09/eccentricity_bins.tsv
+    column/rows: roi, bin; share_pooled, median_r2, median_fwhm
+
+pRF centres outside the aperture within 1 deg of an item (vs rotation null)
+===========================================================================
+V1, initial pRF fit (bar + items at bar contrast): 32.1% vs chance 24.8% (95% upper 26.6%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V1; m4_obs, m4_chance, m4_chance_hi95
+V1, refit on the bar alone: 40.2% vs chance 41.8% (95% upper 44.2%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V1; m00_obs, m00_chance, m00_chance_hi95
+V1, bar + items, free weight: 53.3% vs chance 51.8% (95% upper 54.7%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V1; m0_obs, m0_chance, m0_chance_hi95
+V1, joint gain-field fit: 50.1% vs chance 50.1% (95% upper 52.5%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V1; joint_obs, joint_chance, joint_chance_hi95
+V2, initial pRF fit (bar + items at bar contrast): 47.3% vs chance 36.4% (95% upper 38.4%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V2; m4_obs, m4_chance, m4_chance_hi95
+V2, refit on the bar alone: 47.3% vs chance 44.4% (95% upper 46.5%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V2; m00_obs, m00_chance, m00_chance_hi95
+V2, bar + items, free weight: 56.1% vs chance 51.4% (95% upper 53.6%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V2; m0_obs, m0_chance, m0_chance_hi95
+V2, joint gain-field fit: 51.3% vs chance 47.3% (95% upper 49.8%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V2; joint_obs, joint_chance, joint_chance_hi95
+V3, initial pRF fit (bar + items at bar contrast): 47.7% vs chance 43.1% (95% upper 45.4%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V3; m4_obs, m4_chance, m4_chance_hi95
+V3, refit on the bar alone: 34.9% vs chance 38.7% (95% upper 40.7%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V3; m00_obs, m00_chance, m00_chance_hi95
+V3, bar + items, free weight: 48.1% vs chance 50.6% (95% upper 53.1%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V3; m0_obs, m0_chance, m0_chance_hi95
+V3, joint gain-field fit: 43.9% vs chance 46.3% (95% upper 49.0%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=V3; joint_obs, joint_chance, joint_chance_hi95
+all areas, initial pRF fit (bar + items at bar contrast): 47.0% vs chance 38.8% (95% upper 39.7%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=all areas; m4_obs, m4_chance, m4_chance_hi95
+all areas, refit on the bar alone: 33.6% vs chance 33.4% (95% upper 34.2%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=all areas; m00_obs, m00_chance, m00_chance_hi95
+all areas, bar + items, free weight: 45.7% vs chance 43.8% (95% upper 44.6%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=all areas; m0_obs, m0_chance, m0_chance_hi95
+all areas, joint gain-field fit: 43.2% vs chance 41.7% (95% upper 42.6%)
+    file: notes/data/aperture_checks_u19_2026-12-09/outside_aperture_near_item_vs_chance.tsv
+    column/rows: roi=all areas; joint_obs, joint_chance, joint_chance_hi95
+
+Fixed-width sensitivity (sustained FWHM fixed, all gains re-solved)
+===================================================================
+FWHM 2 deg, dS, all: -1.8 [-2.9, -0.7], P = 0.999
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 2 deg, dS, early: -3.1 [-5.0, -1.2], P = 0.999
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 2 deg, dS, dorsal: -1.0 [-2.5, +0.4], P = 0.922
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 2 deg, dS, occipitotemporal: -1.1 [-2.3, +0.0], P = 0.973
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 2 deg, distractor, all: +4.1 [+0.4, +8.0], P = 0.987
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 2 deg, distractor, early: +0.5 [-4.5, +5.4], P = 0.572
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 2 deg, distractor, dorsal: +5.6 [-0.0, +10.9], P = 0.977
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 2 deg, distractor, occipitotemporal: +6.2 [+2.2, +10.5], P = 0.999
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 2 deg, target, all: +23.1 [+14.7, +31.5], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 2 deg, target, early: +9.3 [-1.2, +18.5], P = 0.970
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 2 deg, target, dorsal: +30.6 [+18.5, +43.1], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 2 deg, target, occipitotemporal: +29.9 [+19.9, +40.1], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, dS, all: -2.2 [-3.4, -1.1], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, dS, early: -4.2 [-6.0, -2.4], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, dS, dorsal: -1.2 [-2.6, +0.2], P = 0.959
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, dS, occipitotemporal: -1.2 [-2.3, -0.1], P = 0.985
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, distractor, all: +4.1 [+0.4, +8.0], P = 0.985
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, distractor, early: +0.4 [-4.7, +5.3], P = 0.554
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, distractor, dorsal: +5.6 [+0.2, +10.9], P = 0.979
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, distractor, occipitotemporal: +6.2 [+2.1, +10.5], P = 0.999
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, target, all: +23.2 [+14.6, +31.4], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, target, early: +9.3 [-0.8, +18.8], P = 0.970
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, target, dorsal: +30.3 [+18.8, +42.4], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 3 deg, target, occipitotemporal: +30.0 [+20.4, +40.4], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, dS, all: -1.4 [-2.4, -0.5], P = 0.999
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, dS, early: -2.4 [-3.9, -0.9], P = 0.998
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, dS, dorsal: -1.0 [-2.2, +0.1], P = 0.964
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, dS, occipitotemporal: -0.9 [-1.8, +0.0], P = 0.978
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, distractor, all: +4.0 [+0.3, +7.9], P = 0.985
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, distractor, early: +0.2 [-4.6, +5.3], P = 0.527
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, distractor, dorsal: +5.6 [+0.4, +11.0], P = 0.983
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, distractor, occipitotemporal: +6.1 [+1.9, +10.2], P = 0.999
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, target, all: +23.1 [+15.0, +31.3], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, target, early: +9.3 [-0.2, +19.2], P = 0.972
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, target, dorsal: +30.2 [+18.2, +42.3], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 4.7 deg, target, occipitotemporal: +29.9 [+20.3, +40.0], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, dS, all: -1.1 [-1.9, -0.3], P = 0.996
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, dS, early: -1.7 [-3.0, -0.3], P = 0.993
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, dS, dorsal: -0.9 [-1.8, +0.2], P = 0.963
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, dS, occipitotemporal: -0.7 [-1.5, +0.1], P = 0.966
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, distractor, all: +4.0 [+0.5, +8.0], P = 0.985
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, distractor, early: +0.1 [-4.6, +5.3], P = 0.519
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, distractor, dorsal: +5.7 [+0.2, +10.9], P = 0.983
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, distractor, occipitotemporal: +6.0 [+1.9, +10.1], P = 0.998
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, target, all: +23.1 [+14.9, +32.0], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, target, early: +9.1 [-0.7, +18.8], P = 0.966
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, target, dorsal: +30.3 [+17.7, +42.0], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0
+FWHM 6 deg, target, occipitotemporal: +30.0 [+20.1, +40.2], P = 1.000
+    file: notes/data/field_width_stats_u18_2026-12-09/bayes_fixed_sustained_width.tsv
+    column/rows: level in (overall, group), fwhm, term, unit; mean, hdi_lo, hdi_hi, p_gt0, p_lt0

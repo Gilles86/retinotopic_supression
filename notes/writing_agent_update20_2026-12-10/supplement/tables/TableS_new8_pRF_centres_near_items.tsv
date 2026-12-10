@@ -1,0 +1,5 @@
+Area	Voxels	Initial pRF fit (bar + items at bar contrast)	Refit on the bar alone	Bar + items, free item weight	Joint gain-field fit
+V1	1404	32% (chance 25%)	40% (chance 42%)	53% (chance 52%)	50% (chance 50%)
+V2	1619	47% (chance 36%)	47% (chance 44%)	56% (chance 51%)	51% (chance 47%)
+V3	1278	48% (chance 43%)	35% (chance 39%)	48% (chance 51%)	44% (chance 46%)
+All areas	7411	47% (chance 39%)	34% (chance 33%)	46% (chance 44%)	43% (chance 42%)

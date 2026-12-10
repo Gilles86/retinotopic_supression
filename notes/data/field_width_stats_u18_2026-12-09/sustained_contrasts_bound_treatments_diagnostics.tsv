@@ -1,0 +1,4 @@
+question	variant	n_obs	n_subjects	divergences	rhat_max	ess_bulk_min	ess_tail_min	ppc_obs_coverage95	ppc_area_means_inside	n_areas
+x	(a) all fits, jackknife SE (update 18)	241	28	0	1.01	937.0	1045.0	0.991701244813278	9	9
+x	(b) without the fits on a bound	165	28	0	1.0	1074.0	1162.0	0.9818181818181818	9	9
+x	(c) fits on a bound with SE = whole grid (4 log2 units)	241	28	0	1.0	1202.0	1347.0	0.9875518672199171	9	9
