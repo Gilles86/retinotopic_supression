@@ -155,14 +155,16 @@ def angle_unit(theta):
     return np.mod(np.pi / 2 - theta, 2 * np.pi) / (2 * np.pi)
 
 
-def clean_angle_rgb(s, cx, border, cmap):
+def clean_angle_rgb(s, cx, border, cmap, unit=None, r2_min=None):
     import cortex
     from retsupp.visualize.pycortex import render_fig1_prf as r1
+    unit = unit or angle_unit
+    r2_min = R2_CLEAN if r2_min is None else r2_min
     vals, keep = [], []
     for H in 'LR':
         r2, ecc, th = gii(s, 'r2', H), gii(s, 'ecc', H), gii(s, 'theta', H)
-        vals.append(angle_unit(np.nan_to_num(th)))
-        keep.append(np.nan_to_num(r2) >= R2_CLEAN)
+        vals.append(unit(np.nan_to_num(th)))
+        keep.append(np.nan_to_num(r2) >= r2_min)
         keep[-1] &= np.nan_to_num(ecc, nan=99) <= r1.ECC_MAX_SHOWN
     v, k = np.concatenate(vals), np.concatenate(keep)
     curv = cortex.db.get_surfinfo(cx, smooth=r1.CURV['smooth']).data
@@ -192,25 +194,61 @@ def cmd_participant(a):
     s, cx = a.subject, f'retsupp.sub-{a.subject:02d}'
     border = flat_border(s, cx)
     xlim, ylim = crop_box(s, cx, 12.)
+    npy = a.neuropythy
     cmap = lab_wheel()
+    r2_clean = .15 if npy else R2_CLEAN
     r2_fn = MAP_DIR / f'sub-{s:02d}_r2_flat.png'
-    clean_fn = MAP_DIR / f'sub-{s:02d}_angle_clean_flat.png'
+    clean_fn = MAP_DIR / f'sub-{s:02d}_angle_clean{"_neuropythy_r15" if npy else ""}_flat.png'
     if not r2_fn.exists():
         flat_png(r1.vertex_rgb(s, cx, 'r2', border), cx, r2_fn, xlim, ylim)
+    if npy:
+        from retsupp.visualize.pycortex.polar_angle_wheel import PALETTES, mirror_unit
+        cmap = PALETTES['neuropythy']
     if not clean_fn.exists():
-        flat_png(clean_angle_rgb(s, cx, border, cmap), cx, clean_fn, xlim, ylim)
+        flat_png(clean_angle_rgb(s, cx, border, cmap, unit=mirror_unit if npy else None, r2_min=r2_clean), cx,
+                 clean_fn, xlim, ylim)
+    src = {p: MAP_DIR for p in ('areas', 'r2', 'ecc', 'angle')}
+    if npy:   # eccentricity and polar angle exactly as Fig. 2a (neuropythy colours, colour from R² = .15 to .20)
+        src.update(ecc=Path('notes/figures/fig2_maps_neuropythy_r215'), angle=Path('notes/figures/fig2_maps_neuropythy_r215'))
     panels = [('areas', 'Visual areas'), ('r2', 'Variance explained (R²)'), ('ecc', 'Eccentricity'),
-              ('angle', 'Polar angle (as Fig. 2a)'), ('angle_clean', f'Polar angle, R² ≥ {R2_CLEAN:.2f}, cyclic map')]
+              ('angle', 'Polar angle (as Fig. 2a)'),
+              ('angle_clean_neuropythy_r15' if npy else 'angle_clean',
+               f'Polar angle, R² ≥ {r2_clean:.2f}' + ('' if npy else ', cyclic map'))]
     fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.6))
     for ax, (p, lab) in zip(axes.ravel(), panels):
-        ax.imshow(Image.open(MAP_DIR / f'sub-{s:02d}_{p}_flat.png'))
+        ax.imshow(Image.open(src.get(p, MAP_DIR) / f'sub-{s:02d}_{p}_flat.png'))
         ax.set_title(lab, fontsize=7.5)
         ax.axis('off')
     # keys: R² ramp, eccentricity, the cyclic wheel
     key = axes[1, 2]
     key.axis('off')
-    w = key.inset_axes([.05, .25, .5, .5], projection='polar')
+    if npy:
+        from retsupp.visualize.pycortex.polar_angle_wheel import key_disk
+        kd = key.inset_axes([.08, .2, .42, .56])
+        key_disk(kd, cmap)
+        kd.set_xlim(-1.5, 1.5)
+        kd.set_ylim(-1.5, 1.5)
+        kd.set_aspect('equal')
+        kd.axis('off')
+        for t in kd.texts:
+            t.set_fontsize(6)
+        kd.set_title('Polar-angle key', fontsize=6.5)
+    w = key.inset_axes([.05, .25, .5, .5], projection='polar') if not npy else None
     th = np.linspace(0, 2 * np.pi, 361)
+    if npy:
+        pass
+    else:
+        _polar_key(w, th, cmap)
+    for ax, (cm, lo, hi, lab) in zip([key.inset_axes([.62, .62, .36, .06]), key.inset_axes([.62, .3, .36, .06])],
+                                     [('inferno', 0, .6, 'R²'), ('nipy_spectral', 0, 4, 'Eccentricity (°)')]):
+        ax.imshow(np.linspace(0, 1, 256)[None], aspect='auto', cmap=cm, extent=[lo, hi, 0, 1])
+        ax.set_yticks([])
+        ax.tick_params(labelsize=5.5, length=2)
+        ax.set_title(lab, fontsize=6)
+    _finish(fig, s, npy, r2_clean)
+
+
+def _polar_key(w, th, cmap):
     rr = np.linspace(.55, 1, 2)
     T, R = np.meshgrid(th, rr)
     w.pcolormesh(T, R, angle_unit(T), cmap=cmap, shading='auto', vmin=0, vmax=1)
@@ -220,15 +258,13 @@ def cmd_participant(a):
     w.set_xticklabels(['Right', 'Upper', 'Left', 'Lower'], fontsize=6)
     w.spines['polar'].set_visible(False)
     w.set_title('Polar-angle key (cyclic map)', fontsize=6.5, pad=10)
-    for ax, (cm, lo, hi, lab) in zip([key.inset_axes([.62, .62, .36, .06]), key.inset_axes([.62, .3, .36, .06])],
-                                     [('inferno', 0, .6, 'R²'), ('nipy_spectral', 0, 4, 'Eccentricity (°)')]):
-        ax.imshow(np.linspace(0, 1, 256)[None], aspect='auto', cmap=cm, extent=[lo, hi, 0, 1])
-        ax.set_yticks([])
-        ax.tick_params(labelsize=5.5, length=2)
-        ax.set_title(lab, fontsize=6)
+
+
+def _finish(fig, s, npy, r2_clean):
+    import matplotlib.pyplot as plt  # noqa: F401
     fig.suptitle(f'Sub-{s:02d}: pRF maps on the flattened occipital cortex', fontsize=8.5)
     fig.tight_layout()
-    name = f'figS_prf_maps_sub-{s:02d}_2026-12-09'
+    name = f'figS_prf_maps_sub-{s:02d}_2026-12-09' + ('_neuropythy_r215' if npy else '')
     fig.savefig(FIG_DIR / f'{name}.pdf', dpi=300)
     fig.savefig(FIG_DIR / f'{name}.png', dpi=200)
     t = pd.read_csv(SCORES, sep='\t').set_index('subject')
@@ -239,10 +275,15 @@ def cmd_participant(a):
         f"stimulus (the fit shown in Fig. 2a), sampled onto the participant's cortical surface and shown on the "
         f"flattened occipital cortex (left hemisphere on the left; white lines, the borders of the visual areas from the "
         f"neuropythy atlas). Visual areas: V1-V3 blues, dorsal greens, occipitotemporal warm hues. R²: variance "
-        f"explained (0 to .6). Eccentricity and polar angle as in Fig. 2a: colour fades in from R² = .05 to .20 and is "
-        f"shown up to 5° eccentricity. Bottom middle: the same polar angle without the fade, shown only where R² ≥ "
-        f"{R2_CLEAN:.2f}, on a cyclic map of constant CIELAB lightness (L = 66; chroma 62, clipped to the screen gamut, so hue steps are close to but not exactly uniform) that covers the whole visual field, so "
-        f"the two hemispheres take different halves of the wheel (key). This participant was chosen as the best of "
+        + (f"explained (0 to .6). Eccentricity and polar angle as in Fig. 2a: neuropythy's symmetric polar-angle colours "
+           f"(dark blue, upper vertical meridian; dark green, horizontal meridian; dark red, lower vertical meridian; key), "
+           f"colour fading in from R² = .15 to .20, shown up to 5° eccentricity. Bottom middle: the same polar angle "
+           f"without the fade, shown only where R² ≥ .15. " if npy else
+           (f"explained (0 to .6). Eccentricity and polar angle as in Fig. 2a: colour fades in from R² = .05 to .20 and is "
+            f"shown up to 5° eccentricity. Bottom middle: the same polar angle without the fade, shown only where R² ≥ "
+            f"{R2_CLEAN:.2f}, on a cyclic map of constant CIELAB lightness (L = 66; chroma 62, clipped to the screen gamut, so hue steps are close to but not exactly uniform) that covers the whole visual field, so "
+            f"the two hemispheres take different halves of the wheel (key). "))
+        + f"This participant was chosen as the best of "
         f"{len(t)} by a combined rank over V1-V3 inside the bar aperture: {100 * r.coverage:.0f}% of vertices with R² ≥ "
         f".10, median R² {r.median_r2:.2f}, median deviation of the pRF polar angle from the atlas angle "
         f"{r.angle_err:.0f}°, {100 * r.contra:.0f}% of pRF centres in the contralateral hemifield "
@@ -258,5 +299,7 @@ if __name__ == '__main__':
     p.add_argument('--subjects', type=int, nargs='+', required=True)
     p = sp.add_parser('participant')
     p.add_argument('subject', type=int)
+    p.add_argument('--neuropythy', action='store_true', help='eccentricity and polar angle as Fig. 2a in neuropythy '
+                   'colours with colour from R² = .15 (update 22)')
     a = ap.parse_args()
     {'score': cmd_score, 'pdf': cmd_pdf, 'participant': cmd_participant}[a.cmd](a)

@@ -23,7 +23,12 @@ AREAS = ['V1', 'V2', 'V3', 'V3AB', 'IPS', 'hV4', 'VO', 'LO', 'TO']
 SRC = {'DoG': Path('notes/data/gain_meta_zs_dog_2026-11-25'), 'DN': Path('notes/data/gain_meta_zs_dn_2026-11-26')}
 PAIRS = [('dS', 'target'), ('dS', 'distractor'), ('target', 'distractor')]
 OUT = Path('notes/data/gain_correlations_2026-12-10')
-RNG = np.random.default_rng(0)
+SEED, N_BOOT, MIN_AREAS = 0, 2000, 5   # every bootstrap interval: a fresh generator with this seed, N_BOOT resamples;
+# within-participant correlations over participants with at least MIN_AREAS areas (update 22)
+
+
+def rng():
+    return np.random.default_rng(SEED)
 
 
 def fisher_ci(r, n):
@@ -72,8 +77,9 @@ def main():
                 per = within_area(p, x, y, version)
                 m = np.tanh(np.mean(np.arctanh(list(per.values()))))
                 boot = []
-                for _ in range(2000):
-                    ss = RNG.choice(subs, len(subs))
+                R = rng()
+                for _ in range(N_BOOT):
+                    ss = R.choice(subs, len(subs))
                     # resample participants with replacement (duplicates kept by index repetition)
                     vals = []
                     for roi in AREAS:
@@ -90,10 +96,10 @@ def main():
                                  per_area='; '.join(f'{k} {v:+.2f}' for k, v in per.items())))
             o = []
             for s, g in q.groupby(level=0):
-                if len(g) >= 5:
+                if len(g) >= MIN_AREAS:
                     o.append(split_rho(g, x, y))
             o = np.array(o)
-            bm = [np.median(RNG.choice(o, len(o))) for _ in range(5000)]
+            bm = [np.median(R.choice(o, len(o))) for R in [rng()] for _ in range(N_BOOT)]
             rows.append(dict(pRF=fam, pair=pair, level='within participants, across areas (split half)',
                              estimate='median Spearman rho over participants', value=np.median(o),
                              lo=np.percentile(bm, 2.5), hi=np.percentile(bm, 97.5), ci='bootstrap 95% CI', n=len(o),
@@ -167,8 +173,9 @@ def controls():
                 per = {roi: split_partial(g, x, y, covs) for roi, g in w.groupby('roi')}
                 m = np.tanh(np.mean(np.arctanh(list(per.values()))))
                 boot = []
-                for _ in range(1000):
-                    ss = RNG.choice(subs, len(subs))
+                R = rng()
+                for _ in range(N_BOOT):
+                    ss = R.choice(subs, len(subs))
                     vals = []
                     for roi, g in w.groupby('roi'):
                         gg = g.set_index('subject').loc[[s for s in ss if s in set(g.subject)]].reset_index()
@@ -178,8 +185,8 @@ def controls():
                 rows.append(dict(pRF=fam, pair=pair, level='within areas, across participants (split half)',
                                  controlled_for=cname, value=m, lo=lo, hi=hi,
                                  k_areas_negative=int(sum(v < 0 for v in per.values()))))
-                o = np.array([split_partial(g, x, y, covs) for s, g in w.groupby('subject') if len(g) >= 7])
-                bm = [np.median(RNG.choice(o, len(o))) for _ in range(5000)]
+                o = np.array([split_partial(g, x, y, covs) for s, g in w.groupby('subject') if len(g) >= MIN_AREAS])
+                bm = [np.median(R.choice(o, len(o))) for R in [rng()] for _ in range(N_BOOT)]
                 rows.append(dict(pRF=fam, pair=pair, level='within participants, across areas (split half)',
                                  controlled_for=cname, value=np.median(o), lo=np.percentile(bm, 2.5),
                                  hi=np.percentile(bm, 97.5), p=stats.wilcoxon(o).pvalue,
@@ -220,14 +227,15 @@ def dn_controls(n_boot=1000):
                     per = {roi: split_partial(g, x, y, covs) for roi, g in w.groupby('roi')}
                     m = np.tanh(np.mean(np.arctanh(list(per.values()))))
                     boot = []
-                    for _ in range(n_boot):
-                        ss = RNG.choice(subs, len(subs))
+                    R = rng()
+                    for _ in range(N_BOOT):
+                        ss = R.choice(subs, len(subs))
                         vals = [split_partial(g.set_index('subject').loc[[s for s in ss if s in set(g.subject)]]
                                               .reset_index(), x, y, covs) for _, g in w.groupby('roi')]
                         boot.append(np.tanh(np.nanmean(np.arctanh(np.clip(vals, -.999, .999)))))
                     lo, hi = np.nanpercentile(boot, [2.5, 97.5])
-                    o = np.array([split_partial(g, x, y, covs) for _, g in w.groupby('subject') if len(g) >= 7])
-                    bm = [np.median(RNG.choice(o, len(o))) for _ in range(5000)]
+                    o = np.array([split_partial(g, x, y, covs) for _, g in w.groupby('subject') if len(g) >= MIN_AREAS])
+                    bm = [np.median(R.choice(o, len(o))) for R in [rng()] for _ in range(N_BOOT)]
                     r = dict(gains_from=fam, dn_params_from=which, pair=f'{x} vs {y}', controlled_for=cname,
                              within_areas=m, wa_lo=lo, wa_hi=hi, k_areas_negative=int(sum(v < 0 for v in per.values())),
                              within_participants=np.median(o), wp_lo=np.percentile(bm, 2.5),
@@ -268,20 +276,21 @@ def cell_table():
     return w.merge(pd.DataFrame(out), on=['subject', 'roi'])
 
 
-def corr_row(w, x, y, covs, n_boot=1000, min_areas=7):
+def corr_row(w, x, y, covs, min_areas=MIN_AREAS):
     subs = sorted(w.subject.unique())
     per = {roi: split_partial(g, x, y, covs) for roi, g in w.groupby('roi')}
     m = np.tanh(np.nanmean(np.arctanh(list(per.values()))))
     boot = []
-    for _ in range(n_boot):
-        ss = RNG.choice(subs, len(subs))
+    R = rng()
+    for _ in range(N_BOOT):
+        ss = R.choice(subs, len(subs))
         vals = [split_partial(g.set_index('subject').loc[[s for s in ss if s in set(g.subject)]].reset_index(), x, y, covs)
                 for _, g in w.groupby('roi')]
         boot.append(np.tanh(np.nanmean(np.arctanh(np.clip(vals, -.999, .999)))))
     lo, hi = np.nanpercentile(boot, [2.5, 97.5])
     o = np.array([split_partial(g, x, y, covs) for _, g in w.groupby('subject') if len(g) >= min_areas])
     o = o[np.isfinite(o)]
-    bm = [np.median(RNG.choice(o, len(o))) for _ in range(5000)]
+    bm = [np.median(R.choice(o, len(o))) for R in [rng()] for _ in range(N_BOOT)]
     return dict(within_areas=m, wa_lo=lo, wa_hi=hi, k_areas_same_sign=int(sum(np.sign(v) == np.sign(m) for v in per.values())),
                 within_participants=np.median(o), wp_lo=np.percentile(bm, 2.5), wp_hi=np.percentile(bm, 97.5),
                 wp_p=stats.wilcoxon(o).pvalue, n_cells=len(w), n_participants_wp=len(o),
@@ -315,7 +324,7 @@ def checks():
                   f"| wp {r['within_participants']:+.2f} [{r['wp_lo']:+.2f}, {r['wp_hi']:+.2f}] p={r['wp_p']:.3f}", flush=True)
         for cname, keep in [('sustained width not on a bound', ~w.sus_bound),
                             ('neither width on a bound', ~(w.sus_bound | w.dyn_bound))]:
-            r = dict(pair=f'{x} vs {y}', cells=cname, controlled_for='none', **corr_row(w[keep], x, y, [], min_areas=5))
+            r = dict(pair=f'{x} vs {y}', cells=cname, controlled_for='none', **corr_row(w[keep], x, y, []))
             rows.append(r)
             print(r['pair'], cname, r['n_cells'], f"{r['within_areas']:+.2f} [{r['wa_lo']:+.2f}, {r['wa_hi']:+.2f}] "
                   f"| wp {r['within_participants']:+.2f} [{r['wp_lo']:+.2f}, {r['wp_hi']:+.2f}] p={r['wp_p']:.3f}", flush=True)
