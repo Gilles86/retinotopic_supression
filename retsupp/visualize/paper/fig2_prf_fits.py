@@ -33,6 +33,8 @@ from retsupp.visualize.paper.plot_fig1 import COVER_FINAL_TSV, COVER_TSV, SIGMA_
 TABLES = {'cover': COVER_TSV, 'sigma': SIGMA_TSV}   # --final-prfs: the final joint-HRF fold fits
 
 MAP_DIR = Path('notes/figures/fig1_r2low')
+ANGLE_PALETTE = 'hsv'   # 'hsv_even': the same hues, re-spaced to even colour steps per quadrant (render with the same)
+SUBJECT = 23
 LEGEND = """
 **Figure 2. The pRF fits.** a, Visual areas (neuropythy atlas), polar angle and eccentricity of the pRF fit on the flattened
 cortex of one subject (sub-23; left hemisphere on the left; colour fades in from R² = .05 to .20). Left: the inflated
@@ -68,7 +70,11 @@ def angle_key(ax_l, ax_r):
         else:
             u = (np.mod(th + np.pi, 2 * np.pi) - .25 * np.pi) / (1.5 * np.pi)
             v = 1. - u
-        rgba = mpl.colormaps['hsv'](np.clip(v, 0, 1))
+        if ANGLE_PALETTE == 'hsv_even':
+            from retsupp.visualize.pycortex.polar_angle_wheel import hsv_even, mirror_unit
+            rgba = hsv_even()(mirror_unit(th))
+        else:
+            rgba = mpl.colormaps['hsv'](np.clip(v, 0, 1))
         rgba[..., 3] = ((np.hypot(x, y) <= 1) & (u >= 0) & (u <= 1)).astype(float)
         ax.imshow(rgba, extent=(-1, 1, -1, 1), origin='lower')
         ax.plot([-1, 1], [0, 0], color='.6', lw=.4)
@@ -108,7 +114,8 @@ def _text_color(c):
     return tuple(.6 * v for v in mpl.colors.to_rgb(c)) if _light(c) else c
 
 
-def panel_flat_window(fig, gs, subject=23):
+def panel_flat_window(fig, gs, subject=None):
+    subject = subject or SUBJECT
     """Where the flat maps come from: the inflated surface with the flat-map window outlined, lateral and medial."""
     sub = gs.subgridspec(2, 1, hspace=.25)
     axes = []
@@ -120,7 +127,8 @@ def panel_flat_window(fig, gs, subject=23):
     return axes[0]
 
 
-def panel_maps(fig, gs, subject=23, view='flat'):
+def panel_maps(fig, gs, subject=None, view='flat'):
+    subject = subject or SUBJECT
     sub = gs.subgridspec(1, 3, wspace=.03)
     axes = []
     for j, (p, title) in enumerate([('areas', 'Visual areas'), ('angle', 'Polar angle'), ('ecc', 'Eccentricity')]):
@@ -359,6 +367,11 @@ def main(cv_table, hrf_table, name='fig2_prf_fits', nearest_dir=NEAREST_DIR, fin
     else:
         LEGEND = LEGEND.rstrip() + (' b, c: pRFs of the mean fit over all runs (DoG with a flexible HRF per voxel, '
                                     'model 4), voxels with R² ≥ .1 inside the bar aperture.') + '\n'
+    LEGEND = LEGEND.replace('(sub-23;', f'(sub-{SUBJECT:02d};')
+    if ANGLE_PALETTE == 'hsv_even':
+        LEGEND = LEGEND.replace('Polar-angle key: the visual\nfield, coloured as mapped on the contralateral hemisphere.',
+                                'Polar-angle key: the visual\nfield, coloured as mapped on the contralateral hemisphere (yellow, upper vertical meridian; cyan, '
+                                'horizontal; magenta, lower; hues spaced so that equal angles are equal colour steps).')
     d, base = gain_r2(cv_table, hrf_table)
     fig = plt.figure(figsize=(DOUBLE, 7.1))
     top = fig.add_gridspec(1, 2, width_ratios=[.27, 1], left=.01, right=.99, top=0.965, bottom=0.665, wspace=.03)
@@ -401,6 +414,9 @@ if __name__ == '__main__':
     ap.add_argument('--nearest-dir', default='notes/data/event_deconv_nearest_final2_2026-11',
                     help='deconvolved search-onset responses by pRF distance from the nearest item (e)')
     ap.add_argument('--map-dir', default=str(MAP_DIR), help='flat-map renders (render_fig3_flat.py), e.g. notes/figures/fig1_r2low_palA')
+    ap.add_argument('--subject', type=int, default=23, help='participant of the maps in a')
+    ap.add_argument('--angle-palette', choices=['hsv', 'hsv_even'], default='hsv', help='polar-angle key; match the renders')
     a = ap.parse_args()
     MAP_DIR = Path(a.map_dir)
+    SUBJECT, ANGLE_PALETTE = a.subject, a.angle_palette
     main(a.cv_table, a.hrf_table, a.name, a.nearest_dir, a.final_prfs)

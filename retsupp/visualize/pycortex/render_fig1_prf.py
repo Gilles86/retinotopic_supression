@@ -37,6 +37,7 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 R2_RAMP = (.05, .20)         # R² -> opacity of the colour over the curvature
 ECC_MAX_SHOWN = 5.0          # stimulus grid radius
 CURV = dict(brightness=.55, contrast=.17, smooth=20)
+ANGLE_PALETTE = 'hsv'       # 'hsv_even': same hues, even colour steps per quadrant (polar_angle_wheel.hsv_even)
 PANELS = {'angle': ('hsv', 0, 1), 'ecc': ('nipy_spectral', 0, 4),
           'sd': ('nipy_spectral', 0, 3), 'r2': ('inferno', 0, .6),
           'srf_size': ('nipy_spectral', 1, 8)}
@@ -168,7 +169,10 @@ def vertex_rgb(subject, cx_subject, par, border):
     values, r2s, eccs, valid = [], [], [], []
     for hemi in 'LR':
         r2, ecc = gii(subject, 'r2', hemi), gii(subject, 'ecc', hemi)
-        if par == 'angle':
+        if par == 'angle' and ANGLE_PALETTE == 'hsv_even':
+            from retsupp.visualize.pycortex.polar_angle_wheel import mirror_unit
+            v = mirror_unit(np.nan_to_num(gii(subject, 'theta', hemi)))
+        elif par == 'angle':
             v = theta_value(gii(subject, 'theta', hemi), hemi)
         elif par == 'r2':
             v = r2 / hi
@@ -183,7 +187,11 @@ def vertex_rgb(subject, cx_subject, par, border):
         r2s.append(r2)
         eccs.append(ecc)
     v, r2, ecc = (np.nan_to_num(np.concatenate(x)) for x in (values, r2s, eccs))
-    rgb = mpl.colormaps[cmap](np.clip(v, 0, 1))[:, :3]
+    if par == 'angle' and ANGLE_PALETTE == 'hsv_even':
+        from retsupp.visualize.pycortex.polar_angle_wheel import hsv_even
+        rgb = hsv_even()(np.clip(v, 0, 1))[:, :3]
+    else:
+        rgb = mpl.colormaps[cmap](np.clip(v, 0, 1))[:, :3]
     alpha = np.clip((r2 - R2_RAMP[0]) / (R2_RAMP[1] - R2_RAMP[0]), 0, 1)
     if par != 'r2':
         alpha = alpha * (ecc <= ECC_MAX_SHOWN)
