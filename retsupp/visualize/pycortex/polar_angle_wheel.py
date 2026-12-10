@@ -1,0 +1,120 @@
+"""Polar-angle flat map with a mirror-symmetric colour wheel and a key disk.
+
+The Fig. 2a map uses matplotlib's ``hsv`` over two thirds of the hue circle per hemifield: upper vertical meridian
+yellow, horizontal cyan, lower magenta. hsv is perceptually uneven, and its green plateau covers the whole upper
+quadrant from about 10° to 60° above the horizontal, so upper-field V1 looks uniformly green. Here each hemifield is
+coloured by its angle from the upper to the lower vertical meridian (mirror-symmetric: the same colour for a point and
+its mirror image across the vertical meridian) on seven anchors 30° apart: red (upper vertical meridian), orange, gold,
+green (horizontal meridian), teal, blue, purple (lower vertical meridian). The R² fade and the eccentricity limit are as
+in Fig. 2a. Output: the flat map of both hemispheres, a zoom on V1-V3, and a figure with the key disk.
+
+    PYTHONPATH=. ~/mambaforge/envs/pycortex2/bin/python retsupp/visualize/pycortex/polar_angle_wheel.py 3
+"""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.colors import LinearSegmentedColormap
+
+ANCHORS = ['#D7191C', '#F07A1A', '#E3B505', '#3BA33B', '#17A2A0', '#2C6FD1', '#7B3FB0']
+WHEEL = LinearSegmentedColormap.from_list('mirror_wheel', ANCHORS, N=256)
+MAP_DIR = Path('notes/figures/polar_angle_candidates_2026-12-09')
+FIG_DIR = Path('notes/figures/paper_2026-11')
+
+
+def mirror_unit(theta):
+    """atan2(y, x) -> [0, 1]: 0 upper vertical meridian, .5 horizontal meridian (either side), 1 lower vertical."""
+    return (np.pi / 2 - np.arctan2(np.sin(theta), np.abs(np.cos(theta)))) / np.pi
+
+
+def angle_rgb(s, cx, border):
+    import cortex
+    from retsupp.visualize.pycortex import render_fig1_prf as r1
+    vals, r2s, eccs = [], [], []
+    for H in 'LR':
+        vals.append(mirror_unit(np.nan_to_num(r1.gii(s, 'theta', H))))
+        r2s.append(np.nan_to_num(r1.gii(s, 'r2', H)))
+        eccs.append(np.nan_to_num(r1.gii(s, 'ecc', H), nan=99))
+    v, r2, ecc = (np.concatenate(x) for x in (vals, r2s, eccs))
+    alpha = np.clip((r2 - r1.R2_RAMP[0]) / (r1.R2_RAMP[1] - r1.R2_RAMP[0]), 0, 1) * (ecc <= r1.ECC_MAX_SHOWN)
+    curv = cortex.db.get_surfinfo(cx, smooth=r1.CURV['smooth']).data
+    grey = (curv > 0) * r1.CURV['contrast'] + r1.CURV['brightness']
+    out = alpha[:, None] * WHEEL(v)[:, :3] + (1 - alpha[:, None]) * grey[:, None]
+    out[border] = 1.
+    return (out * 255).astype(np.uint8)
+
+
+def zoom_box(s, cx, pad=6.):
+    """Window around V1-V3 vertices inside the mapped field (eccentricity < 5°), both hemispheres."""
+    import cortex
+    from retsupp.visualize.pycortex import render_fig1_prf as r1
+    va = r1.read_varea(s)
+    ecc = np.concatenate([np.nan_to_num(r1.gii(s, 'ecc', H), nan=99) for H in 'LR'])
+    r2 = np.concatenate([np.nan_to_num(r1.gii(s, 'r2', H)) for H in 'LR'])
+    pts, _ = cortex.db.get_surf(cx, 'flat', merge=True, nudge=True)
+    keep = np.isin(va, [1, 2, 3]) & (ecc < r1.ECC_MAX_SHOWN) & (r2 > .1)
+    x, y = pts[keep, 0], pts[keep, 1]
+    return ((np.percentile(x, 1) - pad, np.percentile(x, 99) + pad),
+            (np.percentile(y, 1) - pad, np.percentile(y, 99) + pad))
+
+
+def key_disk(ax):
+    n = 401
+    g = np.linspace(-1, 1, n)
+    x, y = np.meshgrid(g, g)
+    rgba = WHEEL(mirror_unit(np.arctan2(y, x)))
+    rgba[..., 3] = (np.hypot(x, y) <= 1).astype(float)
+    ax.imshow(rgba, extent=(-1, 1, -1, 1), origin='lower', interpolation='bilinear')
+    ax.plot([-1, 1], [0, 0], color='w', lw=.6)
+    ax.plot([0, 0], [-1, 1], color='w', lw=.6)
+    ax.add_patch(plt.Circle((0, 0), 1, fill=False, lw=.6, color='.3'))
+    kw = dict(fontsize=7.5, color='#1F2933', ha='center')
+    ax.text(0, 1.12, 'Upper', va='bottom', **kw)
+    ax.text(0, -1.12, 'Lower', va='top', **kw)
+    ax.text(-1.12, 0, 'Left', va='center', **{**kw, 'ha': 'right'})
+    ax.text(1.12, 0, 'Right', va='center', **{**kw, 'ha': 'left'})
+    ax.set_xlim(-1.6, 1.6)
+    ax.set_ylim(-1.5, 1.5)
+    ax.set_aspect('equal')
+    ax.set_axis_off()
+
+
+def main(s):
+    from PIL import Image
+    from retsupp.visualize.pycortex.polar_angle_candidates import flat_png
+    from retsupp.visualize.pycortex.render_fig3_flat import crop_box, flat_border
+    cx = f'retsupp.sub-{s:02d}'
+    border = flat_border(s, cx)
+    rgb = angle_rgb(s, cx, border)
+    full_fn, zoom_fn = MAP_DIR / f'sub-{s:02d}_angle_wheel_flat.png', MAP_DIR / f'sub-{s:02d}_angle_wheel_zoom.png'
+    flat_png(rgb, cx, full_fn, *crop_box(s, cx, 12.))
+    flat_png(rgb, cx, zoom_fn, *zoom_box(s, cx))
+    fig = plt.figure(figsize=(7.09, 3.0))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1, 1.35, .62], wspace=.04)
+    for j, (fn, lab) in enumerate([(full_fn, 'Occipital cortex'), (zoom_fn, 'V1–V3, enlarged')]):
+        ax = fig.add_subplot(gs[j])
+        ax.imshow(Image.open(fn))
+        ax.set_title(lab, fontsize=7.5, color='#1F2933')
+        ax.set_axis_off()
+    key_disk(fig.add_subplot(gs[2]))
+    fig.text(.01, .97, f'Sub-{s:02d}: polar angle', fontsize=8, color='#1F2933', va='top')
+    out = FIG_DIR / f'figS_polar_angle_wheel_sub-{s:02d}_2026-12-10'
+    for ext in ('pdf', 'png'):
+        fig.savefig(f'{out}.{ext}', dpi=300, bbox_inches='tight')
+    Path(f'{out}.md').write_text(
+        f'**Polar angle of the pRF fit, sub-{s:02d}.** Flattened occipital cortex (left hemisphere on the left); white '
+        'lines, neuropythy area borders. Colour: the pRF centre\'s polar angle, mirror-symmetric about the vertical '
+        'meridian (key: red, upper vertical meridian; green, horizontal meridian; purple, lower vertical meridian; a '
+        'point and its mirror image share a colour, so the key reads the same for both hemispheres). Colour fades in '
+        'from R² = .05 to .20 and is shown up to 5° eccentricity, as in Fig. 2a. DoG pRF with a flexible HRF per '
+        'voxel, all runs (as Fig. 2a). Right panel, V1–V3 enlarged.\n')
+    print('wrote', out)
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('subject', type=int)
+    main(ap.parse_args().subject)
