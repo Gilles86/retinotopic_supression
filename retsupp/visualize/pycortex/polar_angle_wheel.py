@@ -21,6 +21,39 @@ from matplotlib.colors import LinearSegmentedColormap
 
 ANCHORS = ['#D7191C', '#F07A1A', '#E3B505', '#3BA33B', '#17A2A0', '#2C6FD1', '#7B3FB0']
 WHEEL = LinearSegmentedColormap.from_list('mirror_wheel', ANCHORS, N=256)
+
+
+def _oklab(rgb):
+    lin = np.where(rgb <= .04045, rgb / 12.92, ((rgb + .055) / 1.055) ** 2.4)
+    M1 = np.array([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566],
+                   [.0883024619, .2817188376, .6299787005]])
+    M2 = np.array([[.2104542553, .7936177850, -.0040720468], [1.9779984951, -2.4285922050, .4505937099],
+                   [.0259040371, .7827717662, -.8086757660]])
+    return np.cbrt(lin @ M1.T) @ M2.T
+
+
+def hsv_even(n=256, lo=1 / 6, hi=5 / 6, sat=.85, val=.95):
+    """Fig. 2a's hsv stretch (yellow, upper vertical meridian; cyan, horizontal; magenta, lower), re-spaced within each
+    quadrant so that equal steps in angle are equal steps in perceived colour (cumulative Oklab distance), slightly desaturated.
+
+    hsv runs through its hues at uneven perceptual speed: the stretch from yellow-green to green-cyan barely changes
+    colour, so the upper quadrant looks uniformly green. Re-spacing keeps the hues and the meridian colours."""
+    from matplotlib.colors import ListedColormap, hsv_to_rgb
+    cols = []
+    for a, b in ((lo, .5), (.5, hi)):          # each quadrant on its own, so the meridians keep their colours
+        h = np.linspace(a, b, 2001)
+        rgb = hsv_to_rgb(np.stack([h, np.full_like(h, sat), np.full_like(h, val)], 1))
+        lab = _oklab(rgb)
+        d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(lab, axis=0), axis=1))])
+        pos = np.interp(np.linspace(0, d[-1], n // 2), d, np.arange(len(h)))
+        cols.append(rgb[np.round(pos).astype(int)])
+    return ListedColormap(np.concatenate(cols), name='hsv_even')
+
+
+KEY_TEXT = {'wheel': 'red, upper vertical meridian; green, horizontal meridian; purple, lower vertical meridian',
+            'hsv_even': 'the colours of Fig. 2a, yellow at the upper vertical meridian, cyan at the horizontal meridian, '
+                        'magenta at the lower vertical meridian, re-spaced so that equal angles are equal colour steps'}
+PALETTES = {'wheel': WHEEL, 'hsv_even': hsv_even()}
 MAP_DIR = Path('notes/figures/polar_angle_candidates_2026-12-09')
 FIG_DIR = Path('notes/figures/paper_2026-11')
 
@@ -30,7 +63,7 @@ def mirror_unit(theta):
     return (np.pi / 2 - np.arctan2(np.sin(theta), np.abs(np.cos(theta)))) / np.pi
 
 
-def angle_rgb(s, cx, border):
+def angle_rgb(s, cx, border, cmap=WHEEL):
     import cortex
     from retsupp.visualize.pycortex import render_fig1_prf as r1
     vals, r2s, eccs = [], [], []
@@ -42,7 +75,7 @@ def angle_rgb(s, cx, border):
     alpha = np.clip((r2 - r1.R2_RAMP[0]) / (r1.R2_RAMP[1] - r1.R2_RAMP[0]), 0, 1) * (ecc <= r1.ECC_MAX_SHOWN)
     curv = cortex.db.get_surfinfo(cx, smooth=r1.CURV['smooth']).data
     grey = (curv > 0) * r1.CURV['contrast'] + r1.CURV['brightness']
-    out = alpha[:, None] * WHEEL(v)[:, :3] + (1 - alpha[:, None]) * grey[:, None]
+    out = alpha[:, None] * cmap(v)[:, :3] + (1 - alpha[:, None]) * grey[:, None]
     out[border] = 1.
     return (out * 255).astype(np.uint8)
 
@@ -61,11 +94,11 @@ def zoom_box(s, cx, pad=6.):
             (np.percentile(y, 1) - pad, np.percentile(y, 99) + pad))
 
 
-def key_disk(ax):
+def key_disk(ax, cmap=WHEEL):
     n = 401
     g = np.linspace(-1, 1, n)
     x, y = np.meshgrid(g, g)
-    rgba = WHEEL(mirror_unit(np.arctan2(y, x)))
+    rgba = cmap(mirror_unit(np.arctan2(y, x)))
     rgba[..., 3] = (np.hypot(x, y) <= 1).astype(float)
     ax.imshow(rgba, extent=(-1, 1, -1, 1), origin='lower', interpolation='bilinear')
     ax.plot([-1, 1], [0, 0], color='w', lw=.6)
@@ -82,14 +115,16 @@ def key_disk(ax):
     ax.set_axis_off()
 
 
-def main(s):
+def main(s, palette='wheel'):
+    cmap = PALETTES[palette]
+    tag = '' if palette == 'wheel' else f'_{palette}'
     from PIL import Image
     from retsupp.visualize.pycortex.polar_angle_candidates import flat_png
     from retsupp.visualize.pycortex.render_fig3_flat import crop_box, flat_border
     cx = f'retsupp.sub-{s:02d}'
     border = flat_border(s, cx)
-    rgb = angle_rgb(s, cx, border)
-    full_fn, zoom_fn = MAP_DIR / f'sub-{s:02d}_angle_wheel_flat.png', MAP_DIR / f'sub-{s:02d}_angle_wheel_zoom.png'
+    rgb = angle_rgb(s, cx, border, cmap)
+    full_fn, zoom_fn = MAP_DIR / f'sub-{s:02d}_angle_wheel{tag}_flat.png', MAP_DIR / f'sub-{s:02d}_angle_wheel{tag}_zoom.png'
     flat_png(rgb, cx, full_fn, *crop_box(s, cx, 12.))
     flat_png(rgb, cx, zoom_fn, *zoom_box(s, cx))
     fig = plt.figure(figsize=(7.09, 3.0))
@@ -99,15 +134,15 @@ def main(s):
         ax.imshow(Image.open(fn))
         ax.set_title(lab, fontsize=7.5, color='#1F2933')
         ax.set_axis_off()
-    key_disk(fig.add_subplot(gs[2]))
+    key_disk(fig.add_subplot(gs[2]), cmap)
     fig.text(.01, .97, f'Sub-{s:02d}: polar angle', fontsize=8, color='#1F2933', va='top')
-    out = FIG_DIR / f'figS_polar_angle_wheel_sub-{s:02d}_2026-12-10'
+    out = FIG_DIR / f'figS_polar_angle_wheel{tag}_sub-{s:02d}_2026-12-10'
     for ext in ('pdf', 'png'):
         fig.savefig(f'{out}.{ext}', dpi=300, bbox_inches='tight')
     Path(f'{out}.md').write_text(
         f'**Polar angle of the pRF fit, sub-{s:02d}.** Flattened occipital cortex (left hemisphere on the left); white '
         'lines, neuropythy area borders. Colour: the pRF centre\'s polar angle, mirror-symmetric about the vertical '
-        'meridian (key: red, upper vertical meridian; green, horizontal meridian; purple, lower vertical meridian; a '
+        'meridian (key: ' + KEY_TEXT[palette] + '; a '
         'point and its mirror image share a colour, so the key reads the same for both hemispheres). Colour fades in '
         'from R² = .05 to .20 and is shown up to 5° eccentricity, as in Fig. 2a. DoG pRF with a flexible HRF per '
         'voxel, all runs (as Fig. 2a). Right panel, V1–V3 enlarged.\n')
@@ -117,4 +152,6 @@ def main(s):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('subject', type=int)
-    main(ap.parse_args().subject)
+    ap.add_argument('--palette', choices=list(PALETTES), default='wheel')
+    a = ap.parse_args()
+    main(a.subject, a.palette)
