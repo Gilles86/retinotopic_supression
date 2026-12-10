@@ -1427,6 +1427,32 @@ def search_figure_v2(p, n, suffix, name='figS_gain_field_map_search_v2', dd=None
     print('\n'.join(values))
 
 
+def scale_text_and_markers(ts, ms):
+    """Enlarge all text and markers by fixed factors without touching the layout (figure size, axes positions)."""
+    import matplotlib.axes
+    import matplotlib.lines
+    import matplotlib.text
+    set_fs = matplotlib.text.Text.set_fontsize
+
+    def fontsize(self, fs):
+        if isinstance(fs, (int, float)):
+            fs = fs * ts
+        elif fs is not None:
+            from matplotlib.font_manager import FontProperties
+            fs = FontProperties(size=fs).get_size_in_points() * ts
+        return set_fs(self, fs)
+    matplotlib.text.Text.set_fontsize = fontsize
+    matplotlib.text.Text.set_size = fontsize
+    set_ms = matplotlib.lines.Line2D.set_markersize
+    matplotlib.lines.Line2D.set_markersize = lambda self, sz: set_ms(self, None if sz is None else sz * ms)
+    scatter = matplotlib.axes.Axes.scatter
+
+    def scatter_scaled(self, *args, s=None, **kw):
+        s = (plt.rcParams['lines.markersize'] ** 2 if s is None else np.asarray(s)) * ms ** 2
+        return scatter(self, *args, s=s, **kw)
+    matplotlib.axes.Axes.scatter = scatter_scaled
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--gain-table', default='notes/data/gain_field_parameters_final2_2026-11.tsv')
@@ -1463,7 +1489,11 @@ if __name__ == '__main__':
     ap.add_argument('--sustained-width-table', default=None, help='sustained display width of the maps: the area-level '
                     'posterior FWHM (column post_fwhm, field sustained) of this field_width_stats table instead of the '
                     'median among reliable fits')
+    ap.add_argument('--text-scale', type=float, default=1.0, help='multiply every font size (layout unchanged)')
+    ap.add_argument('--marker-scale', type=float, default=1.0, help='multiply marker sizes (diameter)')
     a = ap.parse_args()
+    if a.text_scale != 1 or a.marker_scale != 1:
+        scale_text_and_markers(a.text_scale, a.marker_scale)
     TD_SCATTER, SUS_WIDTH_TABLE = a.td_scatter, a.sustained_width_table
     AREA_OWN = a.area_own
     if a.trend:   # † for .95 < P(sign) <= .975 (q = 2(1 − P) in [.05, .10)), as Fig. 6
