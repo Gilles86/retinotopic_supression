@@ -197,6 +197,54 @@ def controls():
     return res
 
 
+def dn_controls(n_boot=1000):
+    """Same split-half correlations, as partial correlations controlling for the DN pRF parameters per participant x
+    area (log10 medians over voxels, notes/data/dn_params_vs_gains_2026-12-03): from the DN pRF fit without gain
+    fields ('nogain', independent of the gain estimates) and from the joint DN gain-field fit ('joint')."""
+    src = Path('notes/data/dn_params_vs_gains_2026-12-03')
+    sets = {'b/d': ['b/d'], 'b and d': ['b', 'd'], 'b, d, b/a, d/a, size': ['b', 'd', 'b/a', 'd/a', 'sd']}
+    rows = []
+    for fam, gsrc in SRC.items():
+        d = pd.read_csv(gsrc / 'estimates.tsv', sep='\t')
+        d = d[~d.subject.isin([1, 2])]
+        w0 = d.pivot_table(index=['subject', 'roi'], columns='term', values=['y_odd', 'y_even']).dropna()
+        w0.columns = [f'{t}_{v[2:]}' for v, t in w0.columns]
+        for which in ('nogain', 'joint'):
+            dn = pd.read_csv(src / f'cells_{which}.tsv', sep='\t').drop(columns='n_vox')
+            w = w0.reset_index().merge(dn, on=['subject', 'roi']).dropna()
+            subs = sorted(w.subject.unique())
+            for x, y in PAIRS[:2]:
+                for cname, covs in [('none', [])] + list(sets.items()):
+                    per = {roi: split_partial(g, x, y, covs) for roi, g in w.groupby('roi')}
+                    m = np.tanh(np.mean(np.arctanh(list(per.values()))))
+                    boot = []
+                    for _ in range(n_boot):
+                        ss = RNG.choice(subs, len(subs))
+                        vals = [split_partial(g.set_index('subject').loc[[s for s in ss if s in set(g.subject)]]
+                                              .reset_index(), x, y, covs) for _, g in w.groupby('roi')]
+                        boot.append(np.tanh(np.nanmean(np.arctanh(np.clip(vals, -.999, .999)))))
+                    lo, hi = np.nanpercentile(boot, [2.5, 97.5])
+                    o = np.array([split_partial(g, x, y, covs) for _, g in w.groupby('subject') if len(g) >= 7])
+                    bm = [np.median(RNG.choice(o, len(o))) for _ in range(5000)]
+                    r = dict(gains_from=fam, dn_params_from=which, pair=f'{x} vs {y}', controlled_for=cname,
+                             within_areas=m, wa_lo=lo, wa_hi=hi, k_areas_negative=int(sum(v < 0 for v in per.values())),
+                             within_participants=np.median(o), wp_lo=np.percentile(bm, 2.5),
+                             wp_hi=np.percentile(bm, 97.5), wp_p=stats.wilcoxon(o).pvalue,
+                             k_participants_negative=int((o < 0).sum()), n_cells=len(w))
+                    rows.append(r)
+                    print(f"{fam} gains, DN {which}, {x} vs {y}, ctrl {cname}: within areas {m:+.2f} [{lo:+.2f}, {hi:+.2f}] "
+                          f"({r['k_areas_negative']}/9 neg) | within participants {r['within_participants']:+.2f} "
+                          f"[{r['wp_lo']:+.2f}, {r['wp_hi']:+.2f}] p={r['wp_p']:.3f}", flush=True)
+    res = pd.DataFrame(rows)
+    res.to_csv(OUT / 'gain_correlations_dn_controlled.tsv', sep='\t', index=False)
+    return res
+
+
 if __name__ == '__main__':
     import sys
-    controls() if 'controls' in sys.argv[1:] else main()
+    if 'dn' in sys.argv[1:]:
+        dn_controls()
+    elif 'controls' in sys.argv[1:]:
+        controls()
+    else:
+        main()

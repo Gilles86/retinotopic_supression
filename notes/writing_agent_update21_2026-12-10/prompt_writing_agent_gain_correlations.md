@@ -67,3 +67,24 @@ the fitted item weight, the median pRF amplitude, their product, and the median 
 
 Please do not call these tests pre-specified. If a figure is wanted, it would be a supplementary scatter like Fig. 5d
 (dS against target and dS against distractor, participants within area); ask and I will make it.
+
+Addendum: control for the DN normalization parameters
+File: `notes/data/gain_correlations_2026-12-10/gain_correlations_dn_controlled.tsv` (attached).
+
+The same split-half correlations were repeated as partial correlations controlling, per participant × area, for the DN pRF
+parameters (log10 medians over voxels: b, d, b/d, b/a, d/a and pRF size). These come from the DN pRF fit without gain
+fields, which is independent of the gain estimates; the DN parameters of the joint DN gain-field fit give the same picture.
+
+| Within areas, across participants | dS vs target (DoG) | dS vs distractor (DoG) | dS vs distractor (DN gains) |
+|---|---|---|---|
+| No control | −.23 [−.33, −.13] | −.22 [−.33, −.11] | −.28 [−.38, −.17] |
+| b/d | −.21 [−.32, −.11] | −.21 [−.33, −.10] | −.27 [−.37, −.17] |
+| b and d | −.23 [−.33, −.10] | −.21 [−.32, −.09] | −.26 [−.37, −.16] |
+| b, d, b/a, d/a, size | −.25 [−.37, −.12] | −.23 [−.36, −.12] | −.25 [−.38, −.13] |
+
+Within participants (across the nine areas), controlling for b/d gives −.30 (target, p < .001) and −.28 (distractor,
+p < .001). With all five DN parameters controlled the within-participant estimates become unstable: nine areas, five
+covariates, three degrees of freedom left. Do not report those; report the within-area rows.
+
+The relation therefore does not come from how strongly a participant's or area's voxels are normalized. Suggested
+addition to the paragraph above: "…, nor by the normalization parameters of the DN pRF model (partial ρ −.21 to −.25)."
