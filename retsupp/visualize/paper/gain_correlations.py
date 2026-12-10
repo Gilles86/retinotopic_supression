@@ -133,6 +133,8 @@ def cell_scale(root='/data/ds-retsupp/derivatives/per_voxel_gain_stats_zs_lm_202
 
 def partial_rho(x, y, Z):
     """Spearman partial correlation: Pearson of the residuals of rank(x), rank(y) on the ranks of the columns of Z."""
+    if len(x) < (0 if Z is None else Z.shape[1]) + 4:
+        return np.nan
     rx, ry = stats.rankdata(x), stats.rankdata(y)
     if Z is None or Z.shape[1] == 0:
         return stats.pearsonr(rx, ry).statistic
@@ -240,9 +242,109 @@ def dn_controls(n_boot=1000):
     return res
 
 
+def cell_table():
+    """Per participant x area (DoG main fit): split-half gains, the four scale measures, the fitted sustained and
+    transient widths (FWHM, log2), whether either ended on a bound (sigma 0.5 or 8 deg), and the share of the fit's voxels
+    with a pRF centre outside the bar aperture (eccentricity > 3.17 deg, joint-fit pRFs)."""
+    import glob
+    d = pd.read_csv(SRC['DoG'] / 'estimates.tsv', sep='\t')
+    d = d[~d.subject.isin([1, 2])]
+    w = d.pivot_table(index=['subject', 'roi'], columns='term', values=['y', 'y_odd', 'y_even']).dropna()
+    w.columns = [f'{t}_{v[2:]}' if v != 'y' else t for v, t in w.columns]
+    g = pd.read_csv('notes/data/gain_field_parameters_zs_lm_2026-11-13.tsv', sep='\t')
+    g = g[(g.family == 'dog') & (g.model == 'm5_TDS_dS_zs')].set_index(['subject', 'roi'])
+    fw = 2 * np.sqrt(2 * np.log(2))
+    w['log2_sus_fwhm'] = np.log2(fw * g.sigma_AF)
+    w['log2_dyn_fwhm'] = np.log2(fw * g.sigma_dyn)
+    bound = lambda v: (v < 0.5 * 1.01) | (v > 8 / 1.01)
+    w['sus_bound'], w['dyn_bound'] = bound(g.sigma_AF), bound(g.sigma_dyn)
+    out = []
+    for f in sorted(glob.glob('/data/ds-retsupp/derivatives/per_voxel_gain_stats_zs_lm_2026-12-09/sub-*/*_pervoxel.npz')):
+        z = np.load(f, allow_pickle=True)
+        cols = list(z['prf_cols'])
+        x, y = z['prf_joint'][:, cols.index('x')], z['prf_joint'][:, cols.index('y')]
+        out.append(dict(subject=int(z['subject']), roi=str(z['roi']), outside_share=float((np.hypot(x, y) > 3.17).mean())))
+    w = w.reset_index().merge(pd.read_csv(OUT / 'cell_scale.tsv', sep='\t'), on=['subject', 'roi'])
+    return w.merge(pd.DataFrame(out), on=['subject', 'roi'])
+
+
+def corr_row(w, x, y, covs, n_boot=1000, min_areas=7):
+    subs = sorted(w.subject.unique())
+    per = {roi: split_partial(g, x, y, covs) for roi, g in w.groupby('roi')}
+    m = np.tanh(np.nanmean(np.arctanh(list(per.values()))))
+    boot = []
+    for _ in range(n_boot):
+        ss = RNG.choice(subs, len(subs))
+        vals = [split_partial(g.set_index('subject').loc[[s for s in ss if s in set(g.subject)]].reset_index(), x, y, covs)
+                for _, g in w.groupby('roi')]
+        boot.append(np.tanh(np.nanmean(np.arctanh(np.clip(vals, -.999, .999)))))
+    lo, hi = np.nanpercentile(boot, [2.5, 97.5])
+    o = np.array([split_partial(g, x, y, covs) for _, g in w.groupby('subject') if len(g) >= min_areas])
+    o = o[np.isfinite(o)]
+    bm = [np.median(RNG.choice(o, len(o))) for _ in range(5000)]
+    return dict(within_areas=m, wa_lo=lo, wa_hi=hi, k_areas_same_sign=int(sum(np.sign(v) == np.sign(m) for v in per.values())),
+                within_participants=np.median(o), wp_lo=np.percentile(bm, 2.5), wp_hi=np.percentile(bm, 97.5),
+                wp_p=stats.wilcoxon(o).pvalue, n_cells=len(w), n_participants_wp=len(o),
+                wp_residual_df=9 - 2 - len(covs))
+
+
+def checks():
+    """Update 21, item 3: width covariates (a), fits with a width on a bound left out (b), target vs distractor with
+    the scale measures and the outside-aperture share, and across areas without V1 and V2 (d)."""
+    w = cell_table()
+    w.to_csv(OUT / 'cells_u21.tsv', sep='\t', index=False)
+    four = ['item_scale', 'amplitude', 'item_drive', 'r2']
+    sets = {
+        ('dS', 'target'): [('none', []), ('sustained width', ['log2_sus_fwhm']), ('transient width', ['log2_dyn_fwhm']),
+                           ('both widths', ['log2_sus_fwhm', 'log2_dyn_fwhm']), ('four measures', four),
+                           ('four measures + sustained width', four + ['log2_sus_fwhm']),
+                           ('four measures + transient width', four + ['log2_dyn_fwhm']),
+                           ('four measures + both widths', four + ['log2_sus_fwhm', 'log2_dyn_fwhm'])],
+    }
+    sets[('dS', 'distractor')] = sets[('dS', 'target')]
+    sets[('target', 'distractor')] = ([('none', [])] + [(c, [c]) for c in four] + [('four measures', four),
+                                       ('outside-aperture share', ['outside_share']),
+                                       ('four measures + outside-aperture share', four + ['outside_share']),
+                                       ('both widths', ['log2_sus_fwhm', 'log2_dyn_fwhm'])])
+    rows = []
+    for (x, y), cs in sets.items():
+        for cname, covs in cs:
+            r = dict(pair=f'{x} vs {y}', cells='all', controlled_for=cname, **corr_row(w, x, y, covs))
+            rows.append(r)
+            print(r['pair'], cname, f"{r['within_areas']:+.2f} [{r['wa_lo']:+.2f}, {r['wa_hi']:+.2f}] "
+                  f"| wp {r['within_participants']:+.2f} [{r['wp_lo']:+.2f}, {r['wp_hi']:+.2f}] p={r['wp_p']:.3f}", flush=True)
+        for cname, keep in [('sustained width not on a bound', ~w.sus_bound),
+                            ('neither width on a bound', ~(w.sus_bound | w.dyn_bound))]:
+            r = dict(pair=f'{x} vs {y}', cells=cname, controlled_for='none', **corr_row(w[keep], x, y, [], min_areas=5))
+            rows.append(r)
+            print(r['pair'], cname, r['n_cells'], f"{r['within_areas']:+.2f} [{r['wa_lo']:+.2f}, {r['wa_hi']:+.2f}] "
+                  f"| wp {r['within_participants']:+.2f} [{r['wp_lo']:+.2f}, {r['wp_hi']:+.2f}] p={r['wp_p']:.3f}", flush=True)
+    res = pd.DataFrame(rows)
+    res.to_csv(OUT / 'gain_correlations_checks_u21.tsv', sep='\t', index=False)
+    # across areas, target vs distractor, with and without V1 and V2
+    ar = []
+    for fam, src in SRC.items():
+        b = pd.read_csv(src / 'bayes.tsv', sep='\t')
+        b = b[(b.variant == 't') & (b.level == 'area')].pivot(index='unit', columns='question', values='mean')
+        for lab, areas in [('nine areas', AREAS), ('without V1 and V2', [a for a in AREAS if a not in ('V1', 'V2')])]:
+            for x, y in PAIRS:
+                r = stats.pearsonr(b.loc[areas, x], b.loc[areas, y]).statistic
+                lo, hi = fisher_ci(r, len(areas))
+                sp = stats.spearmanr(b.loc[areas, x], b.loc[areas, y])
+                ar.append(dict(pRF=fam, pair=f'{x} vs {y}', areas=lab, n=len(areas), pearson_r=r, lo=lo, hi=hi,
+                               spearman_rho=sp.statistic, spearman_p=sp.pvalue))
+    ar = pd.DataFrame(ar)
+    ar.to_csv(OUT / 'across_areas_u21.tsv', sep='\t', index=False)
+    print(ar.round(3).to_string())
+    print('bound cells:', int(w.sus_bound.sum()), 'sustained,', int(w.dyn_bound.sum()), 'transient,',
+          int((w.sus_bound | w.dyn_bound).sum()), 'either, of', len(w))
+
+
 if __name__ == '__main__':
     import sys
-    if 'dn' in sys.argv[1:]:
+    if 'checks' in sys.argv[1:]:
+        checks()
+    elif 'dn' in sys.argv[1:]:
         dn_controls()
     elif 'controls' in sys.argv[1:]:
         controls()

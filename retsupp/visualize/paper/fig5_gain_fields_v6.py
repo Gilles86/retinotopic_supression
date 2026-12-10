@@ -63,6 +63,8 @@ TGT, DIS = 'opp', 'left'          # target opposite HP; distractor at the LP loc
 ZERO_SUM = False   # --zero-sum: draw the sustained field as zero-sum (LP = -dS/4, HP = 3/4 dS) of the dS drawn
 AREA_OWN = False
 TARGET_YLIM = (-25, 85)   # --target-ylim: panel b's y range (%) with --bayes-dir
+TD_SINGLE = False  # --td-single: panel d as one split-half scatter (update 21)
+B_TITLE_AXES = False  # --b-title-axes: panel b titled by its axes, without counting areas
 TD_SCATTER = None  # --td-scatter: panel d, target against distractor gain (target_vs_distractor output folder)
 SUS_WIDTH_TABLE = None   # --sustained-width-table: sustained display widths from the hierarchical width model
 HP_ANGLE = 0.      # --hp-angle: where HP is drawn, degrees clockwise from the top (45: upper right, a real search position)
@@ -704,8 +706,11 @@ def main(gain_table, conditional_table, slope_table, sigma_table, suffix, per_ar
         t_rois = area_only_credible(B, 'target')   # credible gains, not losses
     t_where = (' in every area' if len(t_rois) == 9 else ' beyond V1' if set(t_rois) == set(ROI_ORDER) - {'V1'}
                else f' in {len(t_rois)} of 9 areas')
-    row(fig, yb, 'b', [('Gain at the ', FG), ('target', TARGET), (t_where, FG),
-                       (', at the ', FG), ('distractor', DISTRACTOR), (d_where, FG)], [], x_let=.02, x_title=.2)
+    b_title = ([('Gain at the ', FG), ('target', TARGET), (' and at the ', FG), ('distractor', DISTRACTOR)]
+               if B_TITLE_AXES else
+               [('Gain at the ', FG), ('target', TARGET), (t_where, FG), (', at the ', FG), ('distractor', DISTRACTOR),
+                (d_where, FG)])
+    row(fig, yb, 'b', b_title, [], x_let=.02, x_title=.2)
     LX, RX, PW = .55, 4.05, 2.95
     bh_ = bh if compact else 1.18
     gb = .42 if compact else .48
@@ -752,7 +757,30 @@ def main(gain_table, conditional_table, slope_table, sigma_table, suffix, per_ar
     else:
         F.dot_panel(ax, [(cond, 'dS', HP, None)], (-.12, .06), 'Gain, HP − LP')
         ax.set_yticks([-.1, 0, .05])
-    if TD_SCATTER:      # d: target against distractor gain, per participant × area and per area
+    if TD_SINGLE:       # d: one panel, split-half participant × area estimates and the area means on top
+        from retsupp.visualize.paper.gain_relations import area_key, relation_panel
+        from retsupp.visualize.paper.paper_style import offset_spines
+        yd = y2 + .62 + ch + .55
+        row(fig, Y(yd), 'd', [('Participants with a larger ', FG), ('target', TARGET),
+                              (' gain have a larger ', FG), ('distractor', DISTRACTOR), (' gain', FG)], [],
+            x_let=.02, x_title=.2)
+        axd = at(LX, Y(yd + .3 + TDH), 3.9, TDH)
+        relation_panel(axd, 'dog', 'target', 'distractor', dot_s=4.5, mean_ms=3.0, lims=((-40, 120), (-30, 50)))
+        axd.set_xticks([-40, 0, 40, 80, 120])
+        c = pd.read_csv('notes/data/gain_correlations_2026-12-10/gain_correlations.tsv', sep='\t')
+        rw = c[(c.pRF == 'DoG') & (c.pair == 'target vs distractor')
+               & c.level.str.contains(r'within areas, across participants \(split')].iloc[0]
+        f2 = lambda v: (f'{v:+.3f}' if abs(v) < .005 else f'{v:+.2f}').replace('-', '−').replace('+0.', '+.').replace('−0.', '−.')
+        axd.text(.02, .98, f'Within areas ρ = {f2(rw.value).lstrip("+")} [{f2(rw.lo)}, {f2(rw.hi)}]',
+                 transform=axd.transAxes, va='top', fontsize=6.5,
+                 bbox=dict(fc='w', ec='none', alpha=.85, pad=1.5), zorder=6)
+        offset_spines(axd)
+        from retsupp.visualize.paper.paper_style import ROI_GROUPS
+        for k, (gname, rois) in enumerate(ROI_GROUPS):
+            fig.text((LX + 3.9 + .5) / W, Y(yd + .6 + .45 * k) / H, gname, fontsize=6.5, color='.4', va='center')
+            area_key(fig, LX + 3.9 + .4, Y(yd + .78 + .45 * k), fontsize=6.5, groups=[('', rois)])
+        TD = (c, rw)
+    elif TD_SCATTER:      # d: target against distractor gain, per participant × area and per area
         from retsupp.visualize.paper.target_vs_distractor import scatter_panel
         from retsupp.visualize.paper.paper_style import offset_spines
         yd = y2 + .62 + ch + .55
@@ -893,7 +921,9 @@ def main(gain_table, conditional_table, slope_table, sigma_table, suffix, per_ar
         leg = bayes_legend(legend, B, n)
         if SUS_WIDTH_TABLE:
             leg = sustained_width_legend(leg, p)
-        if TD_SCATTER:
+        if TD_SINGLE:
+            leg = td_single_legend(leg, TD, n)
+        elif TD_SCATTER:
             leg = td_legend(leg, TD, n)
         save(fig, f'fig5_gain_fields_{layout}_abc' + suffix + '_bayes', leg)
         plt.close(fig_d)
@@ -1076,7 +1106,7 @@ def td_legend(legend, TD, n):
     ra, rw, c, dmax = TD
     sp = c[c.level.str.startswith('across areas (nine') & (c.estimate == 'Spearman rho')].iloc[0]
     rp = c[c.level.str.startswith('across areas, posterior')].iloc[0]
-    f2 = lambda v: f'{v:+.2f}'.replace('-', '−').replace('+0.', '+.').replace('−0.', '−.')
+    f2 = lambda v: (f'{v:+.3f}' if abs(v) < .005 else f'{v:+.2f}').replace('-', '−').replace('+0.', '+.').replace('−0.', '−.')
     per = rw.per_area.replace('+0.', '+.').replace('-0.', '−.')
     txt = (f" d, Target gain (x) against distractor gain (y), the gains of panel b. Small dots, participant × area "
            f"estimates of the joint fit (triangles, beyond the axis); large points and bars, the area-level posterior "
@@ -1091,6 +1121,26 @@ def td_legend(legend, TD, n):
            f"runs paired with the distractor gain from the even runs and vice versa, so that the estimation errors of "
            f"the two gains are independent, ρ = {f2(rw.value)} [{f2(rw.lo)}, {f2(rw.hi)}] (participant bootstrap 95% "
            f"CI), positive in all {int(rw.k_areas_positive)} areas ({per}); n = {n}.")
+    return legend.rstrip() + txt
+
+
+def td_single_legend(legend, TD, n):
+    """--td-single: the legend of the one-panel d, appended."""
+    c, rw = TD
+    f2 = lambda v: (f'{v:+.3f}' if abs(v) < .005 else f'{v:+.2f}').replace('-', '−').replace('+0.', '+.').replace('−0.', '−.')
+    a = {f: c[(c.pRF == f) & (c.pair == 'target vs distractor') & (c.estimate == 'Pearson r')].iloc[0]
+         for f in ('DoG', 'DN')}
+    per = rw.per_area.replace('+0.', '+.').replace('-0.', '−.')
+    txt = (f" d, Target gain (x) against distractor gain (y), DoG pRFs. Small dots, participant × area estimates from "
+           f"independent halves of the runs: the target gain from the odd runs against the distractor gain from the even "
+           f"runs, and vice versa (two dots per participant and area; triangles, beyond the axis limits); the pRFs, "
+           f"widths and item weight are those of the joint fit on all runs. Colours, areas. Large points and bars, the "
+           f"area-level posterior means and 95% HDIs of the hierarchical model of panel b. Within areas, across "
+           f"participants: the mean over the nine areas of these split-half Spearman correlations, ρ = "
+           f"{f2(rw.value)} [{f2(rw.lo)}, {f2(rw.hi)}] (participant-bootstrap 95% CI), positive in all "
+           f"{int(rw.k_areas_positive)} areas ({per}). Across the nine area means the two gains go together as well: "
+           f"Pearson r = {f2(a['DoG'].value)} [{f2(a['DoG'].lo)}, {f2(a['DoG'].hi)}] with DoG pRFs and "
+           f"{f2(a['DN'].value)} [{f2(a['DN'].lo)}, {f2(a['DN'].hi)}] with DN pRFs (Fisher-z 95% CIs); n = {n}.")
     return legend.rstrip() + txt
 
 
@@ -1489,12 +1539,15 @@ if __name__ == '__main__':
     ap.add_argument('--sustained-width-table', default=None, help='sustained display width of the maps: the area-level '
                     'posterior FWHM (column post_fwhm, field sustained) of this field_width_stats table instead of the '
                     'median among reliable fits')
+    ap.add_argument('--td-single', action='store_true', help='with --td-scatter: panel d as one split-half scatter')
+    ap.add_argument('--b-title-axes', action='store_true', help='panel b titled by its axes, without counting areas')
     ap.add_argument('--text-scale', type=float, default=1.0, help='multiply every font size (layout unchanged)')
     ap.add_argument('--marker-scale', type=float, default=1.0, help='multiply marker sizes (diameter)')
     a = ap.parse_args()
     if a.text_scale != 1 or a.marker_scale != 1:
         scale_text_and_markers(a.text_scale, a.marker_scale)
     TD_SCATTER, SUS_WIDTH_TABLE = a.td_scatter, a.sustained_width_table
+    TD_SINGLE, B_TITLE_AXES = a.td_single, a.b_title_axes
     AREA_OWN = a.area_own
     if a.trend:   # † for .95 < P(sign) <= .975 (q = 2(1 − P) in [.05, .10)), as Fig. 6
         _stars = F.stars
