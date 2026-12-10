@@ -104,5 +104,99 @@ def main():
         print(res.drop(columns=['per_area', 'ci']).round(3).to_string())
 
 
+
+
+# ---------------------------------------------------------------- control for a participant-level "modulation size"
+
+COVARIATES = {
+    'item weight': ['item_scale'],
+    'bar-response amplitude': ['amplitude'],
+    'item response (weight x amplitude)': ['item_drive'],
+    'fit quality (median R²)': ['r2'],
+    'all four': ['item_scale', 'amplitude', 'item_drive', 'r2'],
+}
+
+
+def cell_scale(root='/data/ds-retsupp/derivatives/per_voxel_gain_stats_zs_lm_2026-12-09'):
+    """Per participant x area: the fit's item weight, median pRF amplitude and median in-sample R² of the joint fit."""
+    import glob
+    rows = []
+    for f in sorted(glob.glob(f'{root}/sub-*/*_pervoxel.npz')):
+        z = np.load(f, allow_pickle=True)
+        cols = list(z['prf_cols'])
+        amp = float(np.median(z['prf_joint'][:, cols.index('amplitude')]))
+        rows.append(dict(subject=int(z['subject']), roi=str(z['roi']), item_scale=float(z['item_scale']),
+                         amplitude=amp, item_drive=float(z['item_scale']) * amp,
+                         r2=float(np.median(z['r2_joint']))))
+    return pd.DataFrame(rows)
+
+
+def partial_rho(x, y, Z):
+    """Spearman partial correlation: Pearson of the residuals of rank(x), rank(y) on the ranks of the columns of Z."""
+    rx, ry = stats.rankdata(x), stats.rankdata(y)
+    if Z is None or Z.shape[1] == 0:
+        return stats.pearsonr(rx, ry).statistic
+    X = np.column_stack([np.ones(len(rx))] + [stats.rankdata(c) for c in Z.T])
+    ex = rx - X @ np.linalg.lstsq(X, rx, rcond=None)[0]
+    ey = ry - X @ np.linalg.lstsq(X, ry, rcond=None)[0]
+    return stats.pearsonr(ex, ey).statistic
+
+
+def split_partial(g, x, y, covs):
+    Z = g[covs].to_numpy() if covs else None
+    return (partial_rho(g[f'{x}_odd'], g[f'{y}_even'], Z) + partial_rho(g[f'{x}_even'], g[f'{y}_odd'], Z)) / 2
+
+
+def controls():
+    sc = cell_scale()
+    sc.to_csv(OUT / 'cell_scale.tsv', sep='\t', index=False)
+    rows = []
+    for fam, src in SRC.items():
+        d = pd.read_csv(src / 'estimates.tsv', sep='\t')
+        d = d[~d.subject.isin([1, 2])]
+        w = d.pivot_table(index=['subject', 'roi'], columns='term', values=['y_odd', 'y_even']).dropna()
+        w.columns = [f'{t}_{v[2:]}' for v, t in w.columns]
+        w = w.reset_index().merge(sc, on=['subject', 'roi'])
+        subs = sorted(w.subject.unique())
+        # how the gains relate to the scale measures (same-fit gains, within areas)
+        for x, y in PAIRS[:2]:
+            pair = f'{x} vs {y}'
+            for cname, covs in [('none', [])] + list(COVARIATES.items()):
+                per = {roi: split_partial(g, x, y, covs) for roi, g in w.groupby('roi')}
+                m = np.tanh(np.mean(np.arctanh(list(per.values()))))
+                boot = []
+                for _ in range(1000):
+                    ss = RNG.choice(subs, len(subs))
+                    vals = []
+                    for roi, g in w.groupby('roi'):
+                        gg = g.set_index('subject').loc[[s for s in ss if s in set(g.subject)]].reset_index()
+                        vals.append(split_partial(gg, x, y, covs))
+                    boot.append(np.tanh(np.nanmean(np.arctanh(np.clip(vals, -.999, .999)))))
+                lo, hi = np.nanpercentile(boot, [2.5, 97.5])
+                rows.append(dict(pRF=fam, pair=pair, level='within areas, across participants (split half)',
+                                 controlled_for=cname, value=m, lo=lo, hi=hi,
+                                 k_areas_negative=int(sum(v < 0 for v in per.values()))))
+                o = np.array([split_partial(g, x, y, covs) for s, g in w.groupby('subject') if len(g) >= 7])
+                bm = [np.median(RNG.choice(o, len(o))) for _ in range(5000)]
+                rows.append(dict(pRF=fam, pair=pair, level='within participants, across areas (split half)',
+                                 controlled_for=cname, value=np.median(o), lo=np.percentile(bm, 2.5),
+                                 hi=np.percentile(bm, 97.5), p=stats.wilcoxon(o).pvalue,
+                                 k_participants_negative=int((o < 0).sum()), n=len(o)))
+                print(rows[-2]['pRF'], pair, cname, f"{rows[-2]['value']:+.3f} [{rows[-2]['lo']:+.3f}, {rows[-2]['hi']:+.3f}]",
+                      f"| within participants {rows[-1]['value']:+.3f} [{rows[-1]['lo']:+.3f}, {rows[-1]['hi']:+.3f}]", flush=True)
+        # the scale measures against each gain (same-fit gains), within areas across participants
+        g2 = d.pivot_table(index=['subject', 'roi'], columns='term', values='y').reset_index().merge(sc, on=['subject', 'roi'])
+        for t in ('dS', 'target', 'distractor'):
+            for c in ('item_scale', 'amplitude', 'item_drive', 'r2'):
+                per = [stats.spearmanr(g[t], g[c]).statistic for _, g in g2.groupby('roi')]
+                rows.append(dict(pRF=fam, pair=f'{t} vs {c}', level='within areas, across participants (same fit)',
+                                 controlled_for='none', value=np.tanh(np.mean(np.arctanh(per))),
+                                 k_areas_negative=int(sum(v < 0 for v in per))))
+    res = pd.DataFrame(rows)
+    res.to_csv(OUT / 'gain_correlations_controlled.tsv', sep='\t', index=False)
+    return res
+
+
 if __name__ == '__main__':
-    main()
+    import sys
+    controls() if 'controls' in sys.argv[1:] else main()

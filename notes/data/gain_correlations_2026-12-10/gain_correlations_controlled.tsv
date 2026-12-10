@@ -1,0 +1,73 @@
+pRF	pair	level	controlled_for	value	lo	hi	k_areas_negative	p	k_participants_negative	n
+DoG	dS vs target	within areas, across participants (split half)	none	-0.23228039324608912	-0.32675471126254213	-0.13322260475621334	8.0			
+DoG	dS vs target	within participants, across areas (split half)	none	-0.22499999999999998	-0.38333333333333325	-0.035714285714285726		0.007123946519290313	19.0	27.0
+DoG	dS vs target	within areas, across participants (split half)	item weight	-0.2682233720955399	-0.35851012441853736	-0.1587342485704337	8.0			
+DoG	dS vs target	within participants, across areas (split half)	item weight	-0.21214733136381908	-0.38307728480373904	0.01381961313942165		0.011200115084648132	18.0	27.0
+DoG	dS vs target	within areas, across participants (split half)	bar-response amplitude	-0.21391435710962864	-0.30715055927042306	-0.12147439390206678	8.0			
+DoG	dS vs target	within participants, across areas (split half)	bar-response amplitude	-0.24276696151418053	-0.3770544920418738	-0.09060060323864358		0.006998494267463684	21.0	27.0
+DoG	dS vs target	within areas, across participants (split half)	item response (weight x amplitude)	-0.2592630405392867	-0.3586152042457549	-0.14829488359626564	8.0			
+DoG	dS vs target	within participants, across areas (split half)	item response (weight x amplitude)	-0.20174508345745906	-0.33929352799314333	-0.04957241200397314		0.02623094618320465	19.0	27.0
+DoG	dS vs target	within areas, across participants (split half)	fit quality (median R²)	-0.24569069356502773	-0.34087235645838726	-0.144440296925678	8.0			
+DoG	dS vs target	within participants, across areas (split half)	fit quality (median R²)	-0.2766430945936914	-0.33743826521301795	-0.1471844837041544		0.0010209232568740845	22.0	27.0
+DoG	dS vs target	within areas, across participants (split half)	all four	-0.25400179286974517	-0.3820055362925159	-0.14384089856575769	8.0			
+DoG	dS vs target	within participants, across areas (split half)	all four	-0.30098972644937666	-0.547110366027491	-0.17380871376813709		0.0029667913913726807	22.0	27.0
+DoG	dS vs distractor	within areas, across participants (split half)	none	-0.22265380428428616	-0.3411818464383372	-0.10598112535551306	8.0			
+DoG	dS vs distractor	within participants, across areas (split half)	none	-0.22499999999999995	-0.33333333333333326	-0.07142857142857145		0.002468690276145935	21.0	27.0
+DoG	dS vs distractor	within areas, across participants (split half)	item weight	-0.23707376357635404	-0.35016895795610153	-0.12312301520253924	9.0			
+DoG	dS vs distractor	within participants, across areas (split half)	item weight	-0.2485231187343826	-0.4099889792977852	-0.04429249811604169		0.0011315494775772095	20.0	27.0
+DoG	dS vs distractor	within areas, across participants (split half)	bar-response amplitude	-0.2217574259861197	-0.3317984677171256	-0.11169097719272512	8.0			
+DoG	dS vs distractor	within participants, across areas (split half)	bar-response amplitude	-0.32325498770419364	-0.4535053804193691	-0.12826264760450745		0.0011315494775772095	21.0	27.0
+DoG	dS vs distractor	within areas, across participants (split half)	item response (weight x amplitude)	-0.23094506635852596	-0.34847737955162983	-0.1176805118776467	8.0			
+DoG	dS vs distractor	within participants, across areas (split half)	item response (weight x amplitude)	-0.13172775879406529	-0.4189357686750026	-0.029315353183582665		0.006450757384300232	19.0	27.0
+DoG	dS vs distractor	within areas, across participants (split half)	fit quality (median R²)	-0.2316268891357625	-0.3539998185054189	-0.12889793109883474	7.0			
+DoG	dS vs distractor	within participants, across areas (split half)	fit quality (median R²)	-0.2621150161644905	-0.44671394722457153	-0.16144478453102085		0.0004787445068359375	24.0	27.0
+DoG	dS vs distractor	within areas, across participants (split half)	all four	-0.25571738979761666	-0.3778133234619396	-0.12588887014903577	9.0			
+DoG	dS vs distractor	within participants, across areas (split half)	all four	-0.36490309771866525	-0.5692971154806143	-0.20910347546284422		0.0004787445068359375	21.0	27.0
+DoG	dS vs item_scale	within areas, across participants (same fit)	none	0.12055738099939001			3.0			
+DoG	dS vs amplitude	within areas, across participants (same fit)	none	-0.06772958853942494			6.0			
+DoG	dS vs item_drive	within areas, across participants (same fit)	none	0.08231892318199445			4.0			
+DoG	dS vs r2	within areas, across participants (same fit)	none	0.009259650017842836			3.0			
+DoG	target vs item_scale	within areas, across participants (same fit)	none	-0.13114388754658857			5.0			
+DoG	target vs amplitude	within areas, across participants (same fit)	none	0.031114886671442434			4.0			
+DoG	target vs item_drive	within areas, across participants (same fit)	none	-0.10345458493945658			6.0			
+DoG	target vs r2	within areas, across participants (same fit)	none	-0.11367023170639336			4.0			
+DoG	distractor vs item_scale	within areas, across participants (same fit)	none	0.0735398989474587			4.0			
+DoG	distractor vs amplitude	within areas, across participants (same fit)	none	0.13781043322225817			3.0			
+DoG	distractor vs item_drive	within areas, across participants (same fit)	none	0.0855255811610043			3.0			
+DoG	distractor vs r2	within areas, across participants (same fit)	none	-0.04694733616904026			5.0			
+DN	dS vs target	within areas, across participants (split half)	none	-0.12092850977005803	-0.2568288576851198	0.013058093947319587	7.0			
+DN	dS vs target	within participants, across areas (split half)	none	0.01666666666666669	-0.21428571428571425	0.1309523809523809		0.6308349437397464	13.0	27.0
+DN	dS vs target	within areas, across participants (split half)	item weight	-0.11246866238632443	-0.23984066171976653	0.01362031790556268	8.0			
+DN	dS vs target	within participants, across areas (split half)	item weight	0.08872092913294964	-0.17403433866257012	0.24128005893138538		0.9528931677341461	11.0	27.0
+DN	dS vs target	within areas, across participants (split half)	bar-response amplitude	-0.09861202456054441	-0.24115050231981544	0.03863647003222154	7.0			
+DN	dS vs target	within participants, across areas (split half)	bar-response amplitude	-0.012482628092219727	-0.2214309992753862	0.19515319218197602		0.6445824354887009	14.0	27.0
+DN	dS vs target	within areas, across participants (split half)	item response (weight x amplitude)	-0.11796310991393716	-0.2443145572576297	0.019159013329778138	7.0			
+DN	dS vs target	within participants, across areas (split half)	item response (weight x amplitude)	0.09492618114099644	-0.20982993032015337	0.18832676758337627		0.9528931677341461	11.0	27.0
+DN	dS vs target	within areas, across participants (split half)	fit quality (median R²)	-0.1256897425396631	-0.2676787982358491	0.005286224472545152	8.0			
+DN	dS vs target	within participants, across areas (split half)	fit quality (median R²)	0.0020785619535194644	-0.2984863903273254	0.14537761012545275		0.2686719596385956	13.0	27.0
+DN	dS vs target	within areas, across participants (split half)	all four	-0.0980584680367645	-0.2539576060067316	0.05206681993684313	7.0			
+DN	dS vs target	within participants, across areas (split half)	all four	-0.01920649755051443	-0.38916881367064715	0.241275787957132		0.324220210313797	14.0	27.0
+DN	dS vs distractor	within areas, across participants (split half)	none	-0.28050560673049285	-0.3806421721804867	-0.17392824320011005	9.0			
+DN	dS vs distractor	within participants, across areas (split half)	none	-0.27499999999999997	-0.32499999999999996	-0.08333333333333334		0.00032831749407856453	21.0	27.0
+DN	dS vs distractor	within areas, across participants (split half)	item weight	-0.27779898704951644	-0.3812538170178212	-0.16599896648996287	9.0			
+DN	dS vs distractor	within participants, across areas (split half)	item weight	-0.24882408452502458	-0.35899850475315803	-0.09926495710140612		0.00042723119258880615	20.0	27.0
+DN	dS vs distractor	within areas, across participants (split half)	bar-response amplitude	-0.2782030015714102	-0.3893235252081004	-0.1648161498656576	9.0			
+DN	dS vs distractor	within participants, across areas (split half)	bar-response amplitude	-0.19920552544211986	-0.33508863111543025	-0.10421819901876408		0.0009199380874633789	20.0	27.0
+DN	dS vs distractor	within areas, across participants (split half)	item response (weight x amplitude)	-0.2726860422290779	-0.3738554126427414	-0.16389421084940256	9.0			
+DN	dS vs distractor	within participants, across areas (split half)	item response (weight x amplitude)	-0.24629296422816838	-0.34245739434009015	-0.13776509202386222		3.0234456062316895e-05	22.0	27.0
+DN	dS vs distractor	within areas, across participants (split half)	fit quality (median R²)	-0.3061460337100208	-0.41529400258611876	-0.2029264667885968	9.0			
+DN	dS vs distractor	within participants, across areas (split half)	fit quality (median R²)	-0.20770107213939631	-0.2860940177812774	-0.11984283929603026		0.0009199380874633789	22.0	27.0
+DN	dS vs distractor	within areas, across participants (split half)	all four	-0.2927290583445072	-0.4329110027309348	-0.17455381262368616	9.0			
+DN	dS vs distractor	within participants, across areas (split half)	all four	-0.21329827413600697	-0.326770237240698	-0.010918542078527826		0.007585808634757996	19.0	27.0
+DN	dS vs item_scale	within areas, across participants (same fit)	none	0.07982769627132857			2.0			
+DN	dS vs amplitude	within areas, across participants (same fit)	none	-0.07084183002669123			6.0			
+DN	dS vs item_drive	within areas, across participants (same fit)	none	0.06758049677791526			3.0			
+DN	dS vs r2	within areas, across participants (same fit)	none	0.023836716981322986			4.0			
+DN	target vs item_scale	within areas, across participants (same fit)	none	-0.05149861386612989			5.0			
+DN	target vs amplitude	within areas, across participants (same fit)	none	-0.0007336715112610732			5.0			
+DN	target vs item_drive	within areas, across participants (same fit)	none	-0.05984684257234826			6.0			
+DN	target vs r2	within areas, across participants (same fit)	none	-0.16019888994084577			7.0			
+DN	distractor vs item_scale	within areas, across participants (same fit)	none	0.024763770150226603			6.0			
+DN	distractor vs amplitude	within areas, across participants (same fit)	none	0.09000394524339277			3.0			
+DN	distractor vs item_drive	within areas, across participants (same fit)	none	0.02755222190332842			5.0			
+DN	distractor vs r2	within areas, across participants (same fit)	none	-0.09093483257142512			5.0			
