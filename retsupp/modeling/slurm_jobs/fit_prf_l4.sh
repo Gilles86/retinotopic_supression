@@ -83,7 +83,7 @@ $PYTHON -c "import tensorflow as tf; print('GPUs:', tf.config.list_physical_devi
 
 DEBUG_FLAG=""
 if [[ "${SMOKE:-0}" == "1" ]]; then DEBUG_FLAG="--debug"; fi
-# Bench (notes/prf_models.md §"Chunk size"): 10k is overhead-dominated;
+# Bench (notes/archive/notes_2026-11/prf_models.md §"Chunk size"): 10k is overhead-dominated;
 # 50k is the documented sweet spot across L4 / V100 / A100, ~6 chunks
 # per subject and few XLA recompiles. Override at submit time via
 # `CHUNK=N sbatch ...`.

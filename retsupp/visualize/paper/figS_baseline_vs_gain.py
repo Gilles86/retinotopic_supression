@@ -198,7 +198,7 @@ def main(in_dir, step1_path, name, tag='n28_2026-11-12'):
     print('additive sustained regressor kept after run-mean removal, max over subject x ROI:', kept)
     fig = figure(step1, res, t, conf, name)
     leg = Path('notes/figures/paper_2026-11') / f'{name}.md'
-    save(fig, name, leg.read_text().strip() if leg.exists() else '(legend: see notes/baseline_vs_gain_2026-11-12.md)')
+    save(fig, name, leg.read_text().strip() if leg.exists() else '(legend: see notes/archive/notes_2026-11/baseline_vs_gain_2026-11-12.md)')
 
 
 if __name__ == '__main__':

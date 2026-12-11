@@ -1,6 +1,6 @@
 #!/bin/bash
 # Update 13 inputs: every gain-field figure, table and key number on the zero-sum LM reference
-# (notes/zero_sum_refit_2026-11-13.md). Same stages as regenerate_reference.sh + regenerate_hierarchy_gain_terms.sh +
+# (notes/archive/notes_2026-11/zero_sum_refit_2026-11-13.md). Same stages as regenerate_reference.sh + regenerate_hierarchy_gain_terms.sh +
 # rt_links_rerun.sh, with the zero-sum estimated-alone dS (ZERO_SUM=1) and the node exclusions of 2026-11-14.
 #
 # REF_ROOT is a view root of symlinks: m7_full -> m5_TDS_dS_zs (the main model: item weight, target, distractor,

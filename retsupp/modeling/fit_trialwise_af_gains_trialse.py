@@ -1,4 +1,4 @@
-"""Per-trial gain-field gains with their sampling covariance (addendum 6 of notes/rt_power_plan_2026-11-13.md).
+"""Per-trial gain-field gains with their sampling covariance (addendum 6 of notes/archive/notes_2026-11/rt_power_plan_2026-11-13.md).
 
 Same BOLD-level method as ``fit_trialwise_af_gains`` (the root's m7_full fits held fixed, each area's signal voxels,
 one regressor per trial and kind: target ``T``, distractor ``D_HP`` / ``D_LP``, global ``G``, previous-distractor

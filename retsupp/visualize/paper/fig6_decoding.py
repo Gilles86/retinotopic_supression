@@ -6,7 +6,7 @@ other summaries (decoding quality, eccentricity bands, HP-rotated maps, display 
 
 ``plot`` (local): the pre-specified test is per subject and ROI the mean over runs of decoded intensity(HP quadrant) − mean
 decoded intensity(three other quadrants); Wilcoxon signed-rank across subjects, one-sided (HP < LP), Holm across V1, V2, V3
-(``notes/primary_test_2026-11.md``). The figure shows the unconstrained decoder (every pixel decoded); the decoder with the
+(``notes/archive/notes_2026-11/primary_test_2026-11.md``). The figure shows the unconstrained decoder (every pixel decoded); the decoder with the
 bar outline given gives the same result and is left out for now.
 
 ``--source`` picks the pRF fits the decoder used (``canonical`` or ``jointhrf``; file names carry it), ``--rois`` the

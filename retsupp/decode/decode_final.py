@@ -1,4 +1,4 @@
-"""Gain-free stimulus decoding for the paper (pre-specified test, ``notes/primary_test_2026-11.md``).
+"""Gain-free stimulus decoding for the paper (pre-specified test, ``notes/archive/notes_2026-11/primary_test_2026-11.md``).
 
 One task = one subject × held-out run; loops over ROIs (default V1, V2, V3) and two decoders:
 

@@ -14,3 +14,6 @@ notes/archive/predict_shifts*
 
 # MCMC posteriors (arviz InferenceData): large binaries, keep out of git
 *idata.nc
+
+# writing-package zips: build them, share them, do not commit new ones
+notes/**/*.zip

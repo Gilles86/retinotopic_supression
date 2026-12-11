@@ -1,6 +1,6 @@
 """Transient HP − LP terms: leave-one-run-out held-out prediction (item 1a) and a power simulation (item 1c).
 
-Writing-package update 11 (``notes/request_2026-11-13_transient_terms.md``). One subject per call, all nine areas, so
+Writing-package update 11 (``notes/archive/notes_2026-11/request_2026-11-13_transient_terms.md``). One subject per call, all nine areas, so
 the simulated noise can share its random phases across areas.
 
 Fits used (reference of update 8):

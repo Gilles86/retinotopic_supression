@@ -104,7 +104,7 @@ model-free cross-run reliability r > R and p <= ``--max-p`` (0.01) against a cir
 ``--polish-method lm`` replaces the alternating polish by a joint Levenberg-Marquardt fit of the per-voxel pRFs and
 the shared terms (``joint_lm``: damped Gauss-Newton with the voxel blocks eliminated by the Schur complement, as in
 bundle adjustment; float64 solves on the float32 model), run to convergence (``--polish-lm-iter``,
-``--polish-lm-ftol``). See ``notes/joint_optimisation_2026-11-13.md``.
+``--polish-lm-ftol``). See ``notes/archive/notes_2026-11/joint_optimisation_2026-11-13.md``.
 
 ``--warm-polish-root <polished root>`` (with ``--polish --polish-method alt|lm --polish-models ...``) fits only the
 all-free models, skipping the clamped chain: each starts from the shared terms of that root's fit of the same
@@ -205,7 +205,7 @@ LADDER = {
     'm6_TDS_dS_dnk_zs': ('free', 'free', 'tied', 'free', 'free', 'free', 'm5_TDS_dS_zs'),
     'm6_TDS_dS_dnkT_zs': ('free', 'free', 'tied', 'free', 'free', 'free', 'm5_TDS_dS_zs'),
 }
-# Zero-sum sustained field (notes/joint_optimisation_2026-11-13.md, notes/zero_sum_refit_2026-11-13.md). With the pRFs
+# Zero-sum sustained field (notes/archive/notes_2026-11/joint_optimisation_2026-11-13.md, notes/archive/notes_2026-11/zero_sum_refit_2026-11-13.md). With the pRFs
 # free, the condition-invariant part of the sustained field, 1 + g·Σ_ℓ A_ℓ, is a reshaping of every pRF, so its level
 # is not an attention parameter. These models drop it: the sustained field averages to 1 over the four HP conditions,
 # g_HP + 3·g_LP = 0 (dS = g_HP − g_LP = 4/3·g_HP). m4_TDS_zs has no sustained field at all (same parameters as m3b_TD,
@@ -288,7 +288,7 @@ POLISH_MAX_ITER = 3000
 # Bounds of the zero-sum LM fits: the sustained field stays non-negative (g_HP ≥ −1 and g_LP = −g_HP/3 ≥ −1); the
 # transient gains, which scale the drive while the distractor / target is on, likewise ≥ −1, and ≤ ZS_TRANSIENT_HI;
 # the item scale ≥ ZS_ITEM_MIN, since the transient terms multiply the item drive and lose their meaning (and run to
-# ±10) when it goes to 0 (TO decision, notes/zero_sum_refit_2026-11-13.md).
+# ±10) when it goes to 0 (TO decision, notes/archive/notes_2026-11/zero_sum_refit_2026-11-13.md).
 ZS_TRANSIENT_HI = 5.0
 ZS_ITEM_MIN = 0.05
 

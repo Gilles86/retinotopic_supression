@@ -7,7 +7,7 @@
 #SBATCH --mem=16G
 #SBATCH --time=04:00:00
 
-# Addendum 6 (notes/rt_power_plan_2026-11-13.md): retsupp/visualize/paper/rt_joint_latent_model.py on a compute node.
+# Addendum 6 (notes/archive/notes_2026-11/rt_power_plan_2026-11-13.md): retsupp/visualize/paper/rt_joint_latent_model.py on a compute node.
 # Everything after the script name is passed to the python script, e.g.
 #   sbatch --exclude=u24-chaihm0-633,u24-chaiam0-613 --job-name=rtlatent_main retsupp/visualize/paper/slurm_jobs/rt_joint_latent_model.sh \
 #       fit --gains notes/data/rt_joint_latent_2026-11-13/trialse_pooled.tsv --out-dir notes/data/rt_joint_latent_2026-11-13 --tag main

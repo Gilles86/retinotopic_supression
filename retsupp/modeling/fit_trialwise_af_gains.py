@@ -231,7 +231,7 @@ def add_rt_bins(trials: pd.DataFrame) -> pd.DataFrame:
 
 
 def residual_rt(trials, logrt):
-    """--rt-modulator residual (notes/rt_power_plan_2026-11-13.md, step 1): log RT of the participant's correct trials
+    """--rt-modulator residual (notes/archive/notes_2026-11/rt_power_plan_2026-11-13.md, step 1): log RT of the participant's correct trials
     regressed (OLS) on distractor condition (HP / LP / absent), target location relative to HP (HP / LP), target repeat,
     distractor repeat, trial number within run (linear and quadratic) and run (one level per session × run, which
     includes session); the residual, z-scored within participant, replaces ``mod_rt`` (0 on other trials). Also its
@@ -1045,7 +1045,7 @@ if __name__ == '__main__':
                              '(--voxels signal always needs 10).')
     parser.add_argument('--rt-modulator', choices=['zlogrt', 'residual'], default='zlogrt',
                         help='residual: log RT residualised on the design within participant, z-scored '
-                             '(notes/rt_power_plan_2026-11-13.md); adds residual-RT quintile bins (scheme rq5).')
+                             '(notes/archive/notes_2026-11/rt_power_plan_2026-11-13.md); adds residual-RT quintile bins (scheme rq5).')
     args = parser.parse_args()
     main(args.subject, args.bids_folder, args.rois, args.output_subdir, args.hp_neutral, args.ladder_root,
          args.hrf_table, args.voxels, args.groups, args.min_voxels, args.rt_modulator,

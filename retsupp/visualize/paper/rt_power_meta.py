@@ -1,4 +1,4 @@
-"""Gain–RT slopes of the trial-wise gains with more power, as fixed in ``notes/rt_power_plan_2026-11-13.md``.
+"""Gain–RT slopes of the trial-wise gains with more power, as fixed in ``notes/archive/notes_2026-11/rt_power_plan_2026-11-13.md``.
 
 Input: collected parametric tables of ``fit_trialwise_af_gains`` (per subject × area × gain: the slope on the RT
 modulator, design with the global gain, and its leave-one-run-out jackknife SE ``se_jk``), one with z(log RT) and one

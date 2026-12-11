@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 
 OUT = Path('notes/figures/paper_2026-11')
 DOUBLE, SINGLE = 180 / 25.4, 88 / 25.4
-# Palette, option A (notes/palette_proposal_2026-11-13.md): one colour = one meaning in every figure.
+# Palette, option A (notes/archive/notes_2026-11/palette_proposal_2026-11-13.md): one colour = one meaning in every figure.
 # HP and the sustained field are purple; LP locations are tints of the same purple (lighter = farther from HP);
 # target orange, distractor bluish green; anything without a model term (neutral item, absent, null, stimulus) achromatic.
 FG, MUTED = '#1F2933', '#9AA5B1'

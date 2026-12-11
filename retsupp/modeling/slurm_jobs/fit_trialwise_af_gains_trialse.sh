@@ -8,7 +8,7 @@
 #SBATCH --time=01:00:00
 
 # Per-trial gains with circular-shift placebo covariance (retsupp/modeling/fit_trialwise_af_gains_trialse.py),
-# nine areas, signal voxels, on the root's m7_full fits. Addendum 6 of notes/rt_power_plan_2026-11-13.md.
+# nine areas, signal voxels, on the root's m7_full fits. Addendum 6 of notes/archive/notes_2026-11/rt_power_plan_2026-11-13.md.
 #
 #   LADDER_ROOT=<root> HRF_TABLE=<tsv> OUTPUT_SUBDIR=<new folder> REPO=$PWD \
 #       sbatch --exclude=u24-chaihm0-633,u24-chaiam0-613 --array=3-30 retsupp/modeling/slurm_jobs/fit_trialwise_af_gains_trialse.sh

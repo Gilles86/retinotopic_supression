@@ -96,7 +96,7 @@ def select_roi_voxels(sub, roi: str, prf: dict, masker, *,
       in ``DataFrame.sum`` inside ``braincoder.utils.stats.get_rsq``,
       NaN predictions yield ``ssq_resid = 0`` and therefore R^2 = 1.0.
       Across sub-01/02/05 this catches 100% of phantoms and < 0.02%
-      of M1-signal voxels. See ``notes/m4_phantom_diagnosis.md``.
+      of M1-signal voxels. See ``notes/archive/notes_2026-11/m4_phantom_diagnosis.md``.
       Note this is **much smaller** than the old default 0.5 — DoG
       fits legitimately have small centre sigma (the surround σ
       provides the spatial extent), so sd >= 0.5 killed 96% of real

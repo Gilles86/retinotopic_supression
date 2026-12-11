@@ -1,6 +1,6 @@
-"""Addendum 6 (notes/rt_power_plan_2026-11-13.md): one Bayesian model of single-trial log RT with the trial's LATENT
+"""Addendum 6 (notes/archive/notes_2026-11/rt_power_plan_2026-11-13.md): one Bayesian model of single-trial log RT with the trial's LATENT
 target, distractor and global gains as predictors, each observed through its BOLD estimate with its sampling
-covariance. Note: notes/rt_joint_latent_model_2026-11-13.md.
+covariance. Note: notes/archive/notes_2026-11/rt_joint_latent_model_2026-11-13.md.
 
 Model, per correct trial k of participant s (gains: the per-trial pooled estimates of ``collect_trialse``)::
 

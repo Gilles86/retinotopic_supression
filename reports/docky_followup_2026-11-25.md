@@ -75,7 +75,7 @@ The fitted order is HP lowest. The two LP classes do not differ (next − opposi
 
 **Does it reproduce the measured next-vs-opposite difference (−14.9 ± 6.0%, early areas, Fig. 3e)?**
 - Not tested directly: the variant's predictions were never run through the Fig. 3 pipeline.
-- With a fitted δ of about 0, it cannot produce a −15% item-response difference. For comparison, the shared-LP model (earlier m7_full) predicts −1.3 ± 0.8% (p = .16), and the DoG centre/surround tilt κ adds +0.27% (`/Users/gdehol/git/retsupp/notes/richter_followup_2026-11-11.md`, part C).
+- With a fitted δ of about 0, it cannot produce a −15% item-response difference. For comparison, the shared-LP model (earlier m7_full) predicts −1.3 ± 0.8% (p = .16), and the DoG centre/surround tilt κ adds +0.27% (`/Users/gdehol/git/retsupp/notes/archive/notes_2026-11/richter_followup_2026-11-11.md`, part C).
 
 **Does it reproduce the decoded next-vs-opposite difference (+0.68 ± 0.32%, p = .070, Fig. 6f)?**
 - Not tested: there is no decoder simulation with this variant.
